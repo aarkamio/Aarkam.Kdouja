@@ -2,7 +2,7 @@
 
 > **Protocol:** gRPC over HTTP/2 (`proto3`) + HTTP/1.1 Management & Health API  
 > **Canonical Schema:** [`protos/kdouja.proto`](./protos/kdouja.proto) (`package aarkam.kdouja`)  
-> **Default Endpoint:** `http://localhost:57771` (or `https://<host>:57771` with TLS/mTLS)  
+> **Default Endpoints (Aarkam V2 Port Matrix `N=7`):** HTTP `http://localhost:7777` (Management / Health / CLI Bridge) & HTTPS `https://localhost:57777` (TLS gRPC & HTTPS)  
 > **Max Message Size:** `32 MB` (Send & Receive)  
 > **gRPC Server Reflection:** Enabled out-of-the-box (`grpc.reflection.v1alpha.ServerReflection`)
 
@@ -32,30 +32,32 @@ Because **Aarkam Kdouja (`kdoujad`)** exposes a standard **Protocol Buffers (`pr
 ## 1. Protocol Architecture & Connection Prerequisites
 
 ### Transport & HTTP/2 Configuration (Critical)
-`kdoujad` runs on ASP.NET Core Kestrel listening on port **`57771`**.
+`kdoujad` runs on ASP.NET Core Kestrel listening on **HTTP `7777`** and **HTTPS `57777`** (Aarkam V2 Unified Port Matrix `N=7`).
 
-- **With TLS / mTLS (`https://host:57771` — Recommended for Production):**
-  Kestrel negotiates HTTP/2 automatically over ALPN (`Protocols: Http1AndHttp2`). Both gRPC and HTTP/1.1 (`/healthz`) work on the same port.
-- **Cleartext HTTP/2 (`http://host:57771` — Local / Private Air-Gapped Network):**
-  Kestrel requires `Protocols: Http2` on cleartext `http://` endpoints for h2c (unencrypted HTTP/2) gRPC clients:
+- **With TLS / mTLS (`https://host:57777` — Default & Recommended for Production):**
+  Kestrel negotiates HTTP/2 automatically over ALPN (`Protocols: Http1AndHttp2`). Both gRPC and HTTPS API endpoints work on port `57777` out-of-the-box (auto-provisioning a persistent self-signed cert if no custom TLS cert is supplied).
+- **HTTP/1.1 Management & Health (`http://host:7777`):**
+  Serves `/healthz`, `/`, and `/api/v1/*` with zero TLS configuration overhead. To enable cleartext HTTP/2 (h2c) gRPC on port `7777` in private air-gapped networks, set `KDOUJA_HTTP_PROTOCOLS=Http2`:
   ```json
   {
-    "Kestrel": {
-      "EndpointDefaults": {
-        "Protocols": "Http2"
-      }
+    "Kdouja": {
+      "HttpPort": 7777,
+      "HttpsPort": 57777,
+      "HttpProtocols": "Http2"
     }
   }
   ```
-  *(Or expose two separate Kestrel endpoints: port `57771` with `Http2` for gRPC and port `8080` with `Http1` for `/healthz` and `/api/v1/*`.)*
 
 ### Verify Daemon Reachability First
 ```bash
-curl -s http://localhost:57771/healthz
+curl -s http://localhost:7777/healthz
 # Expected: Healthy
 
-curl -s http://localhost:57771/
-# Expected JSON with version, baseDirectory, status, and license summary
+curl -s http://localhost:7777/
+# Expected JSON with version, baseDirectory, ports (7777 / 57777), status, and license summary
+
+curl -sk https://localhost:57777/healthz
+# Expected: Healthy
 ```
 
 ---
@@ -82,7 +84,7 @@ Download or copy [`protos/kdouja.proto`](./protos/kdouja.proto) into your projec
 | `StoreChunk` | **Client Streaming** | `stream ChunkWriteRequest { string file_id; int32 chunk_index; bytes ciphertext; bytes iv; bytes tag; }` | `ChunkWriteResponse { bool success; string message; int64 page_id; }` | Streams encrypted chunks directly into 256 MB `.aarkam` Direct-I/O PageStore segments |
 | `RetrieveChunk` | **Server Streaming** | `ChunkReadRequest { string file_id; int32 chunk_index; }` | `stream ChunkReadResponse { bytes ciphertext; bytes iv; bytes tag; }` | Streams stored encrypted chunks back from PageStore |
 
-### Companion HTTP/1.1 Management & KV API (Port `57771`)
+### Companion HTTP/1.1 Management & KV API (Port `7777` / HTTPS `57777`)
 For environments or languages without gRPC/HTTP2 (such as pure C, shell scripts, or lightweight health probes):
 
 | Method & Path | Payload / Query | Response |
@@ -123,22 +125,22 @@ Because `kdoujad` enables gRPC Server Reflection, you can inspect and test RPCs 
 
 ```bash
 # List exposed services
-grpcurl -plaintext localhost:57771 list
+grpcurl -plaintext localhost:57777 list
 
 # Describe KeyValueService methods
-grpcurl -plaintext localhost:57771 describe aarkam.kdouja.KeyValueService
+grpcurl -plaintext localhost:57777 describe aarkam.kdouja.KeyValueService
 
 # Put key "hello" (aGVsbG8=) = "world" (d29ybGQ=)
 grpcurl -plaintext -d '{"key":"aGVsbG8=","value":"d29ybGQ=","sync":true}' \
-  localhost:57771 aarkam.kdouja.KeyValueService/Put
+  localhost:57777 aarkam.kdouja.KeyValueService/Put
 
 # Get key "hello"
 grpcurl -plaintext -d '{"key":"aGVsbG8="}' \
-  localhost:57771 aarkam.kdouja.KeyValueService/Get
+  localhost:57777 aarkam.kdouja.KeyValueService/Get
 
 # Fetch live engine metrics
 grpcurl -plaintext -d '{}' \
-  localhost:57771 aarkam.kdouja.KeyValueService/GetMetrics
+  localhost:57777 aarkam.kdouja.KeyValueService/GetMetrics
 ```
 
 ---
@@ -180,7 +182,7 @@ import (
 func main() {
 	// Reuse a single ClientConn across your entire service (thread-safe, multiplexed HTTP/2)
 	conn, err := grpc.NewClient(
-		"localhost:57771",
+		"localhost:57777",
 		grpc.WithTransportCredentials(insecure.NewCredentials()), // Use credentials.NewTLS(...) in production
 		grpc.WithDefaultCallOptions(
 			grpc.MaxCallRecvMsgSize(32*1024*1024),
@@ -341,7 +343,7 @@ import java.util.concurrent.TimeUnit;
 public class KdoujaExample {
     public static void main(String[] args) throws InterruptedException {
         ManagedChannel channel = ManagedChannelBuilder
-            .forAddress("localhost", 57771)
+            .forAddress("localhost", 57777)
             .usePlaintext() // Remove and use TLS in production
             .maxInboundMessageSize(32 * 1024 * 1024)
             .build();
@@ -411,7 +413,7 @@ def main():
     ]
     metadata = [("x-api-key", "your-api-key")]
 
-    with grpc.insecure_channel("localhost:57771", options=options) as channel:
+    with grpc.insecure_channel("localhost:57777", options=options) as channel:
         kv = kdouja_pb2_grpc.KeyValueServiceStub(channel)
 
         # 1. Put
@@ -475,7 +477,7 @@ const packageDef = protoLoader.loadSync("./protos/kdouja.proto", {
 const proto = grpc.loadPackageDefinition(packageDef) as any;
 
 const client = new proto.aarkam.kdouja.KeyValueService(
-  "localhost:57771",
+  "localhost:57777",
   grpc.credentials.createInsecure(),
   {
     "grpc.max_receive_message_length": 32 * 1024 * 1024,
@@ -549,7 +551,7 @@ use kdouja::{GetRequest, PutRequest, ScanRequest};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut client = KeyValueServiceClient::connect("http://127.0.0.1:57771")
+    let mut client = KeyValueServiceClient::connect("http://127.0.0.1:57777")
         .await?
         .max_decoding_message_size(32 * 1024 * 1024)
         .max_encoding_message_size(32 * 1024 * 1024);
@@ -633,7 +635,7 @@ int main() {
     args.SetMaxSendMessageSize(32 * 1024 * 1024);
 
     auto channel = grpc::CreateCustomChannel(
-        "localhost:57771",
+        "localhost:57777",
         grpc::InsecureChannelCredentials(), // Use SslCredentials in production
         args);
     auto stub = KeyValueService::NewStub(channel);
@@ -706,7 +708,7 @@ int main(void) {
     struct curl_slist *headers = NULL;
     headers = curl_slist_append(headers, "Content-Type: application/json");
 
-    curl_easy_setopt(curl, CURLOPT_URL, "http://127.0.0.1:57771/api/v1/kv/put");
+    curl_easy_setopt(curl, CURLOPT_URL, "http://127.0.0.1:7777/api/v1/kv/put");
     curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
     curl_easy_setopt(curl, CURLOPT_POSTFIELDS, json);
 
@@ -741,7 +743,7 @@ protoc -I ./protos --php_out=./gen --grpc_out=./gen --plugin=protoc-gen-grpc=$(w
 <?php
 require 'vendor/autoload.php';
 
-$client = new \Aarkam\Kdouja\KeyValueServiceClient('localhost:57771', [
+$client = new \Aarkam\Kdouja\KeyValueServiceClient('localhost:57777', [
     'credentials' => \Grpc\ChannelCredentials::createInsecure(),
     'grpc.max_receive_message_length' => 32 * 1024 * 1024,
 ]);
@@ -761,19 +763,19 @@ if ($status->code === \Grpc\STATUS_OK) {
 
 ## 13. C# / .NET Official SDK (`Aarkam.Kdouja.SDK`)
 
-For .NET 8.0 / .NET 10.0 applications, use the official NuGet packages (`v1.0.3`):
+For .NET 8.0 / .NET 10.0 applications, use the official NuGet packages (`v1.0.4`):
 
 ```bash
-dotnet add package Aarkam.Kdouja.SDK --version 1.0.3
-dotnet add package Aarkam.Kdouja.SDK.Remote --version 1.0.3   # Standalone gRPC daemon
+dotnet add package Aarkam.Kdouja.SDK --version 1.0.4
+dotnet add package Aarkam.Kdouja.SDK.Remote --version 1.0.4   # Standalone gRPC daemon
 # or for zero-hop in-process embedded mode:
-dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.0.3
+dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.0.4
 ```
 
 ```csharp
 builder.Services.AddKdoujaRemote(opts =>
 {
-    opts.Endpoint = "http://localhost:57771";
+    opts.Endpoint = "http://localhost:57777";
     opts.Auth.ApiKey = "your-api-key";
 });
 ```

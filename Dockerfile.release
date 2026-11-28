@@ -1,12 +1,12 @@
 # =========================================================================
-# Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine (v1.0.3)
+# Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine (v1.0.4)
 # Production Container Image (Option A: Release Artifact Distribution)
 # =========================================================================
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS runtime
 
 LABEL org.opencontainers.image.title="Aarkam Kdouja" \
       org.opencontainers.image.description="Sovereign Log-Structured Merge Storage Engine & Direct NVMe PageStore Substrate" \
-      org.opencontainers.image.version="1.0.3" \
+      org.opencontainers.image.version="1.0.4" \
       org.opencontainers.image.vendor="Aarkam.IO" \
       org.opencontainers.image.licenses="Proprietary"
 
@@ -35,6 +35,11 @@ RUN chmod +x /app/kdoujad /app/kdouja /app/kdouja-cli /app/install-kdouja.sh /ap
 
 # Environment defaults — tuned for Direct I/O, NVMe saturation, and high-throughput Server GC
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+    ASPNETCORE_HTTP_PORTS="" \
+    ASPNETCORE_HTTPS_PORTS="" \
+    KDOUJA_HTTP_PORT="7777" \
+    KDOUJA_HTTPS_PORT="57777" \
+    KDOUJA_ENABLE_HTTPS="true" \
     DOTNET_gcServer=1 \
     DOTNET_GCConserveMemory=0 \
     DOTNET_TieredPGO=1 \
@@ -48,8 +53,8 @@ ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
 # Volumes for persistent database storage and configuration
 VOLUME ["/var/lib/kdouja", "/etc/kdouja", "/workspace"]
 
-# Default ports: 57771 (gRPC KeyValue & Storage Service), 8080 (Health / HTTP)
-EXPOSE 57771 8080
+# Default ports (Aarkam V2 Unified Port Matrix N=7): 7777 (HTTP / Health / CLI Bridge), 57777 (HTTPS / gRPC KeyValue & Storage Service)
+EXPOSE 7777 57777
 
 ENTRYPOINT ["/app/entrypoint.sh"]
 CMD []

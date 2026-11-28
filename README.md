@@ -1,13 +1,13 @@
-# Aarkam.Kdouja (Storage Engine v1.0.2)
+# Aarkam.Kdouja (Storage Engine v1.0.4)
 
-[![Version](https://img.shields.io/badge/version-kdouja--v1.0.2-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Version](https://img.shields.io/badge/version-kdouja--v1.0.4-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Docker Image](https://img.shields.io/badge/docker-aarkam%2Faarkam.kdouja-2496ED.svg?style=for-the-badge&logo=docker)](https://hub.docker.com/r/aarkam/aarkam.kdouja)
 [![GitHub Repo](https://img.shields.io/badge/github-aarkamio%2FAarkam.Kdouja-181717.svg?style=for-the-badge&logo=github)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![.NET Multi-Target](https://img.shields.io/badge/.NET-8.0%20(LTS)%20%7C%2010.0-512BD4.svg?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
 [![Engine Layer](https://img.shields.io/badge/Layer-Standalone%20LSM%20%26%20Direct%20I%2FO-blue.svg?style=for-the-badge)]()
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-teal.svg?style=for-the-badge&logo=linux)]()
 [![Durability](https://img.shields.io/badge/Durability-Hardware%20Fsync%20%26%20AES--256-success.svg?style=for-the-badge)]()
-[![Tests](https://img.shields.io/badge/Tests-503%20Passed%20(100%25)-brightgreen.svg?style=for-the-badge)]()
+[![Tests](https://img.shields.io/badge/Tests-519%20Passed%20(100%25)-brightgreen.svg?style=for-the-badge)]()
 
 **Aarkam.Kdouja** is an enterprise-grade, high-performance standalone Log-Structured Merge-tree (LSM-tree) and physical Direct I/O block storage engine engineered in C# for modern .NET runtimes (.NET 8.0 LTS and .NET 10.0).
 
@@ -72,7 +72,7 @@ Designed to be consumed both as an **in-process embedded storage engine** (analo
 ### 5. Multi-Mode Autonomous Deployment
 Unlike RocksDB, Pebble, BadgerDB, or LMDB—which are strictly libraries requiring developers to write their own network servers—Kdouja ships as:
 1. **Embedded NuGet Library** (`Aarkam.Kdouja.Engine`) for sub-microsecond in-process operations.
-2. **Autonomous Network Daemon** (`kdoujad`) with high-throughput binary gRPC streaming (Port 57771).
+2. **Autonomous Network Daemon** (`kdoujad`) with high-throughput binary gRPC streaming and HTTP management (HTTP `7777` / HTTPS `57777`, Aarkam V2 Port Matrix `N=7`).
 3. **Enterprise Inspection CLI** (`kdouja`) powered by `System.CommandLine` with machine-readable `--json` and `--table` output formats.
 4. **Official Docker Container** ([`aarkam/aarkam.kdouja`](https://hub.docker.com/r/aarkam/aarkam.kdouja)).
 
@@ -90,8 +90,8 @@ D:\repos\Aarkam.IO\V2\Aarkam.Kdouja.SAT\
 │   └── Aarkam.Kdouja.Client/           # High-throughput client SDK for remote connections
 ├── tests/
 │   ├── Aarkam.Kdouja.Tests.Common/     # Shared test infrastructure & temporary directories
-│   └── Aarkam.Kdouja.Tests.Unit/       # 503 automated unit tests (100% passing)
-├── nuget/                              # Generated NuGet packages (v1.0.2)
+│   └── Aarkam.Kdouja.Tests.Unit/       # 519 automated unit tests (100% passing)
+├── nuget/                              # Generated NuGet packages (v1.0.4)
 └── Aarkam.Kdouja.slnx                  # Solution descriptor
 ```
 
@@ -101,7 +101,7 @@ D:\repos\Aarkam.IO\V2\Aarkam.Kdouja.SAT\
 
 Add the package reference to your project:
 ```xml
-<PackageReference Include="Aarkam.Kdouja.Engine" Version="1.0.2" />
+<PackageReference Include="Aarkam.Kdouja.Engine" Version="1.0.4" />
 ```
 
 ```csharp
@@ -154,7 +154,7 @@ await foreach (var kv in engine.ScanAsync(Encoding.UTF8.GetBytes("user:"), Encod
 
 `kdouja` is built with `System.CommandLine` and provides administrative inspection, recovery, compaction, benchmarking, zero-trust authentication, sovereign licensing, and an interactive shell. Running `kdouja` with no arguments (or `kdouja repl`) enters interactive REPL mode.
 
-> 📖 **Full CLI Reference:** See the [**Kdouja CLI Commands Guide (`COMMANDS_GUIDE.md`)**](./COMMANDS_GUIDE.md) for complete documentation of all commands, global options, output formats, authentication, licensing, environment variables, exit codes, and Docker recipes.
+> 📖 **Full CLI Reference:** See the [**Kdouja CLI Commands Guide (`COMMANDS_GUIDE.md`)**](https://github.com/aarkamio/Aarkam.Kdouja/blob/main/COMMANDS_GUIDE.md) for complete documentation of all commands, global options, output formats, authentication, licensing, environment variables, exit codes, and Docker recipes.
 
 ```bash
 # Launch interactive administrative REPL shell
@@ -196,8 +196,6 @@ Exposed gRPC services:
 * **`aarkam.kdouja.StorageService`**: High-level chunk streaming service (`StoreChunk`, `RetrieveChunk`).
 * **Health Probes**: `/healthz` HTTP endpoint.
 
-> 🌍 **Multi-Language gRPC Integration (Go, Java, Python, Node.js/TS, Rust, C++, C, PHP, .NET):** See the [**Multi-Language Integration Guide (`MULTI_LANGUAGE_INTEGRATION_GUIDE.md`)**](./MULTI_LANGUAGE_INTEGRATION_GUIDE.md) and canonical schema [`protos/kdouja.proto`](./protos/kdouja.proto).
-
 ---
 
 ## 🐳 4. Docker Container Deployment
@@ -208,18 +206,19 @@ Official Docker image: [**`aarkam/aarkam.kdouja`**](https://hub.docker.com/r/aar
 ```bash
 docker pull aarkam/aarkam.kdouja:latest
 # or explicit version
-docker pull aarkam/aarkam.kdouja:v1.0.2
+docker pull aarkam/aarkam.kdouja:v1.0.4
 ```
 
 ### Run Autonomous Engine Daemon
 ```bash
 docker run -d \
   --name kdouja \
-  -p 57771:57771 \
+  -p 7777:7777 \
+  -p 57777:57777 \
   -v kdouja_data:/var/lib/kdouja \
   -e KDOUJA_BASE_DIRECTORY="/var/lib/kdouja" \
   -e KDOUJA_ENABLE_DIRECT_IO="false" \
-  aarkam/aarkam.kdouja:v1.0.2
+  aarkam/aarkam.kdouja:v1.0.4
 ```
 
 ### Run CLI Commands via Container
@@ -242,8 +241,8 @@ dotnet test tests/Aarkam.Kdouja.Tests.Unit -f net10.0
 ```
 
 **Results:**
-* **Total Tests:** 503
-* **Passed:** 503 (100%)
+* **Total Tests:** 519
+* **Passed:** 519 (100%)
 * **Failed:** 0
 * **Warnings:** 0
 

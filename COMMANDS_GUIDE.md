@@ -1,6 +1,6 @@
 # Aarkam Kdouja CLI — Complete Commands Guide
 
-> **Applies to:** `kdouja` / `kdouja-cli` (v1.0.3+)  
+> **Applies to:** `kdouja` / `kdouja-cli` (v1.0.4+)  
 > **Runtime:** .NET 8.0 LTS & .NET 10.0 (`System.CommandLine`)  
 > **Platforms:** Windows x64, Linux x64, macOS, Docker (`aarkam/aarkam.kdouja`)
 
@@ -42,7 +42,7 @@ This guide is the authoritative command-line reference for **Kdouja CLI (`kdouja
 | Command | Aliases | Auth | Safe While `kdoujad` Runs? | Description |
 | :--- | :--- | :---: | :---: | :--- |
 | `kdouja` | — | No* | Yes | Launches interactive REPL shell when called with no arguments |
-| `kdouja --version` | — | No | Yes | Prints clean semantic version (e.g. `1.0.3`) |
+| `kdouja --version` | — | No | Yes | Prints clean semantic version (e.g. `1.0.4`) |
 | `kdouja --help` | `-h`, `-?`, `/?` | No | Yes | Prints root or subcommand usage help |
 | `kdouja auth login` | — | No | Yes | Authenticates operator session (password or Aarkam-issued PEM key) |
 | `kdouja auth logout` | — | No | Yes | Invalidates and deletes `~/.kdouja/credentials.json` |
@@ -93,7 +93,7 @@ All global options are **recursive** and can be placed before or after any subco
 | `--log-file` | `-l` | `FILE` | `null` | Write structured Serilog diagnostic logs to the specified file path |
 | `--log-level` | — | `LEVEL` | `null` | Minimum log level: `Verbose`, `Debug`, `Information`, `Warning`, `Error`, `Fatal` |
 | `--help` | `-h`, `-?`, `/?` | — | — | Show help and usage information for the command |
-| `--version` | — | — | — | Show the clean semantic CLI version (e.g. `1.0.3`) and exit |
+| `--version` | — | — | — | Show the clean semantic CLI version (e.g. `1.0.4`) and exit |
 
 ### Format Resolution Precedence
 
@@ -175,7 +175,7 @@ kdouja auth login --username <USER> [--password <PASS>] [--tenant <TENANT>] [--k
 | `--password` | `-p` | No | *(masked prompt)* | Operator password. Prompts with `*` masking when omitted interactively |
 | `--tenant` | `-t` | No | `system` | Tenant context identifier |
 | `--key-file` | `-k` | No | — | Path to an Aarkam-issued PKCS#8 or RSA PEM private key |
-| `--endpoint` | `-e` | No | `KDOUJA_ENDPOINT` or `http://localhost:57771` | Kdouja server daemon endpoint |
+| `--endpoint` | `-e` | No | `KDOUJA_ENDPOINT` or `http://localhost:7777` | Kdouja server daemon endpoint |
 
 **Behavior & Role Assignment:**
 - First-time password registration on a node (or usernames `admin` / `root`) receives `ClusterAdmin`, `StorageOperator`, `AuthorityOfficer`. Other new password operators receive `StorageOperator`.
@@ -369,7 +369,7 @@ kdouja ping [--endpoint <URL>]
 
 | Option | Short | Required | Default | Description |
 | :--- | :--- | :---: | :--- | :--- |
-| `--endpoint` | `-e` | No | `KDOUJA_ENDPOINT` or `http://localhost:57771` | Target `kdoujad` HTTP/gRPC base URL |
+| `--endpoint` | `-e` | No | `KDOUJA_ENDPOINT` or `http://localhost:7777` | Target `kdoujad` HTTP/gRPC base URL |
 
 **Exit Codes:**
 - `0` — Daemon responded healthy (`HTTP 2xx`)
@@ -380,18 +380,18 @@ kdouja ping [--endpoint <URL>]
 **Examples:**
 ```bash
 kdouja health
-kdouja ping --endpoint http://10.20.30.11:57771 --timeout 5 --json
+kdouja ping --endpoint http://10.20.30.11:7777 --timeout 5 --json
 ```
 
 **Sample JSON Output:**
 ```json
 {
-  "endpoint": "http://localhost:57771",
+  "endpoint": "http://localhost:7777",
   "healthy": true,
   "httpStatusCode": 200,
   "latencyMs": 3.42,
   "healthMessage": "Healthy",
-  "daemonVersion": "1.0.3",
+  "daemonVersion": "1.0.4",
   "daemonStatus": "Healthy",
   "licenseStatus": "Active",
   "licenseTier": "Quarterly Subscription",
@@ -742,7 +742,7 @@ kdouja repl --dir F:\Aarkam\Kdouja\data
 | `KDOUJA_TOKEN` | — | *(none)* | Headless session token override (≥ 12 chars) for CI/CD |
 | `KDOUJA_USER` | — | `service-account` | Operator username reported with `KDOUJA_TOKEN` |
 | `KDOUJA_TENANT` | — | `system` | Tenant namespace reported with `KDOUJA_TOKEN` |
-| `KDOUJA_ENDPOINT` | — | `http://localhost:57771` | Default `kdoujad` server daemon endpoint |
+| `KDOUJA_ENDPOINT` | — | `http://localhost:7777` | Default `kdoujad` server daemon endpoint |
 
 ---
 
@@ -770,8 +770,8 @@ kdouja repl --dir F:\Aarkam\Kdouja\data
 ### Recipe A: Check Daemon Health & Diagnostics
 ```bash
 export KDOUJA_TOKEN="kdj_v1_prod_automation_token_9876543210"
-docker run --rm --network host -e KDOUJA_TOKEN aarkam/aarkam.kdouja:v1.0.3 health --json
-docker run --rm -e KDOUJA_TOKEN -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja aarkam/aarkam.kdouja:v1.0.3 info --json
+docker run --rm --network host -e KDOUJA_TOKEN aarkam/aarkam.kdouja:v1.0.4 health --json
+docker run --rm -e KDOUJA_TOKEN -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja aarkam/aarkam.kdouja:v1.0.4 info --json
 ```
 
 ### Recipe B: Nightly Integrity Check & Verified Backup
@@ -781,20 +781,20 @@ export KDOUJA_TOKEN="kdj_v1_prod_automation_token_9876543210"
 # 1. Verify storage integrity (exit 0 = clean, exit 13 = corruption)
 docker run --rm -e KDOUJA_TOKEN \
   -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja \
-  aarkam/aarkam.kdouja:v1.0.3 verify --deep --json
+  aarkam/aarkam.kdouja:v1.0.4 verify --deep --json
 
 # 2. Create SHA-256 verified backup archive
 docker run --rm -e KDOUJA_TOKEN \
   -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja \
   -v /mnt/backups:/backups \
-  aarkam/aarkam.kdouja:v1.0.3 backup --dest /backups/kdouja-$(date +%F).zip --json
+  aarkam/aarkam.kdouja:v1.0.4 backup --dest /backups/kdouja-$(date +%F).zip --json
 ```
 
 ### Recipe C: License Activation & Fingerprint Extraction (No Auth Required)
 ```bash
-docker run --rm aarkam/aarkam.kdouja:v1.0.3 license fingerprint --json
+docker run --rm aarkam/aarkam.kdouja:v1.0.4 license fingerprint --json
 docker run --rm \
   -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja \
   -v /opt/licenses:/licenses:ro \
-  aarkam/aarkam.kdouja:v1.0.3 license apply --bundle /licenses/kdouja.arklic --dir /var/lib/kdouja
+  aarkam/aarkam.kdouja:v1.0.4 license apply --bundle /licenses/kdouja.arklic --dir /var/lib/kdouja
 ```

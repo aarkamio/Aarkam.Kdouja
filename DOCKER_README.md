@@ -3,7 +3,7 @@
 # Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine
 ### Autonomous Log-Structured Merge Storage Engine, Direct NVMe PageStore & High-Throughput Substrate
 
-[![Version](https://img.shields.io/badge/version-v1.0.3--GA-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Version](https://img.shields.io/badge/version-v1.0.4--GA-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Docker Image](https://img.shields.io/badge/docker-aarkam%2Faarkam.kdouja-2496ED.svg?style=for-the-badge&logo=docker)](https://hub.docker.com/r/aarkam/aarkam.kdouja)
 [![Target OS](https://img.shields.io/badge/platform-Linux%20x64%20%7C%20Windows%20x64-333333.svg?style=for-the-badge&logo=linux)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Architecture](https://img.shields.io/badge/arch-x86__64%20(AVX2)-orange.svg?style=for-the-badge)](https://github.com/aarkamio/Aarkam.Kdouja)
@@ -34,7 +34,7 @@ Engineered strictly for **zero-egress, air-gapped sovereign datacenters**, Kdouj
 ```bash
 docker pull aarkam/aarkam.kdouja:latest
 # or explicit version
-docker pull aarkam/aarkam.kdouja:v1.0.3
+docker pull aarkam/aarkam.kdouja:v1.0.4
 ```
 
 ---
@@ -43,7 +43,7 @@ docker pull aarkam/aarkam.kdouja:v1.0.3
 
 ### Mode A: Autonomous Storage Daemon (`kdoujad`) — Direct I/O Production Setup
 
-Run Kdouja as an autonomous background daemon exposing high-throughput gRPC services (`KeyValueService` and `StorageService`) on port **57771**.
+Run Kdouja as an autonomous background daemon exposing HTTP management/health on port **7777** and high-throughput HTTPS/gRPC services (`KeyValueService` and `StorageService`) on port **57777** (Aarkam V2 Unified Port Matrix `N=7`).
 
 > **Performance Best Practice (Direct I/O & Non-OS NVMe):** Always bind-mount `/var/lib/kdouja` directly onto a **dedicated non-OS NVMe/SSD partition** (`ext4`/`xfs` on Linux, NTFS on Windows) and raise `nofile`/`memlock` ulimits. Avoid Docker's default container overlayfs or OS-drive volumes for production workloads.
 
@@ -51,32 +51,40 @@ Run Kdouja as an autonomous background daemon exposing high-throughput gRPC serv
 # Linux (dedicated NVMe mount at /mnt/nvme/aarkam/kdouja)
 docker run -d \
   --name kdouja-server \
-  -p 57771:57771 \
+  -p 7777:7777 \
+  -p 57777:57777 \
   --ulimit nofile=65536:65536 \
   --ulimit memlock=-1:-1 \
   -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja \
+  -e KDOUJA_HTTP_PORT="7777" \
+  -e KDOUJA_HTTPS_PORT="57777" \
   -e KDOUJA_BASE_DIRECTORY="/var/lib/kdouja" \
   -e KDOUJA_MEMTABLE_FLUSH_MB="64" \
   -e KDOUJA_PAGE_SIZE_BYTES="4096" \
   -e KDOUJA_ENABLE_DIRECT_IO="true" \
   -e KDOUJA_ENABLE_WAL_FSYNC="true" \
-  aarkam/aarkam.kdouja:v1.0.3
+  aarkam/aarkam.kdouja:v1.0.4
 ```
 
 ```powershell
 # Windows (Docker Desktop — dedicated non-OS NVMe drive F:\)
 docker run -d `
   --name kdouja-server `
-  -p 57771:57771 `
+  -p 7777:7777 `
+  -p 57777:57777 `
   -v "F:\Aarkam\Kdouja\data:/var/lib/kdouja" `
+  -e KDOUJA_HTTP_PORT="7777" `
+  -e KDOUJA_HTTPS_PORT="57777" `
   -e KDOUJA_ENABLE_DIRECT_IO="true" `
   -e KDOUJA_MEMTABLE_FLUSH_MB="64" `
-  aarkam/aarkam.kdouja:v1.0.3
+  aarkam/aarkam.kdouja:v1.0.4
 ```
 
 Check server health:
 ```bash
-curl http://localhost:57771/healthz
+curl http://localhost:7777/healthz
+# or over HTTPS:
+curl -k https://localhost:57777/healthz
 ```
 
 ---
@@ -133,6 +141,10 @@ docker run -it --rm \
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
+| `KDOUJA_HTTP_PORT` | `7777` | Daemon HTTP listening port (Aarkam V2 Port Matrix `N=7`) |
+| `KDOUJA_HTTPS_PORT` | `57777` | Daemon HTTPS/gRPC listening port (Aarkam V2 Port Matrix `N=7`) |
+| `KDOUJA_ENABLE_HTTPS` | `true` | Enable HTTPS TLS listener (auto-provisions self-signed cert if none supplied) |
+| `KDOUJA_TLS_CERT_PATH` | *(Auto self-signed)* | Optional path to PFX or PEM TLS certificate |
 | `KDOUJA_BASE_DIRECTORY` | `/var/lib/kdouja` | Path to persistent database directory |
 | `KDOUJA_MEMTABLE_FLUSH_MB` | `64` | Size threshold in MB to flush MemTable to L0 SSTable |
 | `KDOUJA_MAX_L0_FILES` | `4` | Number of L0 SSTables before triggering compaction |
@@ -161,11 +173,12 @@ See [`docker-compose.yml`](./docker-compose.yml):
 ```yaml
 services:
   kdouja:
-    image: aarkam/aarkam.kdouja:v1.0.3
+    image: aarkam/aarkam.kdouja:v1.0.4
     container_name: aarkam-kdouja
     restart: unless-stopped
     ports:
-      - "57771:57771"
+      - "7777:7777"
+      - "57777:57777"
     ulimits:
       nofile:
         soft: 65536
@@ -174,6 +187,9 @@ services:
         soft: -1
         hard: -1
     environment:
+      - KDOUJA_HTTP_PORT=7777
+      - KDOUJA_HTTPS_PORT=57777
+      - KDOUJA_ENABLE_HTTPS=true
       - KDOUJA_BASE_DIRECTORY=/var/lib/kdouja
       - KDOUJA_ENABLE_DIRECT_IO=true
       - KDOUJA_PAGE_SIZE_BYTES=4096
@@ -186,7 +202,7 @@ services:
       # Bind-mount directly to a non-OS NVMe/SSD partition (override via KDOUJA_HOST_DATA_DIR)
       - ${KDOUJA_HOST_DATA_DIR:-/mnt/nvme/aarkam/kdouja}:/var/lib/kdouja
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:57771/healthz"]
+      test: ["CMD", "curl", "-f", "http://localhost:7777/healthz"]
       interval: 10s
       timeout: 3s
       retries: 3
@@ -201,4 +217,3 @@ services:
 - **Zero Kernel Thrashing**: Sector-aligned Direct I/O eliminates dirty-page memory leaks on long-running nodes.
 - **Documentation**: [https://github.com/aarkamio/Aarkam.Kdouja](https://github.com/aarkamio/Aarkam.Kdouja)
 - **CLI Commands Guide**: [`COMMANDS_GUIDE.md`](./COMMANDS_GUIDE.md)
-- **Multi-Language gRPC Integration Guide**: [`MULTI_LANGUAGE_INTEGRATION_GUIDE.md`](./MULTI_LANGUAGE_INTEGRATION_GUIDE.md) ([`protos/kdouja.proto`](./protos/kdouja.proto))
