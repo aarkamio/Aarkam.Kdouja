@@ -53,8 +53,8 @@
 
 ## 3. Package Contents & Artifacts
 
-* **`kdouja-v1.0.4-linux-x64.zip`**: Linux server daemon (`kdoujad`), CLI (`kdouja` / `kdouja-cli`), automated installer (`install-kdouja.sh`), runtime dependencies, and documentation.
-* **`kdouja-v1.0.4-win-x64.zip`**: Windows server daemon (`kdoujad.exe`), CLI (`kdouja.exe` / `kdouja-cli.exe`), automated installer (`install-kdouja.ps1`), runtime dependencies, and documentation.
+* **`kdouja-v1.0.4-linux-x64.zip`**: **Self-contained** Linux x64 release (bundled .NET 10 runtime — zero host .NET installation required), server daemon (`kdoujad`), CLI (`kdouja` / `kdouja-cli`), automated installer (`install-kdouja.sh`), and documentation.
+* **`kdouja-v1.0.4-win-x64.zip`**: **Self-contained** Windows x64 release (bundled .NET 10 runtime — zero host .NET installation required), server daemon (`kdoujad.exe`), CLI (`kdouja.exe` / `kdouja-cli.exe`), automated installer (`install-kdouja.ps1`), and documentation.
 * **`install-kdouja.sh`**: Standalone Linux production installation script (`HTTP 7777` / `HTTPS 57777`).
 * **`install-kdouja.ps1`**: Standalone Windows production installation script (`HTTP 7777` / `HTTPS 57777`).
 * **`DOCKER_README.md`**: Official Docker Hub documentation for `aarkam/aarkam.kdouja:v1.0.4`.
@@ -66,6 +66,6 @@
 ## 4. Verification Checksums
 
 ```text
-23d2f2dd0a86134b19c5c05ad43ff6021e882934a8c8d3e8a8d00654027ae291  kdouja-v1.0.4-linux-x64.zip
-d36238f04016729a1609a2fa6e71d672750ac5d0b7e9b62c4c146f8dab0e96ad  kdouja-v1.0.4-win-x64.zip
+98901a366534a155b5902ca1a7e9751f7edc1dc60600294e8ad9316da8ad21d7  kdouja-v1.0.4-linux-x64.zip
+05b2bdfe75475f124ee7e31f67f48c1aab3f8c177ee780e98b152dc864993ba1  kdouja-v1.0.4-win-x64.zip
 ```

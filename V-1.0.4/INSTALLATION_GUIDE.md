@@ -1,6 +1,6 @@
 # Aarkam Kdouja Installation & Deployment Guide (Version V-1.0.4)
 
-This guide covers the deployment of **Aarkam Kdouja** (Server Daemon and CLI) on Linux and Windows platforms with automatic environment PATH configuration and **Aarkam V2 Unified Port Matrix (`N=7`)** bindings (**HTTP `7777` / HTTPS `57777`**).
+This guide covers the deployment of **Aarkam Kdouja** (Server Daemon and CLI) on Linux and Windows platforms with automatic environment PATH configuration, **zero .NET runtime prerequisites** (self-contained `.NET 10` bundles), and **Aarkam V2 Unified Port Matrix (`N=7`)** bindings (**HTTP `7777` / HTTPS `57777`**).
 
 ---
 
