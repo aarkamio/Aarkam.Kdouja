@@ -9,7 +9,7 @@
 | **Compliance Level** | Saudi NCA ECC-2:2024, FIPS 140-3 Zero-Trust Architecture |
 | **Default Ports (Matrix `N=7`)** | HTTP **`7777`** / HTTPS & gRPC **`57777`** *(Loopback default; `0.0.0.0` with `KDOUJA_API_KEY`)* |
 | **Target Distribution** | Zero-Egress Air-Gapped Datacenters (Linux x64, Windows Server x64, Docker, NuGet) |
-| **Verification Baseline** | 39/39 Licensing Security Tests + 365/365 SDK Tests Passing (100%) across .NET 8.0 & 10.0 |
+| **Verification Baseline** | 41/41 Licensing Security Tests + 365/365 SDK Tests Passing (100%) across .NET 8.0 & 10.0 |
 | **Official Repository** | `https://github.com/aarkamio/Aarkam.Kdouja` |
 | **Official Docker Image** | `https://hub.docker.com/r/aarkam/aarkam.kdouja:v1.0.6` |
 
@@ -23,6 +23,7 @@
 - **Private Machine-Bound HMAC-V3 Seals (`AUDIT-V3` / `TRIAL-V3`)**: Trial and audit seals are keyed with an internal private pepper combined with the host's Win32 Registry `MachineGuid` (or `/etc/machine-id`) and sorted physical MACs—eliminating `COMPUTERNAME` spoofing and offline forgery.
 - **Multi-Store Anti-Reset Anchoring & Anti-Downgrade**: Trial anchors persist across `LocalAppData`, `ProgramData`, and Windows `HKCU\Software\Aarkam\Kdouja\Anchors` (fail-closed on persistence failure). Once a machine activates a commercial license, it cannot downgrade back to a free trial (`TrialFailed_PriorCommercialActivation`).
 - **Monotonic Clock-Rollback & Freeze Detection**: High-water-mark tracking (`LastSeenUtc`) is enforced for both trials and paid licenses, combined with release-floor validation (`MinimumPlausibleUtc`) and monotonic tick-vs-wall-clock freeze detection.
+- **Unified Cross-Ecosystem Hardware Fingerprint & Multi-Cluster Activation**: Canonical `ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}` node identity shared identically across Kdouja, Rokka (`am`), Abodi, Aarkam.IO, and the Aarkam Portal, with full multi-cluster `AuthorizedClusters` and unified `Product = "Aarkam"` cross-activation support.
 - **V3 Canonical Envelope Signing + Offline RSA-Signed CRL (`kdouja.crl`)**: Full canonical signature binding over all bundle fields (including AES-256-GCM encryption support) and offline revocation by license ID or signing certificate SHA-256.
 - **In-Memory Authenticity Sealing & Zero Release Test Hooks**: `ConditionalWeakTable` runtime evaluation seals defeat reflection injection; all test hooks (`KDOUJA_TEST_HOOKS`) and test `InternalsVisibleTo` attributes are strictly excluded from Release NuGet & binary builds.
 - **Complete Write & Quota Enforcement**: Pre-write `MaxCapacityBytes` enforcement across `KeyValueEngine` and `PageStore`, `MaxStorageNodes` quota validation, and license gates on `CompactAsync`, `PageStore.ReleasePageAsync`, `DeleteSegmentAsync`, and `PageStoreDefragmenter`. Read operations remain open on expiry for safe data recovery.
@@ -74,6 +75,6 @@
 ## 4. Verification Checksums
 
 ```text
-a17914265abb3c5258df338756d6da627ae249c58257e697d0a83730feebda99  kdouja-v1.0.6-linux-x64.zip
-6782552a11878ba3abf0d7d3580dcd914f04ac2f1a77eb7776ccac877d3bbe6b  kdouja-v1.0.6-win-x64.zip
+77e923d3a26fe19761c6d8a2833cd93de263d14697d7828efaf86e0dd47184ae  kdouja-v1.0.6-linux-x64.zip
+3b7a438098bf1db32f2d753534464d582ff5087e602a29f73748ce53ad7ed7ca  kdouja-v1.0.6-win-x64.zip
 ```

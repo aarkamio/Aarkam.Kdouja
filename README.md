@@ -235,7 +235,7 @@ Kdouja operates **100% offline / air-gapped** with zero phone-home telemetry. Ev
 | State | Duration | Quotas | Behavior |
 | :--- | :--- | :--- | :--- |
 | **Community Evaluation Trial** | **30 Days (Machine-Wide)** | Up to 10 TB, 1 Storage Node | Starts automatically on first run on a fresh machine. Deleting the database folder does **not** reset the trial (anchored across OS data stores & Windows `HKCU` Registry with private HMAC-V3 seals). |
-| **Commercial / Sovereign License** | **Quarterly / Annual / Multi-Year** | Tier-defined capacity & storage nodes | Cryptographically bound to the host's deterministic hardware fingerprint (`ARK-FP-...`) via RSA-4096 / SHA-512 PSS `.arkbundle` / `.arklic`. |
+| **Commercial / Sovereign License** | **Quarterly / Annual / Multi-Year** | Tier-defined capacity & storage nodes | Cryptographically bound to the host's deterministic hardware fingerprint (`ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}`) via RSA-4096 / SHA-512 PSS `.arkbundle` / `.arklic`. |
 | **Expired / Tampered / Revoked** | Immediate lock | **Reads allowed**, **Writes blocked** | `PutAsync`, `DeleteAsync`, `WriteBatchAsync`, `CompactAsync`, and `PageStore` writes throw `LicenseViolationException` (`KdoujaLicenseException` in SDK). Read operations stay open so operators can inspect, back up, and recover data. |
 
 ---
@@ -244,7 +244,7 @@ Kdouja operates **100% offline / air-gapped** with zero phone-home telemetry. Ev
 
 When your .NET application embeds Kdouja (via `Aarkam.Kdouja.SDK.Embedded` or `Aarkam.Kdouja.Engine`), follow these 4 steps:
 
-#### Step 1: Extract the Target Machine's Node Fingerprint (`ARK-FP-...`)
+#### Step 1: Extract the Target Machine's Node Fingerprint (`ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}`)
 
 Run this **on the exact server / VM / machine** where your app will execute:
 
@@ -254,7 +254,7 @@ Run this **on the exact server / VM / machine** where your app will execute:
 
   string nodeFp = EmbeddedKdoujaExtensions.GetNodeFingerprint();
   Console.WriteLine($"Node Fingerprint: {nodeFp}");
-  // Example: ARK-FP-AD8FF9EE-77AEB122-F222165B
+  // Example: ARK-T7YO6FP145WWK2Z-9FFE0180-65E78C90-46AB5FFE
   ```
 * **Option 2 — In C# using `Aarkam.Kdouja.Engine` directly:**
   ```csharp
@@ -269,7 +269,7 @@ Run this **on the exact server / VM / machine** where your app will execute:
 
 #### Step 2: Issue the Node-Bound Activation Bundle (`.arkbundle` / `.arklic`)
 
-Provide the `ARK-FP-...` fingerprint to your Aarkam account representative or sovereign licensing portal to receive your RSA-4096 signed `.arkbundle` (or `.arklic`) file.
+Provide the `ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}` fingerprint to your Aarkam account representative or sovereign licensing portal to receive your RSA-4096 signed `.arkbundle` (or `.arklic`) file.
 
 #### Step 3: Register the License in Your Embedded Application
 

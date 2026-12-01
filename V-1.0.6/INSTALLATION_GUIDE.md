@@ -64,7 +64,7 @@ sudo ./install-kdouja.sh --service
 Kdouja enforces offline sovereign licensing (`RSA-4096 / SHA-512 PSS` + private machine-bound `HMAC-V3` seals + anti-reset OS/Registry anchoring + offline `kdouja.crl` revocation + pre-write capacity/node quotas) with **zero phone-home telemetry**.
 
 - **30-Day Machine-Wide Community Evaluation Trial**: Automatically granted once per fresh machine (up to 10 TB, 1 node). Deleting the data directory does **not** reset the trial.
-- **Commercial / Sovereign License**: Hardware-locked to the host's deterministic fingerprint (`ARK-FP-...`) via an Aarkam-signed `.arkbundle` or `.arklic` file.
+- **Commercial / Sovereign License**: Hardware-locked to the host's deterministic fingerprint (`ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}`) via an Aarkam-signed `.arkbundle` or `.arklic` file.
 - **Read-Only Fallback on Expiry**: If a trial or license expires, write operations are blocked while **read operations remain allowed** so operators can safely inspect, back up, and recover data.
 
 ---
@@ -79,7 +79,7 @@ dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.0.6
 dotnet add package Aarkam.Kdouja.SDK.AspNetCore --version 1.0.6
 ```
 
-#### Step 1 — Extract the Target Host's Node Fingerprint (`ARK-FP-...`)
+#### Step 1 — Extract the Target Host's Node Fingerprint (`ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}`)
 
 Run on the exact deployment server/VM:
 
@@ -88,7 +88,7 @@ using Aarkam.Kdouja.SDK.Embedded;
 
 string fp = EmbeddedKdoujaExtensions.GetNodeFingerprint();
 Console.WriteLine($"Node Fingerprint: {fp}");
-// Example: ARK-FP-AD8FF9EE-77AEB122-F222165B
+// Example: ARK-T7YO6FP145WWK2Z-9FFE0180-65E78C90-46AB5FFE
 ```
 
 *(Or run `kdouja license fingerprint --table` on the host.)*
