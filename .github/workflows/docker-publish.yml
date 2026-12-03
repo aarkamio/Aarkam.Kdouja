@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Image Version Tag (e.g. 1.0.2)'
+        description: 'Image Version Tag (e.g. 1.0.7)'
         required: true
-        default: '1.0.2'
+        default: '1.0.7'
       release_tag:
-        description: 'GitHub Release Tag to fetch binary from (e.g. kdouja-v1.0.2 or v1.0.2)'
+        description: 'GitHub Release Tag to fetch binary from (e.g. kdouja-v1.0.7 or v1.0.7)'
         required: false
-        default: 'kdouja-v1.0.2'
+        default: 'kdouja-v1.0.7'
 
 permissions:
   contents: read
@@ -34,16 +34,22 @@ jobs:
 
       - name: Resolve Version and Tag
         id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG_NAME: ${{ github.event.release.tag_name }}
+          INPUT_RELEASE_TAG: ${{ github.event.inputs.release_tag }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
-          if [ "${{ github.event_name }}" = "release" ]; then
-            RAW_TAG="${{ github.event.release.tag_name }}"
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "release" ]; then
+            RAW_TAG="${RELEASE_TAG_NAME}"
           else
-            RAW_TAG="${{ github.event.inputs.release_tag }}"
-            if [ -z "$RAW_TAG" ]; then
-              RAW_TAG="kdouja-v${{ github.event.inputs.version }}"
+            RAW_TAG="${INPUT_RELEASE_TAG}"
+            if [ -z "${RAW_TAG}" ]; then
+              RAW_TAG="kdouja-v${INPUT_VERSION}"
             fi
           fi
-          
+
           # Clean version: strip "kdouja-v", "kdouja-", "v-", "v"
           CLEAN_VER="${RAW_TAG#kdouja-v}"
           CLEAN_VER="${CLEAN_VER#kdouja-}"
@@ -51,19 +57,27 @@ jobs:
           CLEAN_VER="${CLEAN_VER#v}"
           CLEAN_VER="${CLEAN_VER#-}"
           if [ -z "${CLEAN_VER}" ]; then
-            CLEAN_VER="${{ github.event.inputs.version || '1.0.2' }}"
+            CLEAN_VER="${INPUT_VERSION:-1.0.7}"
           fi
-          
-          echo "version=${CLEAN_VER}" >> $GITHUB_OUTPUT
-          echo "release_tag=${RAW_TAG}" >> $GITHUB_OUTPUT
+
+          # Strictly validate semver-like characters to prevent tag/path injection
+          if ! [[ "${CLEAN_VER}" =~ ^[0-9A-Za-z._-]+$ ]]; then
+            echo "FATAL: Invalid resolved version '${CLEAN_VER}'"
+            exit 1
+          fi
+
+          echo "version=${CLEAN_VER}" >> "$GITHUB_OUTPUT"
+          echo "release_tag=${RAW_TAG}" >> "$GITHUB_OUTPUT"
           echo "Resolved Version: ${CLEAN_VER}, Release Tag: ${RAW_TAG}"
 
       - name: Stage Release Payload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
           RAW_TAG: ${{ steps.meta.outputs.release_tag }}
           CLEAN_VER: ${{ steps.meta.outputs.version }}
         run: |
+          set -euo pipefail
           mkdir -p dist/linux /tmp/release-asset
           
           if [ -f "dist/linux/kdoujad" ]; then
@@ -90,17 +104,17 @@ jobs:
                 FOUND=true
                 echo "Downloaded via gh release from aarkamio/Aarkam.Kdouja with tag $t"
                 break
-              elif gh release download "$t" --repo "${{ github.repository }}" --pattern "*kdouja*linux*.zip" --dir /tmp/release-asset; then
+              elif gh release download "$t" --repo "${GITHUB_REPO}" --pattern "*kdouja*linux*.zip" --dir /tmp/release-asset; then
                 FOUND=true
-                echo "Downloaded via gh release from ${{ github.repository }} with tag $t"
+                echo "Downloaded via gh release from ${GITHUB_REPO} with tag $t"
                 break
               elif gh release download "$t" --repo "aarkamio/Aarkam" --pattern "*kdouja*linux*.zip" --dir /tmp/release-asset; then
                 FOUND=true
                 echo "Downloaded via gh release from aarkamio/Aarkam with tag $t"
                 break
-              elif gh release download "$t" --repo "${{ github.repository }}" --pattern "*linux*.zip" --dir /tmp/release-asset; then
+              elif gh release download "$t" --repo "${GITHUB_REPO}" --pattern "*linux*.zip" --dir /tmp/release-asset; then
                 FOUND=true
-                echo "Downloaded generic linux zip via gh release from ${{ github.repository }} with tag $t"
+                echo "Downloaded generic linux zip via gh release from ${GITHUB_REPO} with tag $t"
                 break
               fi
             done
@@ -118,7 +132,7 @@ jobs:
               )
               for url in "${CANDIDATE_URLS[@]}"; do
                 echo "Probing URL: $url"
-                if curl -sSL -f ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} -o /tmp/release-asset/kdouja-linux-x64.zip "$url"; then
+                if curl -sSL -f ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} -o "/tmp/release-asset/kdouja-v${CLEAN_VER}-linux-x64.zip" "$url"; then
                   FOUND=true
                   echo "Successfully downloaded via curl: $url"
                   break
@@ -134,9 +148,26 @@ jobs:
                 FOUND=true
               elif [ -f "V-${CLEAN_VER}/linux/kdoujad" ]; then
                 echo "Using pre-extracted binaries from V-${CLEAN_VER}/linux/"
-                cp -r V-${CLEAN_VER}/linux/* dist/linux/
+                cp -r "V-${CLEAN_VER}/linux/"* dist/linux/
                 FOUND=true
               fi
+            fi
+
+            # Verify SHA-256 checksum against local SHA256SUMS.txt if available
+            if [ -f "V-${CLEAN_VER}/SHA256SUMS.txt" ]; then
+              for z in /tmp/release-asset/*linux*.zip; do
+                [ -f "$z" ] || continue
+                ZBASE="$(basename "$z")"
+                EXPECTED="$(grep -i " ${ZBASE}\$" "V-${CLEAN_VER}/SHA256SUMS.txt" | awk '{print tolower($1)}' | head -n 1 || true)"
+                if [ -n "$EXPECTED" ]; then
+                  ACTUAL="$(sha256sum "$z" | awk '{print tolower($1)}')"
+                  if [ "$ACTUAL" != "$EXPECTED" ]; then
+                    echo "FATAL: SHA-256 mismatch for ${ZBASE}! Expected ${EXPECTED}, got ${ACTUAL}"
+                    exit 1
+                  fi
+                  echo "Verified SHA-256 for ${ZBASE}: ${ACTUAL}"
+                fi
+              done
             fi
 
             # Extract ALL downloaded zip archives into dist/linux/
@@ -147,16 +178,23 @@ jobs:
             done
           fi
           
-          # Stage installer script if available
+          # Stage installer and entrypoint scripts if missing from zip
           if [ -f "V-${CLEAN_VER}/linux/install-kdouja.sh" ] && [ ! -f "dist/linux/install-kdouja.sh" ]; then
             cp "V-${CLEAN_VER}/linux/install-kdouja.sh" dist/linux/
           fi
+          if [ -f "entrypoint.sh" ] && [ ! -f "dist/linux/entrypoint.sh" ]; then
+            cp "entrypoint.sh" dist/linux/entrypoint.sh
+          fi
 
-          # Validation of required binary
+          # Validation of required binary and entrypoint
           if [ ! -f "dist/linux/kdoujad" ]; then
             echo "FATAL: Required kdoujad binary not found in dist/linux/!"
             echo "Contents of dist/linux:"
             ls -la dist/linux/ || true
+            exit 1
+          fi
+          if [ ! -f "dist/linux/entrypoint.sh" ]; then
+            echo "FATAL: Required entrypoint.sh not found in dist/linux/!"
             exit 1
           fi
 

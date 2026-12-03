@@ -1,6 +1,14 @@
-# Aarkam.Kdouja (Storage Engine v1.0.6)
+# Aarkam.Kdouja (Storage Engine v1.0.7)
 
-[![Version](https://img.shields.io/badge/version-kdouja--v1.0.6-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
+> **⚠️ BETA RELEASE (`v1.0.7-beta`) — INCLUDES 30-DAY FREE EVALUATION TRIAL**
+>
+> **Aarkam.Kdouja** is currently in **Public Beta (`v1.0.7`)**. Fresh installations automatically include a **30-day, machine-wide Community Evaluation Trial** (up to **10 TB** storage, **1 node**, 100% offline with zero phone-home telemetry).
+>
+> For commercial activation, `.arkbundle` / `.arklic` provisioning, and air-gapped cluster deployment, see the **[Official Aarkam Wiki — Sovereign Licensing & Activation Guide](https://aarkam.io/wiki/installation/sovereign-licensing-arkbundle-vs-arklic)**.
+
+[![Status: Beta](https://img.shields.io/badge/Status-Public%20Beta%20v1.0.7-orange.svg?style=for-the-badge)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Free Trial: 30 Days](https://img.shields.io/badge/Free%20Trial-30%20Days%20%7C%2010%20TB-00A86B.svg?style=for-the-badge)](https://aarkam.io/wiki/installation/sovereign-licensing-arkbundle-vs-arklic)
+[![Version](https://img.shields.io/badge/version-kdouja--v1.0.7-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Docker Image](https://img.shields.io/badge/docker-aarkam%2Faarkam.kdouja-2496ED.svg?style=for-the-badge&logo=docker)](https://hub.docker.com/r/aarkam/aarkam.kdouja)
 [![GitHub Repo](https://img.shields.io/badge/github-aarkamio%2FAarkam.Kdouja-181717.svg?style=for-the-badge&logo=github)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![.NET Multi-Target](https://img.shields.io/badge/.NET-8.0%20(LTS)%20%7C%2010.0-512BD4.svg?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
@@ -11,7 +19,9 @@
 
 **Aarkam.Kdouja** is an enterprise-grade, high-performance standalone Log-Structured Merge-tree (LSM-tree) and physical Direct I/O block storage engine engineered in C# for modern .NET runtimes (.NET 8.0 LTS and .NET 10.0).
 
-Designed to be consumed both as an **in-process embedded storage engine** (analogous to RocksDB, Pebble, or SQLite) and as an **autonomous daemon** (`kdoujad`) with dedicated administrative tooling (`kdouja`) and a production Docker container (`aarkam/aarkam.kdouja`).
+Designed to be consumed both as an **in-process embedded storage engine** (analogous to RocksDB, Pebble, or SQLite) and as an **autonomous daemon** (`kdoujad`) with dedicated administrative tooling (`kdouja`) and a production Docker container (`aarkam/aarkam.kdouja:v1.0.7`).
+
+> **v1.0.7 Documentation:** [Installation & Installer Parameters Guide](./V-1.0.7/INSTALLATION_GUIDE.md) · [Complete CLI Commands Guide](./COMMANDS_GUIDE.md) · [Docker Deployment Guide](./DOCKER_README.md) · [v1.0.7 Release Notes](./V-1.0.7/RELEASE_NOTES.md)
 
 ---
 
@@ -58,7 +68,7 @@ Designed to be consumed both as an **in-process embedded storage engine** (analo
 2. **True Hardware Direct I/O**: `FILE_FLAG_NO_BUFFERING` (Windows) and `O_DIRECT` (Linux) bypass kernel page-cache double buffering.
 3. **100% Managed .NET 8 & .NET 10**: Zero Cgo/P/Invoke overhead, SIMD xxHash64 Bloom filters, native AOT & trimming ready.
 4. **Hardware-Accelerated WAL AES-256 Encryption**: Data at rest is encrypted before hitting disk (Saudi NCA ECC-2:2024 / FIPS 140-3 compliant).
-5. **Hardened Air-Gapped Sovereign Licensing (v1.0.6)**: RSA-4096 / SHA-512 PSS activation bundles, private machine-bound HMAC-V3 seals, Windows Registry + OS multi-store anchoring, monotonic clock-rollback protection, anti-downgrade locks, offline RSA-signed CRL (`kdouja.crl`), and pre-write capacity/node quota enforcement.
+5. **Hardened Air-Gapped Sovereign Licensing (v1.0.7)**: RSA-4096 / SHA-512 PSS activation bundles, private machine-bound HMAC-V3 seals, Windows Registry + OS multi-store anchoring, monotonic clock-rollback protection, anti-downgrade locks, offline RSA-signed CRL (`kdouja.crl`), and pre-write capacity/node quota enforcement.
 
 ---
 
@@ -75,7 +85,7 @@ Aarkam.Kdouja.SAT/
 ├── tests/
 │   ├── Aarkam.Kdouja.Tests.Common/     # Shared test infrastructure & temporary directories
 │   └── Aarkam.Kdouja.Tests.Unit/       # Automated unit & licensing security tests (net8.0 + net10.0)
-├── nuget/                              # Generated NuGet packages (v1.0.6)
+├── nuget/                              # Generated NuGet packages (v1.0.7)
 └── Aarkam.Kdouja.slnx                  # Solution descriptor
 ```
 
@@ -83,13 +93,13 @@ Aarkam.Kdouja.SAT/
 
 ## 🚀 1. In-Process Embedded Engine Usage
 
-> **Recommended for .NET Applications:** Use the self-contained **`Aarkam.Kdouja.SDK.Embedded`** (`1.0.6`) package for clean DI registration, fluent `.WithActivation(...)`, `appsettings.json` binding, OpenTelemetry, and `/healthz` integration. Or reference **`Aarkam.Kdouja.Engine`** (`1.0.6`) directly for low-level engine control.
+> **Recommended for .NET Applications:** Use the self-contained **`Aarkam.Kdouja.SDK.Embedded`** (`1.0.7`) package for clean DI registration, fluent `.WithActivation(...)`, `appsettings.json` binding, OpenTelemetry, and `/healthz` integration. Or reference **`Aarkam.Kdouja.Engine`** (`1.0.7`) directly for low-level engine control.
 
 ### Option A — Via `Aarkam.Kdouja.SDK.Embedded` (Recommended)
 
 ```bash
-dotnet add package Aarkam.Kdouja.SDK --version 1.0.6
-dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.0.6
+dotnet add package Aarkam.Kdouja.SDK --version 1.0.7
+dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.0.7
 ```
 
 ```csharp
@@ -107,7 +117,7 @@ builder.Services.AddKdouja(builder.Configuration)
 ### Option B — Direct `Aarkam.Kdouja.Engine` Usage
 
 ```xml
-<PackageReference Include="Aarkam.Kdouja.Engine" Version="1.0.6" />
+<PackageReference Include="Aarkam.Kdouja.Engine" Version="1.0.7" />
 ```
 
 ```csharp
@@ -183,7 +193,7 @@ kdouja license reaudit --dir /var/lib/kdouja
 Run Kdouja as an autonomous database daemon (Aarkam V2 Port Matrix `N=7`: HTTP `7777` / HTTPS `57777`):
 
 ```bash
-# Security default in v1.0.6: binds to 127.0.0.1 (loopback) unless KDOUJA_API_KEY is set.
+# Security default in v1.0.7: binds to 127.0.0.1 (loopback) unless KDOUJA_API_KEY is set.
 # To expose on 0.0.0.0 with authenticated HTTP & gRPC:
 export KDOUJA_API_KEY="your-strong-secret-api-key"
 export KDOUJA_BASE_DIRECTORY="/var/lib/kdouja"
@@ -217,7 +227,7 @@ docker run -d \
   -e KDOUJA_BASE_DIRECTORY="/var/lib/kdouja" \
   -e KDOUJA_API_KEY="your-strong-secret-api-key" \
   -e KDOUJA_ENABLE_DIRECT_IO="false" \
-  aarkam/aarkam.kdouja:v1.0.6
+  aarkam/aarkam.kdouja:v1.0.7
 
 # Apply license inside the container volume (one-time per node)
 docker exec kdouja kdouja license apply --file /etc/kdouja/license.arkbundle --dir /var/lib/kdouja
@@ -350,11 +360,11 @@ kdouja license apply --file /path/to/kdouja-license.arkbundle --dir /var/lib/kdo
 kdouja license status --dir /var/lib/kdouja
 ```
 
-### Offline Revocation Lists (`kdouja.crl`) & Security Guarantees (v1.0.6)
+### Offline Revocation Lists (`kdouja.crl`) & Security Guarantees (v1.0.7)
 
 * **Offline CRL**: Place an Aarkam-signed `kdouja.crl` file inside `BaseDirectory` (or `%ProgramData%/Aarkam/Kdouja/kdouja.crl` / `/var/lib/aarkam/kdouja/kdouja.crl`) to revoke compromised license IDs or signing certificates completely offline.
 * **Anti-Reset & Anti-Downgrade**: Once a machine activates a commercial license, it cannot downgrade back to a free trial (`TrialFailed_PriorCommercialActivation`). Rolling back the system clock beyond 24 hours or freezing the clock triggers `ClockRollbackDetected`.
-* **Automatic Upgrade Re-Audit**: When upgrading the engine binary (e.g., `1.0.5` → `1.0.6`), Kdouja automatically re-verifies the node fingerprint and reseals `.kdouja_audit`.
+* **Automatic Upgrade Re-Audit**: When upgrading the engine binary (e.g., `1.0.5` → `1.0.7`), Kdouja automatically re-verifies the node fingerprint and reseals `.kdouja_audit`.
 
 ---
 

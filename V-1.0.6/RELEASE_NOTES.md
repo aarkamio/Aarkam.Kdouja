@@ -75,6 +75,6 @@
 ## 4. Verification Checksums
 
 ```text
-77e923d3a26fe19761c6d8a2833cd93de263d14697d7828efaf86e0dd47184ae  kdouja-v1.0.6-linux-x64.zip
-3b7a438098bf1db32f2d753534464d582ff5087e602a29f73748ce53ad7ed7ca  kdouja-v1.0.6-win-x64.zip
+18b272d2eab44d906fe3ab8aa5c34f8bb19be5cfe5cb61a362faa0de7829886a  kdouja-v1.0.6-linux-x64.zip
+d11bcc5b953cb9b9687f7a8800e6973ef08f0fd7ceec5d47c143930088ac5572  kdouja-v1.0.6-win-x64.zip
 ```
