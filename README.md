@@ -1,14 +1,14 @@
-# Aarkam.Kdouja (Storage Engine v1.0.7)
+# Aarkam.Kdouja (Storage Engine v1.0.8)
 
-> **⚠️ BETA RELEASE (`v1.0.7-beta`) — INCLUDES 30-DAY FREE EVALUATION TRIAL**
+> **⚠️ BETA RELEASE (`v1.0.8-beta`) — INCLUDES 30-DAY FREE EVALUATION TRIAL**
 >
-> **Aarkam.Kdouja** is currently in **Public Beta (`v1.0.7`)**. Fresh installations automatically include a **30-day, machine-wide Community Evaluation Trial** (up to **10 TB** storage, **1 node**, 100% offline with zero phone-home telemetry).
+> **Aarkam.Kdouja** is currently in **Public Beta (`v1.0.8`)**. Fresh installations automatically include a **30-day, machine-wide Community Evaluation Trial** (up to **10 TB** storage, **1 node**, 100% offline with zero phone-home telemetry).
 >
 > For commercial activation, `.arkbundle` / `.arklic` provisioning, and air-gapped cluster deployment, see the **[Official Aarkam Wiki — Sovereign Licensing & Activation Guide](https://aarkam.io/wiki/installation/sovereign-licensing-arkbundle-vs-arklic)**.
 
-[![Status: Beta](https://img.shields.io/badge/Status-Public%20Beta%20v1.0.7-orange.svg?style=for-the-badge)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Status: Beta](https://img.shields.io/badge/Status-Public%20Beta%20v1.0.8-orange.svg?style=for-the-badge)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Free Trial: 30 Days](https://img.shields.io/badge/Free%20Trial-30%20Days%20%7C%2010%20TB-00A86B.svg?style=for-the-badge)](https://aarkam.io/wiki/installation/sovereign-licensing-arkbundle-vs-arklic)
-[![Version](https://img.shields.io/badge/version-kdouja--v1.0.7-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Version](https://img.shields.io/badge/version-kdouja--v1.0.8-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Docker Image](https://img.shields.io/badge/docker-aarkam%2Faarkam.kdouja-2496ED.svg?style=for-the-badge&logo=docker)](https://hub.docker.com/r/aarkam/aarkam.kdouja)
 [![GitHub Repo](https://img.shields.io/badge/github-aarkamio%2FAarkam.Kdouja-181717.svg?style=for-the-badge&logo=github)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![.NET Multi-Target](https://img.shields.io/badge/.NET-8.0%20(LTS)%20%7C%2010.0-512BD4.svg?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
@@ -19,9 +19,18 @@
 
 **Aarkam.Kdouja** is an enterprise-grade, high-performance standalone Log-Structured Merge-tree (LSM-tree) and physical Direct I/O block storage engine engineered in C# for modern .NET runtimes (.NET 8.0 LTS and .NET 10.0).
 
-Designed to be consumed both as an **in-process embedded storage engine** (analogous to RocksDB, Pebble, or SQLite) and as an **autonomous daemon** (`kdoujad`) with dedicated administrative tooling (`kdouja`) and a production Docker container (`aarkam/aarkam.kdouja:v1.0.7`).
+Designed to be consumed both as an **in-process embedded storage engine** (analogous to RocksDB, Pebble, or SQLite) and as an **autonomous daemon** (`kdoujad`) with dedicated administrative tooling (`kdouja`) and a production Docker container (`aarkam/aarkam.kdouja:v1.0.8`).
 
-> **v1.0.7 Documentation:** [Installation & Installer Parameters Guide](./V-1.0.7/INSTALLATION_GUIDE.md) · [Complete CLI Commands Guide](./COMMANDS_GUIDE.md) · [Docker Deployment Guide](./DOCKER_README.md) · [v1.0.7 Release Notes](./V-1.0.7/RELEASE_NOTES.md)
+> **v1.0.8 Documentation:** [Installation & Installer Parameters Guide](./V-1.0.8/INSTALLATION_GUIDE.md) · [Complete CLI Commands Guide](./COMMANDS_GUIDE.md) · [Docker Deployment Guide](./DOCKER_README.md) · [v1.0.8 Release Notes](./V-1.0.8/RELEASE_NOTES.md)
+
+---
+
+## ✨ What's New in `v1.0.8` — Heavy-Scale & Multi-Volume Resilience
+
+- **3-Tier Proactive Disk-Space Guard & ENOSPC Safety**: Monitors all volumes (`Warning` 80%, `WriteRejected` 90%, `CriticalReadOnly` 95%, capped headroom 20 GB), rejecting new writes cleanly with `StorageExhaustedException` (gRPC `StatusCode.ResourceExhausted` + `x-kdouja-*` trailers, HTTP `507`) while reserving headroom for deletes, flushes, and compaction.
+- **Multi-Volume `PageStore` (`IMultiVolumePageStore`) & Bounded LRU Handle Cache**: Supports split `WalDirectory` / `SstablesDirectory` on fast local NVMe while spilling 256 MB page segments across tiered `LocalNvme` → `LocalJbod` → `RemoteNvmeOf` pools, runtime `AddVolume` / `SetVolumeReadOnly`, and a reference-counted LRU descriptor cache (`MaxOpenSegmentHandles`).
+- **True OS Direct I/O & 4Kn Alignment**: Native `FILE_FLAG_NO_BUFFERING` / `O_DIRECT` / `F_NOCACHE` with `NativeMemory.AlignedAlloc` buffer pools, `PageAlignmentMode.Aligned4K` (8,192 B encrypted pages for native 4Kn NVMe / NVMe-oF namespaces), optional 256 MB extent pre-allocation, and graceful `WriteThrough` fallback when `StrictDirectIO = false`.
+- **Optional SDK Scalability Mode (`Aarkam.Kdouja.SDK 1.0.8`)**: Fluent `.WithScalability(KdoujaScalabilityProfile.HeavyScale)`, AOT-safe `appsettings.json` binding, `IKdoujaVolumeManager`, unified `KdoujaStorageExhaustedException`, and disk-pressure-aware `/healthz` probes.
 
 ---
 
@@ -93,13 +102,13 @@ Aarkam.Kdouja.SAT/
 
 ## 🚀 1. In-Process Embedded Engine Usage
 
-> **Recommended for .NET Applications:** Use the self-contained **`Aarkam.Kdouja.SDK.Embedded`** (`1.0.7`) package for clean DI registration, fluent `.WithActivation(...)`, `appsettings.json` binding, OpenTelemetry, and `/healthz` integration. Or reference **`Aarkam.Kdouja.Engine`** (`1.0.7`) directly for low-level engine control.
+> **Recommended for .NET Applications:** Use the self-contained **`Aarkam.Kdouja.SDK.Embedded`** (`1.0.8`) package for clean DI registration, optional `.WithScalability(...)`, fluent `.WithActivation(...)`, `appsettings.json` binding, OpenTelemetry, and `/healthz` integration. Or reference **`Aarkam.Kdouja.Engine`** (`1.0.8`) directly for low-level engine control.
 
 ### Option A — Via `Aarkam.Kdouja.SDK.Embedded` (Recommended)
 
 ```bash
-dotnet add package Aarkam.Kdouja.SDK --version 1.0.7
-dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.0.7
+dotnet add package Aarkam.Kdouja.SDK --version 1.0.8
+dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.0.8
 ```
 
 ```csharp
@@ -109,6 +118,7 @@ using Aarkam.Kdouja.SDK.Embedded;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddKdouja(builder.Configuration)
+    .WithScalability(KdoujaScalabilityProfile.HeavyScale) // Optional v1.0.8 multi-volume / 4Kn Direct I/O preset
     .UseEmbedded()
     .WithActivation("/etc/kdouja/license.arkbundle", requireActivation: true)
     .WithTelemetry();
@@ -117,7 +127,7 @@ builder.Services.AddKdouja(builder.Configuration)
 ### Option B — Direct `Aarkam.Kdouja.Engine` Usage
 
 ```xml
-<PackageReference Include="Aarkam.Kdouja.Engine" Version="1.0.7" />
+<PackageReference Include="Aarkam.Kdouja.Engine" Version="1.0.8" />
 ```
 
 ```csharp
@@ -227,7 +237,7 @@ docker run -d \
   -e KDOUJA_BASE_DIRECTORY="/var/lib/kdouja" \
   -e KDOUJA_API_KEY="your-strong-secret-api-key" \
   -e KDOUJA_ENABLE_DIRECT_IO="false" \
-  aarkam/aarkam.kdouja:v1.0.7
+  aarkam/aarkam.kdouja:v1.0.8
 
 # Apply license inside the container volume (one-time per node)
 docker exec kdouja kdouja license apply --file /etc/kdouja/license.arkbundle --dir /var/lib/kdouja

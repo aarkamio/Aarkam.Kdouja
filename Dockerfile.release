@@ -1,12 +1,12 @@
 # =========================================================================
-# Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine (v1.0.7)
+# Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine (v1.0.8)
 # Production Container Image (Option A: Release Artifact Distribution)
 # =========================================================================
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS runtime
 
 LABEL org.opencontainers.image.title="Aarkam Kdouja" \
       org.opencontainers.image.description="Sovereign Log-Structured Merge Storage Engine & Direct NVMe PageStore Substrate" \
-      org.opencontainers.image.version="1.0.7" \
+      org.opencontainers.image.version="1.0.8" \
       org.opencontainers.image.vendor="Aarkam.IO" \
       org.opencontainers.image.licenses="Proprietary"
 
