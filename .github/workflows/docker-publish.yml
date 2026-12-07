@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Image Version Tag (e.g. 1.0.8)'
+        description: 'Image Version Tag (e.g. 1.0.9)'
         required: true
-        default: '1.0.8'
+        default: '1.0.9'
       release_tag:
-        description: 'GitHub Release Tag to fetch binary from (e.g. kdouja-v1.0.8 or v1.0.8)'
+        description: 'GitHub Release Tag to fetch binary from (e.g. kdouja-v1.0.9 or v1.0.9)'
         required: false
-        default: 'kdouja-v1.0.8'
+        default: 'kdouja-v1.0.9'
 
 permissions:
   contents: read
@@ -57,7 +57,7 @@ jobs:
           CLEAN_VER="${CLEAN_VER#v}"
           CLEAN_VER="${CLEAN_VER#-}"
           if [ -z "${CLEAN_VER}" ]; then
-            CLEAN_VER="${INPUT_VERSION:-1.0.8}"
+            CLEAN_VER="${INPUT_VERSION:-1.0.9}"
           fi
 
           # Strictly validate semver-like characters to prevent tag/path injection

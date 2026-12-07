@@ -1,14 +1,14 @@
-# Aarkam Kdouja CLI — Complete Commands Guide (`v1.0.8`)
+# Aarkam Kdouja CLI — Complete Commands Guide (`v1.0.9`)
 
-> **Applies to:** `kdouja` / `kdouja-cli` (`v1.0.8`)  
+> **Applies to:** `kdouja` / `kdouja-cli` (`v1.0.9`)  
 > **Runtime:** Self-Contained `.NET 10.0` (binaries) & `.NET 8.0 LTS / .NET 10.0` (NuGet CLI tool)  
-> **Platforms:** Windows x64, Linux x64, macOS, Docker (`aarkam/aarkam.kdouja:v1.0.8`)  
+> **Platforms:** Windows x64, Linux x64, macOS, Docker (`aarkam/aarkam.kdouja:v1.0.9`)  
 > **Default Daemon Ports (Aarkam V2 Matrix `N=7`):** HTTP `7777` / HTTPS & gRPC `57777`
 
 This guide is the authoritative command-line reference for **Kdouja CLI (`kdouja`)** — the administrative, diagnostics, backup/recovery, integrity verification, data migration, sovereign licensing, and benchmarking tool for the **Aarkam.Kdouja** standalone LSM-Tree and Direct-I/O `.aarkam` PageStore storage engine.
 
 > [!NOTE]
-> On systems installed with `install-kdouja.ps1` (Windows) or `install-kdouja.sh` (Linux), both `kdouja` and `kdouja-cli` invoke the exact same binary and accept identical arguments. Both installers auto-select the highest-ranked non-OS storage volume (`NVMe → SSD → Virtual → HDD` by default, or `Capacity` mode) and export `KDOUJA_BASE_DIRECTORY` and `KDOUJA_ENDPOINT=http://localhost:7777` globally. See [V-1.0.8/INSTALLATION_GUIDE.md](./V-1.0.8/INSTALLATION_GUIDE.md) for all installer shell parameters.
+> On systems installed with `install-kdouja.ps1` (Windows) or `install-kdouja.sh` (Linux), both `kdouja` and `kdouja-cli` invoke the exact same binary and accept identical arguments. Both installers auto-select the highest-ranked non-OS storage volume (`NVMe → SSD → Virtual → HDD` by default, or `Capacity` mode) and export `KDOUJA_BASE_DIRECTORY` and `KDOUJA_ENDPOINT=http://localhost:7777` globally. See [V-1.0.9/INSTALLATION_GUIDE.md](./V-1.0.9/INSTALLATION_GUIDE.md) for all installer shell parameters.
 
 ---
 
@@ -16,7 +16,7 @@ This guide is the authoritative command-line reference for **Kdouja CLI (`kdouja
 
 1. [Quick Reference Matrix](#1-quick-reference-matrix)
 2. [Global Options & Output Formats](#2-global-options--output-formats)
-3. [Zero-Trust Authentication Guard, Daemon Bridge & Lock Behavior (v1.0.8)](#3-zero-trust-authentication-guard-daemon-bridge--lock-behavior-v106)
+3. [Zero-Trust Authentication Guard, Daemon Bridge & Lock Behavior (v1.0.9)](#3-zero-trust-authentication-guard-daemon-bridge--lock-behavior-v109)
 4. [Authentication Commands (`auth`)](#4-authentication-commands-auth)
 5. [Key-Value Operations (`kv` & Direct Shortcuts)](#5-key-value-operations-kv--direct-shortcuts)
 6. [Engine Diagnostics & Metrics (`info` / `stats`)](#6-engine-diagnostics--metrics-info--stats)
@@ -43,7 +43,7 @@ This guide is the authoritative command-line reference for **Kdouja CLI (`kdouja
 | Command | Aliases | Auth Required | Safe While `kdoujad` Runs? | Description |
 | :--- | :--- | :---: | :---: | :--- |
 | `kdouja` | — | No* | Yes | Launches interactive REPL shell when called with no arguments |
-| `kdouja --version` | — | No | Yes | Prints clean semantic version (`1.0.8`); must be standalone root flag |
+| `kdouja --version` | — | No | Yes | Prints clean semantic version (`1.0.9`); must be standalone root flag |
 | `kdouja --help` | `-h`, `-?`, `/?` | No | Yes | Prints root or subcommand usage help |
 | `kdouja auth login` | — | No | Yes | Authenticates operator session (password or registered PEM key) |
 | `kdouja auth logout` | — | No | Yes | Invalidates and deletes encrypted `~/.kdouja/credentials.json` |
@@ -94,7 +94,7 @@ All global options are **recursive** and may be placed before or after any subco
 | `--log-file` | `-l` | `FILE` | `null` | Write structured Serilog diagnostic logs to the specified file path |
 | `--log-level` | — | `LEVEL` | `null` | Minimum log level: `Verbose`, `Debug`, `Information`, `Warning`, `Error`, `Fatal` |
 | `--help` | `-h`, `-?`, `/?` | — | — | Show help and usage information for the root or subcommand |
-| `--version` | — | — | — | Show the clean semantic CLI version (`1.0.8`) and exit |
+| `--version` | — | — | — | Show the clean semantic CLI version (`1.0.9`) and exit |
 
 ### Format Resolution Precedence
 1. `--output-format` / `--format` *(highest priority)*
@@ -122,7 +122,7 @@ kdouja get "app:version" --quiet
 
 ---
 
-## 3. Zero-Trust Authentication Guard, Daemon Bridge & Lock Behavior (`v1.0.8`)
+## 3. Zero-Trust Authentication Guard, Daemon Bridge & Lock Behavior (`v1.0.9`)
 
 ### Preflight Authentication Guard (`AuthGuard`)
 Kdouja CLI enforces an active authenticated operator session before running **any** protected command. Only the following are exempt:
@@ -131,7 +131,7 @@ Kdouja CLI enforces an active authenticated operator session before running **an
 - Explicit help flags (`--help`, `-h`, `-?`, `/?`) and **standalone root** `kdouja --version`
 - REPL meta commands (`help`, `version`, `exit`, `quit`, `q`, `clear`, `cls`)
 
-> **v1.0.8 Security Hardening:** `-v` is strictly `--verbose` and never bypasses `AuthGuard` (e.g., `kdouja kv get foo -v` still requires authentication).
+> **v1.0.9 Security Hardening:** `-v` is strictly `--verbose` and never bypasses `AuthGuard` (e.g., `kdouja kv get foo -v` still requires authentication).
 
 Unauthenticated invocations exit with code **`3`** (`AuthenticationFailure`) and emit a structured `ErrorEnvelope` under `--json` / `--yaml`:
 
@@ -146,7 +146,7 @@ Unauthenticated invocations exit with code **`3`** (`AuthenticationFailure`) and
 }
 ```
 
-### Credential Store & Headless CI/CD Hardening (`v1.0.8`)
+### Credential Store & Headless CI/CD Hardening (`v1.0.9`)
 - **Encrypted Credential Store (`KDJCRED2`):** `~/.kdouja/credentials.json` (`%USERPROFILE%\.kdouja\credentials.json` on Windows) is strictly encrypted at rest using **AES-256-GCM** keyed from the host Node Fingerprint, OS username, and machine name (`0600` permissions on Linux/macOS) with **zero plaintext fallback**.
 - **First-Operator-Only Bootstrap:** `~/.kdouja/operators.json` stores salted **PBKDF2-SHA512** (100,000 iterations) hashes or RSA public-key SHA-256 thumbprints. Open bootstrap registration is permitted **only when `operators.json` has zero registered operators**; once initialized, unknown usernames or unregistered PEM keys are rejected with `AUTH_FAILED` (exit `3`).
 - **Session Tokens:** Node-bound `kdj_v1_...` tokens valid for **7 days**.
@@ -155,7 +155,7 @@ Unauthenticated invocations exit with code **`3`** (`AuthenticationFailure`) and
 ### Transparent Daemon Bridge & `DirectoryLock` Behavior
 When `kdoujad` (`KdoujaServer` Windows Service / `kdoujad.service`) is running, it holds an exclusive OS lock on `<BaseDirectory>/LOCK` to protect LSM consistency.
 
-- **Auto Daemon Bridge (`DaemonBridgeClient`):** When `kv put`, `kv get`, `kv delete`, `kv scan`, `kv count`, `compact`, or `info` detects `StorageLockException`, the CLI transparently forwards the operation over HTTP to `KDOUJA_ENDPOINT` (default `http://localhost:7777`) via `/api/v1/kv/*`, `/api/v1/compact`, and `/api/v1/metrics` — **automatically attaching `x-api-key: $KDOUJA_API_KEY`** when configured.
+- **Auto Daemon Bridge (`DaemonBridgeClient`):** When `kv put`, `kv get`, `kv delete`, `kv scan`, `kv count`, `compact`, or `info` detects `StorageLockException`, the CLI transparently forwards the operation over HTTP to `KDOUJA_ENDPOINT` (default `http://localhost:7777`) via `/api/v1/kv/*`, `/api/v1/compact`, and `/api/v1/metrics` — **automatically attaching `x-api-key: $KDOUJA_API_KEY`** when configured. *(In `v1.0.9`, `kdoujad` also exposes authenticated HTTP license endpoints at `GET /api/v1/license/status` and `POST /api/v1/license/apply`.)*
 - **Lock-Free / Read-Only Commands (always safe while `kdoujad` runs):** `health`, `info`, `config`, `verify`, `backup`, `pages list`, `dump-sst`, `license *`, `auth *`.
 - **Direct Exclusive-Lock Commands (stop `kdoujad` first or target an offline `--dir`):** `export`, `import`, `restore` (target directory must be idle).
 
@@ -181,7 +181,7 @@ kdouja auth login --username <USER> [--password <PASS>] [--tenant <TENANT>] [--k
 | `--key-file` | `-k` | No | — | Path to an Aarkam-issued PKCS#8 or RSA PEM private key |
 | `--endpoint` | `-e` | No | `KDOUJA_ENDPOINT` or `http://localhost:7777` | Kdouja server daemon endpoint |
 
-**Security Behavior (`v1.0.8`):**
+**Security Behavior (`v1.0.9`):**
 - On a brand-new node (`operators.json` empty), the very first login bootstraps the initial operator with `ClusterAdmin`, `StorageOperator`, and `AuthorityOfficer` roles.
 - Subsequent logins are verified against `~/.kdouja/operators.json` (PBKDF2-SHA512 for passwords, constant-time SHA-256 SPKI thumbprint match for `--key-file`). Unregistered usernames or mismatched keys fail with `AUTH_FAILED` (`3`).
 
@@ -444,7 +444,7 @@ kdouja ping --endpoint http://10.20.30.11:7777 --timeout 5 --json
   "httpStatusCode": 200,
   "latencyMs": 2.84,
   "healthMessage": "Healthy",
-  "daemonVersion": "1.0.8",
+  "daemonVersion": "1.0.9",
   "daemonStatus": "Healthy",
   "licenseStatus": "Active",
   "licenseTier": "Sovereign Enterprise",
@@ -535,7 +535,7 @@ kdouja backup --dir F:\Aarkam\Kdouja\data --dest D:\Backups\kdouja-2026-12-02.zi
 ---
 
 ### `kdouja restore`
-Reads `BACKUP_MANIFEST.json`, enforces **Zip-Slip path-traversal hardening** (`v1.0.8`: rejects `..`, rooted paths, and canonical target-directory escapes before writing any byte), extracts all files, and verifies every file's **SHA-256** hash against the manifest.
+Reads `BACKUP_MANIFEST.json`, enforces **Zip-Slip path-traversal hardening** (`v1.0.9`: rejects `..`, rooted paths, and canonical target-directory escapes before writing any byte), extracts all files, and verifies every file's **SHA-256** hash against the manifest.
 
 **Syntax:**
 ```bash
@@ -696,7 +696,7 @@ kdouja sst /mnt/nvme/aarkam/kdouja/sstables/sst_000001.sst --json
 
 ## 16. Sovereign Licensing & Unified Node Fingerprinting (`license`)
 
-Manages air-gapped Aarkam Sovereign Enterprise licensing (`RSA-4096 / SHA-512 PSS`, `V3` canonical `AES-256-GCM` & `V2` `AES-256-CBC` envelopes), the 30-day Community Evaluation trial, unified Aarkam V2 hardware fingerprinting (`ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}`), multi-cluster `AuthorizedClusters` & unified `Product = "Aarkam"` cross-activation, single-registration `HMAC-V3` sealing, offline `kdouja.crl` revocation, and upgrade re-auditing.
+Manages air-gapped Aarkam Sovereign Enterprise licensing (`RSA-4096 / SHA-512 PSS`, `V3` canonical `AES-256-GCM` & `V2` `AES-256-CBC` envelopes), the 30-day Community Evaluation trial, unified Aarkam V2 hardware fingerprinting (`ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}`), multi-cluster `AuthorizedClusters` & unified cross-product scopes (`Kdouja`, `Rokka`, `Rokka.SAT`, `Aarkam.SAT`, `Aarkam`, `Aarkam.IO`, `Aarkam.SCT`, `All`), single-registration `HMAC-V3` sealing, offline `kdouja.crl` revocation, and upgrade re-auditing.
 
 > [!NOTE]
 > All `license` subcommands are **exempt** from operator authentication so servers can be fingerprinted and activated before operator accounts exist. Only the Aarkam Portal/Root CA can sign valid `.arkbundle` / `.arklic` files.
@@ -740,7 +740,10 @@ kdouja license inspect --file ./kdouja-license.arklic --json
 ---
 
 ### `kdouja license apply`
-Verifies, registers, and seals an Aarkam-signed activation bundle (supporting single-node `TargetClusterFingerprint`, multi-cluster `AuthorizedClusters`, and unified `Product = "Aarkam"` bundles) into `<BaseDirectory>/kdouja.license` and `.kdouja_audit`.
+Verifies, registers, and seals an Aarkam-signed activation bundle (supporting single-node `TargetClusterFingerprint`, multi-cluster `AuthorizedClusters`, and cross-product `Kdouja`, `Rokka`, `Rokka.SAT`, `Aarkam.SAT`, `Aarkam`, `Aarkam.IO`, `Aarkam.SCT`, and `All` scopes) into `<BaseDirectory>/kdouja.license` and `.kdouja_audit`.
+
+> [!TIP]
+> **Remote HTTP Activation (`v1.0.9`):** Running `kdoujad` instances also expose `GET /api/v1/license/status` and `POST /api/v1/license/apply` (`{ "bundleContent": "..." }`) behind `KDOUJA_API_KEY` authentication for zero-restart remote bundle sealing.
 
 ```bash
 kdouja license apply --bundle ./kdouja-license.arkbundle --dir F:\Aarkam\Kdouja\data
@@ -813,14 +816,14 @@ kdouja repl --dir F:\Aarkam\Kdouja\data
 
 ---
 
-## 19. Environment Variables Reference (`v1.0.8`)
+## 19. Environment Variables Reference (`v1.0.9`)
 
 | Variable | Fallback / Alias | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `KDOUJA_BASE_DIRECTORY` | `KDOUJA_DATA_DIR`, `KDOUJA_DIR` | `./kdouja_data` | Default database directory when `--dir` is omitted |
 | `KDOUJA_ENDPOINT` | — | `http://localhost:7777` | Default `kdoujad` HTTP endpoint for `health` and Daemon Bridge |
 | `KDOUJA_API_KEY` | — | *(none)* | Daemon API key (binds `0.0.0.0`, enforced via constant-time comparison on HTTP & gRPC, forwarded by CLI Daemon Bridge, and validates `KDOUJA_TOKEN`) |
-| `KDOUJA_TOKEN` | — | *(none)* | Headless CI/CD CLI session token (must match `KDOUJA_API_KEY` in constant time in `v1.0.8`) |
+| `KDOUJA_TOKEN` | — | *(none)* | Headless CI/CD CLI session token (must match `KDOUJA_API_KEY` in constant time in `v1.0.9`) |
 | `KDOUJA_USER` | — | `service-account` | Operator username reported with verified `KDOUJA_TOKEN` |
 | `KDOUJA_TENANT` | — | `system` | Tenant namespace reported with verified `KDOUJA_TOKEN` |
 | `KDOUJA_WAL_KEY` | `KDOUJA_WAL_ENCRYPTION_KEY`, `KDOUJA__WALKEY` | *(Auto-generated / path-derived)* | 64-char hex AES-256 key for WAL at-rest encryption |
@@ -851,7 +854,7 @@ kdouja repl --dir F:\Aarkam\Kdouja\data
 
 ---
 
-## 21. Docker CLI Usage & Production Automation Recipes (`v1.0.8`)
+## 21. Docker CLI Usage & Production Automation Recipes (`v1.0.9`)
 
 ### Recipe A: Authenticated Health Check & Live Diagnostics
 ```bash
@@ -859,11 +862,11 @@ export KDOUJA_API_KEY="your-strong-secret-api-key"
 export KDOUJA_TOKEN="$KDOUJA_API_KEY"
 
 docker run --rm --network host -e KDOUJA_API_KEY -e KDOUJA_TOKEN \
-  aarkam/aarkam.kdouja:v1.0.8 health --json
+  aarkam/aarkam.kdouja:v1.0.9 health --json
 
 docker run --rm -e KDOUJA_API_KEY -e KDOUJA_TOKEN \
   -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja \
-  aarkam/aarkam.kdouja:v1.0.8 info --json
+  aarkam/aarkam.kdouja:v1.0.9 info --json
 ```
 
 ### Recipe B: Nightly Deep Integrity Audit & SHA-256 Verified Backup
@@ -874,32 +877,32 @@ export KDOUJA_TOKEN="$KDOUJA_API_KEY"
 # 1. Deep structural integrity check (exit 0 = clean, exit 13 = corruption)
 docker run --rm -e KDOUJA_API_KEY -e KDOUJA_TOKEN \
   -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja \
-  aarkam/aarkam.kdouja:v1.0.8 verify --deep --json
+  aarkam/aarkam.kdouja:v1.0.9 verify --deep --json
 
 # 2. Create SHA-256 verified backup archive
 docker run --rm -e KDOUJA_API_KEY -e KDOUJA_TOKEN \
   -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja \
   -v /mnt/backups:/backups \
-  aarkam/aarkam.kdouja:v1.0.8 backup --dest /backups/kdouja-$(date +%F).zip --json
+  aarkam/aarkam.kdouja:v1.0.9 backup --dest /backups/kdouja-$(date +%F).zip --json
 
 # 3. Verify the generated backup archive offline without extracting
 docker run --rm -e KDOUJA_API_KEY -e KDOUJA_TOKEN \
   -v /mnt/backups:/backups:ro \
-  aarkam/aarkam.kdouja:v1.0.8 restore --from /backups/kdouja-$(date +%F).zip --verify-only --json
+  aarkam/aarkam.kdouja:v1.0.9 restore --from /backups/kdouja-$(date +%F).zip --verify-only --json
 ```
 
 ### Recipe C: Air-Gapped License Provisioning (No Auth Required)
 ```bash
 # 1. Extract unified Node Fingerprint
-docker run --rm aarkam/aarkam.kdouja:v1.0.8 license fingerprint --json
+docker run --rm aarkam/aarkam.kdouja:v1.0.9 license fingerprint --json
 
 # 2. Inspect signed bundle offline before activating
 docker run --rm -v /opt/licenses:/licenses:ro \
-  aarkam/aarkam.kdouja:v1.0.8 license inspect --bundle /licenses/kdouja.arkbundle --json
+  aarkam/aarkam.kdouja:v1.0.9 license inspect --bundle /licenses/kdouja.arkbundle --json
 
 # 3. Apply & seal bundle into persistent volume
 docker run --rm \
   -v /mnt/nvme/aarkam/kdouja:/var/lib/kdouja \
   -v /opt/licenses:/licenses:ro \
-  aarkam/aarkam.kdouja:v1.0.8 license apply --bundle /licenses/kdouja.arkbundle --dir /var/lib/kdouja
+  aarkam/aarkam.kdouja:v1.0.9 license apply --bundle /licenses/kdouja.arkbundle --dir /var/lib/kdouja
 ```

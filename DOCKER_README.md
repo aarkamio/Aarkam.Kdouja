@@ -1,9 +1,9 @@
 <div align="center">
 
-# Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine (`v1.0.8`)
+# Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine (`v1.0.9`)
 ### Autonomous Log-Structured Merge Storage Engine, Direct NVMe PageStore & High-Throughput Substrate
 
-[![Version](https://img.shields.io/badge/version-v1.0.8--GA-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Version](https://img.shields.io/badge/version-v1.0.9--GA-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Docker Image](https://img.shields.io/badge/docker-aarkam%2Faarkam.kdouja-2496ED.svg?style=for-the-badge&logo=docker)](https://hub.docker.com/r/aarkam/aarkam.kdouja)
 [![Target OS](https://img.shields.io/badge/platform-Linux%20x64%20%7C%20Windows%20x64-333333.svg?style=for-the-badge&logo=linux)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Architecture](https://img.shields.io/badge/arch-x86__64%20(AVX2)-orange.svg?style=for-the-badge)](https://github.com/aarkamio/Aarkam.Kdouja)
@@ -14,14 +14,14 @@
 
 ---
 
-## 1. What is Kdouja (`v1.0.8`)?
+## 1. What is Kdouja (`v1.0.9`)?
 
-**Aarkam Kdouja (`v1.0.8`)** is the high-performance autonomous storage engine of the **Aarkam Sovereign Data Fabric**. Operating directly on bare-metal NVMe drives and containerized enterprise substrates, Kdouja delivers sub-millisecond point lookups, zero-allocation LSM memory structures, hardware-level Direct I/O block allocation (`O_DIRECT` / `FILE_FLAG_NO_BUFFERING`), native AES-256 Write-Ahead Log (WAL) durability, and hardened air-gapped sovereign licensing.
+**Aarkam Kdouja (`v1.0.9`)** is the high-performance autonomous storage engine of the **Aarkam Sovereign Data Fabric**. Operating directly on bare-metal NVMe drives and containerized enterprise substrates, Kdouja delivers sub-millisecond point lookups, zero-allocation LSM memory structures, hardware-level Direct I/O block allocation (`O_DIRECT` / `FILE_FLAG_NO_BUFFERING`), native AES-256 Write-Ahead Log (WAL) durability, and hardened air-gapped sovereign licensing.
 
 Kdouja serves as the foundational storage substrate for:
 1. **Aarkam Rokka**: Powers local object catalog indexing, bucket metadata tables, and high-frequency SSTable deduplication.
 2. **Aarkam Abodi**: Powers unbuffered physical block allocations, Cauchy shard placement, and direct NVMe queue saturation.
-3. **Autonomous Edge & Application Nodes**: Operates as a zero-dependency embedded engine (`Aarkam.Kdouja.SDK.Embedded 1.0.8`) or standalone network daemon (`kdoujad`) with dedicated enterprise CLI tooling (`kdouja`).
+3. **Autonomous Edge & Application Nodes**: Operates as a zero-dependency embedded engine (`Aarkam.Kdouja.SDK.Embedded 1.0.9`) or standalone network daemon (`kdoujad`) with dedicated enterprise CLI tooling (`kdouja`).
 
 Engineered strictly for **zero-egress, air-gapped sovereign datacenters**—requiring zero external database dependencies (no Redis, no ZooKeeper), zero third-party internet callbacks, and zero native C++ redistributables.
 
@@ -32,7 +32,7 @@ Engineered strictly for **zero-egress, air-gapped sovereign datacenters**—requ
 ```bash
 docker pull aarkam/aarkam.kdouja:latest
 # or explicit version
-docker pull aarkam/aarkam.kdouja:v1.0.8
+docker pull aarkam/aarkam.kdouja:v1.0.9
 ```
 
 ---
@@ -43,11 +43,11 @@ docker pull aarkam/aarkam.kdouja:v1.0.8
 
 Exposes HTTP management, CLI Bridge, and `/healthz` on port **`7777`** and HTTPS/gRPC (`KeyValueService`, `StorageService`) on port **`57777`** (Aarkam V2 Unified Port Matrix `N=7`).
 
-> **Security Default (`v1.0.8`):** `kdoujad` binds to loopback (`127.0.0.1`) unless `KDOUJA_API_KEY` is configured (or `KDOUJA_ALLOW_UNAUTHENTICATED_REMOTE=true` is explicitly opted in). Setting `KDOUJA_API_KEY` automatically binds `0.0.0.0` and enforces constant-time API-key verification (`x-api-key`, `x-rokka-node-key`, or `Authorization: Bearer`) on HTTP `/` + `/api/*` and all gRPC services while keeping `/healthz` open. gRPC reflection is disabled in Production by default (`KDOUJA_ENABLE_GRPC_REFLECTION=false`).
+> **Security Default (`v1.0.9`):** `kdoujad` binds to loopback (`127.0.0.1`) unless `KDOUJA_API_KEY` is configured (or `KDOUJA_ALLOW_UNAUTHENTICATED_REMOTE=true` is explicitly opted in). Setting `KDOUJA_API_KEY` automatically binds `0.0.0.0` and enforces constant-time API-key verification (`x-api-key`, `x-rokka-node-key`, or `Authorization: Bearer`) on HTTP `/` + `/api/*` and all gRPC services while keeping `/healthz` open. gRPC reflection is disabled in Production by default (`KDOUJA_ENABLE_GRPC_REFLECTION=false`).
 
 > **Performance Best Practice (Direct I/O & Non-OS NVMe):** Always bind-mount `/var/lib/kdouja` directly onto a **dedicated non-OS NVMe/SSD partition** (`ext4`/`xfs` on Linux, NTFS on Windows) and raise `nofile`/`memlock` ulimits. Avoid Docker container overlayfs for production workloads.
 
-> **New in `v1.0.8` (Scalability Mode & Multi-Volume NVMe-oF):** `kdoujad` supports split `KDOUJA_WAL_DIRECTORY` / `KDOUJA_SSTABLES_DIRECTORY` (keep WAL on fast local NVMe while spilling `PageStoreVolumes` across JBOD or NVMe-oF mounts), proactive 3-tier disk-space watermarks (`KDOUJA_ENABLE_DISK_SPACE_GUARD=true`, mapping exhaustion to gRPC `ResourceExhausted` + HTTP `507`), bounded LRU handle caching, and 4Kn Direct I/O (`PageAlignmentMode: Aligned4K`).
+> **New in `v1.0.9` (Unified Cross-Product Licensing & HTTP License API):** `SovereignLicenseVerifier` now accepts `Rokka`, `Rokka.SAT`, and `Aarkam.SCT` activation bundles directly on Kdouja nodes (alongside `Kdouja`, `Aarkam.SAT`, `Aarkam`, `Aarkam.IO`, and `All`), and `kdoujad` exposes authenticated `GET /api/v1/license/status` and `POST /api/v1/license/apply` endpoints for zero-restart remote sealing. Also includes all `v1.0.8` **Scalability Mode & Multi-Volume NVMe-oF** capabilities (`KDOUJA_WAL_DIRECTORY`, `KDOUJA_SSTABLES_DIRECTORY`, `PageStoreVolumes`, proactive 3-tier disk-space watermarks with `KDOUJA_ENABLE_DISK_SPACE_GUARD=true`, bounded LRU handle caching, and 4Kn Direct I/O via `PageAlignmentMode: Aligned4K`).
 
 ```bash
 # Linux (dedicated NVMe mount at /mnt/nvme/aarkam/kdouja)
@@ -67,7 +67,7 @@ docker run -d \
   -e KDOUJA_PAGE_SIZE_BYTES="4096" \
   -e KDOUJA_ENABLE_DIRECT_IO="true" \
   -e KDOUJA_ENABLE_WAL_FSYNC="true" \
-  aarkam/aarkam.kdouja:v1.0.8
+  aarkam/aarkam.kdouja:v1.0.9
 ```
 
 ```powershell
@@ -83,7 +83,7 @@ docker run -d `
   -e KDOUJA_HTTPS_PORT="57777" `
   -e KDOUJA_ENABLE_DIRECT_IO="false" `
   -e KDOUJA_MEMTABLE_FLUSH_MB="64" `
-  aarkam/aarkam.kdouja:v1.0.8
+  aarkam/aarkam.kdouja:v1.0.9
 ```
 
 Verify server health & authenticated metadata:
@@ -95,9 +95,9 @@ curl -s -H "x-api-key: your-strong-secret-api-key" http://localhost:7777/
 
 ---
 
-### Mode B: Sovereign License Activation in Docker (`v1.0.8`)
+### Mode B: Sovereign License Activation in Docker (`v1.0.9`)
 
-Kdouja `v1.0.8` uses the unified Aarkam V2 Node Fingerprint (`ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}`) with full support for single-node bundles, multi-cluster `AuthorizedClusters` bundles, unified `Product = "Aarkam"` cross-activation, and offline `kdouja.crl` revocation.
+Kdouja `v1.0.9` uses the unified Aarkam V2 Node Fingerprint (`ARK-{15-char-Base36}-{HEX8}-{HEX8}-{HEX8}`) with full support for single-node bundles, multi-cluster `AuthorizedClusters` bundles, cross-product scopes (`Kdouja`, `Rokka`, `Rokka.SAT`, `Aarkam.SAT`, `Aarkam`, `Aarkam.IO`, `Aarkam.SCT`, `All`), offline `kdouja.crl` revocation, and remote HTTP activation (`GET /api/v1/license/status`, `POST /api/v1/license/apply`).
 
 ```bash
 # 1. Extract Node Fingerprint (no authentication required)
@@ -106,11 +106,17 @@ docker exec kdouja-server kdouja license fingerprint --table
 # 2. Inspect signed bundle offline before sealing
 docker exec kdouja-server kdouja license inspect --bundle /etc/kdouja/license.arkbundle
 
-# 3. Apply & seal the signed .arkbundle / .arklic to /var/lib/kdouja
+# 3. Apply & seal the signed .arkbundle / .arklic to /var/lib/kdouja (CLI)
 docker exec kdouja-server kdouja license apply --bundle /etc/kdouja/license.arkbundle --dir /var/lib/kdouja
 
 # 4. Verify active license & HMAC-V3 audit seal
 docker exec kdouja-server kdouja license status --dir /var/lib/kdouja --table
+
+# Or query / apply remotely over authenticated HTTP (v1.0.9 — zero restart):
+curl -s -H "x-api-key: your-strong-secret-api-key" http://localhost:7777/api/v1/license/status
+curl -s -X POST -H "x-api-key: your-strong-secret-api-key" -H "Content-Type: application/json" \
+  -d "$(jq -Rs '{bundleContent: .}' /etc/aarkam/kdouja.arkbundle)" \
+  http://localhost:7777/api/v1/license/apply
 ```
 
 ---
@@ -119,7 +125,7 @@ docker exec kdouja-server kdouja license status --dir /var/lib/kdouja --table
 
 > 📖 **Full CLI Reference:** See [**COMMANDS_GUIDE.md**](./COMMANDS_GUIDE.md) for every command, flag, auth rule, exit code, and automation recipe.
 
-In `v1.0.8`, headless CLI automation verifies `KDOUJA_TOKEN` against `KDOUJA_API_KEY` in constant time:
+In `v1.0.9`, headless CLI automation verifies `KDOUJA_TOKEN` against `KDOUJA_API_KEY` in constant time:
 
 ```bash
 export KDOUJA_API_KEY="your-strong-secret-api-key"
@@ -143,7 +149,7 @@ docker exec -it -e KDOUJA_TOKEN -e KDOUJA_API_KEY kdouja-server kdouja repl
 
 ---
 
-## 4. Environment Variables (`v1.0.8`)
+## 4. Environment Variables (`v1.0.9`)
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
@@ -166,12 +172,12 @@ docker exec -it -e KDOUJA_TOKEN -e KDOUJA_API_KEY kdouja-server kdouja repl
 
 ---
 
-## 5. Docker Compose Example (`v1.0.8`)
+## 5. Docker Compose Example (`v1.0.9`)
 
 ```yaml
 services:
   kdouja:
-    image: aarkam/aarkam.kdouja:v1.0.8
+    image: aarkam/aarkam.kdouja:v1.0.9
     container_name: aarkam-kdouja
     restart: unless-stopped
     ports:
