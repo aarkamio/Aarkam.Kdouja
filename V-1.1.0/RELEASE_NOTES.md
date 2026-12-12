@@ -83,12 +83,12 @@ A correctness and security release. It fixes data-loss, visibility and isolation
 
 ## 4. Upgrade Notes for Operators
 
-1. Back up the data directory (`kdouja backup`) and stop the 1.0.x daemon cleanly (or run `kdouja cutover`).
+1. Back up the data directory (`kdouja backup`) and stop the 1.0.x daemon cleanly (or run `kdouja prepare-cutover`).
 2. If you use an API key, either serve clients over HTTPS (port 57777) or keep them on loopback; otherwise set `KDOUJA_ALLOW_INSECURE_HTTP=true` until they move. Consider replacing the single key with a `KDOUJA_API_KEYS_FILE` and per-client scopes.
 3. Set `KDOUJA_VOLUME_ROOTS` before using `AddVolume`.
 4. Check `KDOUJA_MEMTABLE_FLUSH_MB` (1–1024) and `Kdouja:MemTableFlushThresholdBytes` (at most 1 GB).
 5. **Start pre-1.0.7 stores in place first** (do not move them before the first 1.1.0 start): the old key is derived from the path and is rotated on that start. Set `KDOUJA_WAL_KEY_ROTATE_LEGACY=false` to postpone rotation.
-6. Rolling back to 1.0.8 / 1.0.9 works for stores that were not rotated and whose keys are within 32,754 bytes; open the store with `UsePortableManifestPaths=false` before handing it back to an old binary.
+6. Rolling back to 1.0.8 / 1.0.9 works for stores that were not rotated and whose keys are within 32,754 bytes. **Before starting the old binary, run `kdouja prepare-cutover --legacy-manifest-paths --dir <store>` with 1.1.0.** Starting the old binary first makes it delete the SSTables 1.1.0 wrote, and 1.1.0 then refuses to open the store. 1.1.1 removes this trap.
 7. Docker: the compose file now binds `127.0.0.1:7777`; publish another address explicitly if clients connect from other hosts.
 
 ---
