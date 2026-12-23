@@ -1,38 +1,41 @@
-# Aarkam.Kdouja (Storage Engine v1.1.0)
+# Aarkam.Kdouja (Storage Engine v1.3.9)
 
-> **⚠️ BETA RELEASE (`v1.1.0-beta`) — INCLUDES 30-DAY FREE EVALUATION TRIAL**
+> **⚠️ BETA RELEASE (`v1.3.9-beta`) — INCLUDES 30-DAY FREE EVALUATION TRIAL**
 >
-> **Aarkam.Kdouja** is currently in **Public Beta (`v1.1.0`)**. Fresh installations automatically include a **30-day, machine-wide Community Evaluation Trial** (up to **10 TB** storage, **1 node**, 100% offline with zero phone-home telemetry).
+> **Aarkam.Kdouja** is currently in **Public Beta (`v1.3.9`)**. Fresh installations automatically include a **30-day, machine-wide Community Evaluation Trial** (up to **10 TB** storage, **1 node**, 100% offline with zero phone-home telemetry).
 >
 > For commercial activation, `.arkbundle` / `.arklic` provisioning, and air-gapped cluster deployment, see the **[Official Aarkam Wiki — Sovereign Licensing & Activation Guide](https://aarkam.io/wiki/installation/sovereign-licensing-arkbundle-vs-arklic)**.
 
-[![Status: Beta](https://img.shields.io/badge/Status-Public%20Beta%20v1.1.0-orange.svg?style=for-the-badge)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Status: Beta](https://img.shields.io/badge/Status-Public%20Beta%20v1.3.9-orange.svg?style=for-the-badge)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Free Trial: 30 Days](https://img.shields.io/badge/Free%20Trial-30%20Days%20%7C%2010%20TB-00A86B.svg?style=for-the-badge)](https://aarkam.io/wiki/installation/sovereign-licensing-arkbundle-vs-arklic)
-[![Version](https://img.shields.io/badge/version-kdouja--v1.1.0-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Version](https://img.shields.io/badge/version-kdouja--v1.3.9-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Docker Image](https://img.shields.io/badge/docker-aarkam%2Faarkam.kdouja-2496ED.svg?style=for-the-badge&logo=docker)](https://hub.docker.com/r/aarkam/aarkam.kdouja)
 [![GitHub Repo](https://img.shields.io/badge/github-aarkamio%2FAarkam.Kdouja-181717.svg?style=for-the-badge&logo=github)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![.NET Multi-Target](https://img.shields.io/badge/.NET-8.0%20(LTS)%20%7C%2010.0-512BD4.svg?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
 [![Engine Layer](https://img.shields.io/badge/Layer-Standalone%20LSM%20%26%20Direct%20I%2FO-blue.svg?style=for-the-badge)]()
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-teal.svg?style=for-the-badge&logo=linux)]()
 [![Durability](https://img.shields.io/badge/Durability-Hardware%20Fsync%20%26%20AES--256-success.svg?style=for-the-badge)]()
-[![Security](https://img.shields.io/badge/Licensing-RSA--4096%20%2B%20HMAC--V3%20%2B%20Offline%20CRL-darkred.svg?style=for-the-badge)]()
+[![Security](https://img.shields.io/badge/Licensing-RSA--4096%20%2B%20Aarkam.Fingerprint%201.0.1-darkred.svg?style=for-the-badge)]()
 
 **Aarkam.Kdouja** is an enterprise-grade, high-performance standalone Log-Structured Merge-tree (LSM-tree) and physical Direct I/O block storage engine engineered in C# for modern .NET runtimes (.NET 8.0 LTS and .NET 10.0).
 
-Designed to be consumed both as an **in-process embedded storage engine** (analogous to RocksDB, Pebble, or SQLite) and as an **autonomous daemon** (`kdoujad`) with dedicated administrative tooling (`kdouja`) and a production Docker container (`aarkam/aarkam.kdouja:v1.1.0`).
+Designed to be consumed both as an **in-process embedded storage engine** (analogous to RocksDB, Pebble, or SQLite) and as an **autonomous daemon** (`kdoujad`) with dedicated administrative tooling (`kdouja`) and a production Docker container (`aarkam/aarkam.kdouja:v1.3.9`).
 
-> **v1.1.0 Documentation:** [Installation & Installer Parameters Guide](./V-1.1.0/INSTALLATION_GUIDE.md) · [Complete CLI Commands Guide](./COMMANDS_GUIDE.md) · [Docker Deployment Guide](./DOCKER_README.md) · [v1.1.0 Release Notes](./V-1.1.0/RELEASE_NOTES.md)
+> **v1.3.9 Documentation:** [Installation & Installer Parameters Guide](./V-1.3.9/INSTALLATION_GUIDE.md) · [Complete CLI Commands Guide](./COMMANDS_GUIDE.md) · [Docker Deployment Guide](./DOCKER_README.md) · [v1.3.9 Release Notes](./V-1.3.9/RELEASE_NOTES.md)
 
 ---
 
-## ✨ What's New in `v1.1.0` — Correctness & Security Release
+## ✨ What's New in `v1.3.9` — Unified Values, Multi-Drive PageStore & Sovereign Licensing 1.0.1
 
-- **No lost or invisible writes**: snapshots pin a consistent read version; WAL purge, `FlushAsync` and WAL rotation can no longer drop acknowledged writes; `WriteBatch` is atomic across a crash; transactions are snapshot-isolated.
-- **Safer compaction and recovery**: tombstones dropped only when safe, non-overlapping L1+ outputs, disk headroom reserved before compacting, validated manifests with backup fallback, `DataCorruptionException` for damaged data.
-- **MemTable fixes**: no crash at a 4 MB arena block boundary; values up to **512 MB** work end to end; the flush threshold is capped at 1 GB (`KDOUJA_MEMTABLE_FLUSH_MB` 1–1024).
-- **Daemon security**: with an API key, the API is served only over HTTPS or loopback; scoped keys (`read` / `write` / `admin` / `license`) via `KDOUJA_API_KEYS_FILE`; `AddVolume` limited to `KDOUJA_VOLUME_ROOTS`; `KDOUJA_WAL_KEY_FILE` and automatic rotation of pre-`v1.0.7` WAL keys; new `GetVolumes` admin RPC.
-- **Behaviour changes**: keys over 32,754 bytes are rejected; remote plain-HTTP calls with a key get `403`; the compose file binds `127.0.0.1:7777`. Read the [upgrade notes](./V-1.1.0/RELEASE_NOTES.md#4-upgrade-notes-for-operators) first.
-- **SDK**: the `Aarkam.Kdouja.SDK*` packages stay at `1.0.9` (Engine 1.0.9); use `Aarkam.Kdouja.Engine 1.1.0` directly for the fixes above.
+- **Time Series (`v1.3.9`)**: Gorilla micro-blocks (1,024 points/block) with 48-byte rollup headers (`count`, `min`, `max`, `sum`, `first`, `last`) answering whole-block aggregates without decompression, plus `TimeSeriesService` gRPC and `kdouja ts` CLI.
+- **Composite Collections (`v1.3.8`)**: Atomic **Hash**, **Sorted Set (ZSet)**, and **List** collections backed by LSM keys (Store Format 2), plus ~100x faster MemTable range-scan seeking.
+- **Multi-Drive `PageStore` (`v1.3.7`)**: Media/tier ranking (`NVMe → SSD → HDD`), striping (`PageStoreStripeWidth`), crash-safe online volume drain (`DrainVolume` / `ResumeVolume` / `RemoveVolume`), `IVolumeProvider` health hook, and `kdouja volumes` CLI.
+- **Streams & Consumer Groups (`v1.3.6`)**: Encrypted append-only streams (`EnableStreams`), dense offsets, retention bounds, at-least-once consumer groups (`StreamService` + `kdouja stream`).
+- **Watch / CDC Change Feed (`v1.3.5`)**: Ordered in-memory + encrypted disk change log (`EnableChangeFeed`, `KeyValueService.Watch`) with gap detection.
+- **Blob Offload (`v1.3.4`), Atomic INCR/DECR/CAS (`v1.3.3`), Typed Values (`v1.3.2`)**: Opt-in Store Formats 2 & 3, 64 KB+ value separation into reference-counted blob files, and key-striped atomic counters/CAS.
+- **Operations & Performance (`v1.1.4`–`v1.3.1`)**: Graceful SIGTERM/service drain, connection/HTTP2 limits, paged scans, streaming `PutStream`/`GetStream` up to 512 MiB, online/incremental backups, Prometheus `/metrics`, OTLP export, lock-free MemTable reads, and WAL group commit + SIMD AES-NI replay.
+- **Sovereign Licensing & Fingerprint `1.0.1`**: `Aarkam.Fingerprint 1.0.1` (SMBIOS/DMI firmware anchoring + `SiliconHardwareHash`), `Aarkam.License.Validator 1.0.1` (hardware transfer modes & anti-rollback), and machine-wide `.aarkam_trial`/`.aarkam_hwm` anchoring (`C:\ProgramData\Aarkam\Kdouja` / `/var/lib/aarkam/kdouja`).
+- **Unified .NET SDK (`Aarkam.Kdouja.SDK 1.1.0`)**: Bundles `Aarkam.Kdouja.Engine 1.3.9` with `Aarkam.Fingerprint 1.0.1` and `Aarkam.License.Validator 1.0.1`.
 
 ---
 

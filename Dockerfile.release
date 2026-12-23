@@ -1,12 +1,12 @@
 # =========================================================================
-# Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine (v1.1.0)
+# Aarkam Kdouja — Sovereign LSM & Direct-I/O Storage Engine (v1.3.9)
 # Production Container Image (Option A: Release Artifact Distribution)
 # =========================================================================
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS runtime
 
 LABEL org.opencontainers.image.title="Aarkam Kdouja" \
       org.opencontainers.image.description="Sovereign Log-Structured Merge Storage Engine & Direct NVMe PageStore Substrate" \
-      org.opencontainers.image.version="1.1.0" \
+      org.opencontainers.image.version="1.3.9" \
       org.opencontainers.image.vendor="Aarkam.IO" \
       org.opencontainers.image.licenses="Proprietary"
 
@@ -17,8 +17,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     procps \
     iproute2 \
     && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /var/lib/kdouja /etc/kdouja /workspace /app \
-    && chmod 0755 /var/lib/kdouja /workspace
+    && mkdir -p /var/lib/kdouja /var/lib/aarkam/kdouja /etc/kdouja /workspace /app \
+    && chmod 0755 /var/lib/kdouja /var/lib/aarkam/kdouja /workspace
 
 WORKDIR /workspace
 
@@ -51,8 +51,8 @@ ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
     KDOUJA_ENABLE_DIRECT_IO="true" \
     KDOUJA_ENABLE_WAL_FSYNC="true"
 
-# Volumes for persistent database storage and configuration
-VOLUME ["/var/lib/kdouja", "/etc/kdouja", "/workspace"]
+# Volumes for persistent database storage, machine-wide license anchor, and configuration
+VOLUME ["/var/lib/kdouja", "/var/lib/aarkam/kdouja", "/etc/kdouja", "/workspace"]
 
 # Default ports (Aarkam V2 Unified Port Matrix N=7): 7777 (HTTP / Health / CLI Bridge), 57777 (HTTPS / gRPC KeyValue & Storage Service)
 EXPOSE 7777 57777

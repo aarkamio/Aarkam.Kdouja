@@ -1,0 +1,379 @@
+syntax = "proto3";
+
+option csharp_namespace = "Aarkam.Kdouja.Cli.Protos";
+
+package aarkam.kdouja.cli.v1;
+
+// Dedicated gRPC management & administration contract for the thin kdouja CLI.
+// Keeps data-plane kdouja.proto focused on storage/SDK consumers while executing
+// all licensing, fingerprinting, diagnostics, and backup operations authoritatively on kdoujad.
+service KdoujaCliService {
+  // Licensing & Hardware Identity (backed by Aarkam.Fingerprint & Aarkam.License.Validator on kdoujad)
+  rpc GetLicenseStatus (CliLicenseStatusRequest) returns (CliLicenseStatusResponse);
+  rpc GetNodeFingerprint (CliFingerprintRequest) returns (CliFingerprintResponse);
+  rpc ApplyLicenseBundle (CliApplyLicenseRequest) returns (CliApplyLicenseResponse);
+  rpc ReauditLicense (CliReauditLicenseRequest) returns (CliReauditLicenseResponse);
+  rpc InspectLicenseBundle (CliInspectLicenseRequest) returns (CliInspectLicenseResponse);
+
+  // Health, Info, Config & Diagnostics
+  rpc GetHealth (CliHealthRequest) returns (CliHealthResponse);
+  rpc GetNodeInfo (CliNodeInfoRequest) returns (CliNodeInfoResponse);
+  rpc GetEffectiveConfig (CliConfigRequest) returns (CliConfigResponse);
+  rpc VerifyStorage (CliVerifyStorageRequest) returns (CliVerifyStorageResponse);
+  rpc ListPageSegments (CliListPagesRequest) returns (CliListPagesResponse);
+  rpc InspectSstables (CliInspectSstRequest) returns (CliInspectSstResponse);
+  rpc CountKeys (CliCountKeysRequest) returns (CliCountKeysResponse);
+
+  // Archive & Incremental Backup Management
+  rpc CreateArchiveBackup (CliArchiveBackupRequest) returns (CliArchiveBackupResponse);
+  rpc RestoreArchiveBackup (CliRestoreArchiveRequest) returns (CliRestoreArchiveResponse);
+  rpc CreateIncrementalBackup (CliIncrementalBackupRequest) returns (CliIncrementalBackupResponse);
+  rpc ListBackups (CliListBackupsRequest) returns (CliListBackupsResponse);
+  rpc VerifyBackup (CliVerifyBackupRequest) returns (CliVerifyBackupResponse);
+  rpc RestoreBackup (CliRestoreBackupRequest) returns (CliRestoreBackupResponse);
+  rpc DeleteBackup (CliDeleteBackupRequest) returns (CliDeleteBackupResponse);
+
+  // CLI Operator Authentication Verification
+  rpc AuthenticateCli (CliAuthRequest) returns (CliAuthResponse);
+}
+
+// =========================================================================
+// LICENSING & FINGERPRINT MESSAGES
+// =========================================================================
+
+message CliLicenseStatusRequest {}
+
+message CliLicenseStatusResponse {
+  string status = 1;
+  string tier_name = 2;
+  string tier_category = 3;
+  string plan_description = 4;
+  string expires_at_utc = 5;
+  int32 days_remaining = 6;
+  bool is_free_trial = 7;
+  bool is_write_allowed = 8;
+  string license_key = 9;
+  string hardware_lock = 10;
+  string node_fingerprint = 11;
+  string audit_status = 12;
+  string error_message = 13;
+  int64 max_capacity_bytes = 14;
+  int32 max_storage_nodes = 15;
+  int32 certificate_revision = 16;
+  string failure_code = 17;
+}
+
+message CliFingerprintRequest {}
+
+message CliFingerprintResponse {
+  string fingerprint = 1;
+  string short_fingerprint_id = 2;
+  string algorithm = 3;
+  string host_name = 4;
+  string architecture = 5;
+  int32 cores = 6;
+  string machine_id = 7;
+  string primary_mac = 8;
+  string operating_system = 9;
+  string runtime_environment = 10;
+  string silicon_hardware_hash = 11;
+  bool is_firmware_anchored = 12;
+}
+
+message CliApplyLicenseRequest {
+  string bundle_content = 1;
+  string revocation_list_content = 2;
+}
+
+message CliApplyLicenseResponse {
+  bool success = 1;
+  string message = 2;
+  string license_key = 3;
+  string tier_name = 4;
+  string tier_category = 5;
+  string expires_at_utc = 6;
+  int64 max_capacity_bytes = 7;
+  int32 max_storage_nodes = 8;
+  string target_cluster_fingerprint = 9;
+  string node_fingerprint = 10;
+  string registered_engine_version = 11;
+  int32 certificate_revision = 12;
+  string status = 13;
+  string failure_code = 14;
+}
+
+message CliReauditLicenseRequest {
+  bool force = 1;
+}
+
+message CliReauditLicenseResponse {
+  bool success = 1;
+  string message = 2;
+  string status = 3;
+  string audit_status = 4;
+  string node_fingerprint = 5;
+  string engine_version = 6;
+  string failure_code = 7;
+}
+
+message CliInspectLicenseRequest {
+  string bundle_content = 1;
+  string revocation_list_content = 2;
+}
+
+message CliInspectLicenseResponse {
+  bool valid = 1;
+  string error_message = 2;
+  string license_key = 3;
+  string tier_name = 4;
+  string tier_category = 5;
+  string product = 6;
+  string organization_name = 7;
+  string licensee_name = 8;
+  string issuer = 9;
+  string issued_at_utc = 10;
+  string expires_at_utc = 11;
+  int64 max_capacity_bytes = 12;
+  int32 max_storage_nodes = 13;
+  int32 certificate_revision = 14;
+  string target_cluster_fingerprint = 15;
+  string local_node_fingerprint = 16;
+  string hardware_match_status = 17;
+  bool hardware_matches = 18;
+  repeated string authorized_services = 19;
+  repeated string licensed_modules = 20;
+  string status = 21;
+  string failure_code = 22;
+  int32 hardware_transfer_generation = 23;
+  string transfer_mode = 24;
+}
+
+// =========================================================================
+// HEALTH, INFO, CONFIG & DIAGNOSTICS MESSAGES
+// =========================================================================
+
+message CliHealthRequest {}
+
+message CliHealthResponse {
+  bool reachable = 1;
+  string name = 2;
+  string version = 3;
+  string status = 4;
+  string base_directory = 5;
+  string license_status = 6;
+  bool is_write_allowed = 7;
+  string node_fingerprint = 8;
+}
+
+message CliNodeInfoRequest {}
+
+message CliNodeInfoResponse {
+  string database_path = 1;
+  int64 sequence_number = 2;
+  int32 active_sstables = 3;
+  int64 memtable_size_bytes = 4;
+  int64 immutable_memtable_size_bytes = 5;
+  int64 total_bytes_written = 6;
+  int64 total_bytes_read = 7;
+  double write_amplification = 8;
+  double read_amplification = 9;
+  double bloom_filter_hit_rate = 10;
+  int32 pending_compactions = 11;
+  int32 level0_files = 12;
+  int64 wal_bytes = 13;
+  string write_stall_state = 14;
+  int32 page_segments_count = 15;
+  int64 page_segments_total_bytes = 16;
+}
+
+message CliConfigRequest {}
+
+message CliConfigResponse {
+  string base_directory = 1;
+  string wal_directory = 2;
+  string sstables_directory = 3;
+  int64 memtable_flush_threshold_bytes = 4;
+  int64 block_cache_capacity_bytes = 5;
+  int32 page_size_bytes = 6;
+  bool enable_direct_io = 7;
+  bool use_portable_manifest_paths = 8;
+  string engine_version = 9;
+}
+
+message CliVerifyStorageRequest {
+  bool deep_scan = 1;
+}
+
+message CliVerifyStorageResponse {
+  string database_path = 1;
+  bool passed = 2;
+  bool deep_scan = 3;
+  int32 sst_files_checked = 4;
+  int32 wal_files_checked = 5;
+  int32 page_segments_checked = 6;
+  string license_status = 7;
+  repeated string issues = 8;
+}
+
+message CliListPagesRequest {}
+
+message CliPageSegmentDto {
+  string file_name = 1;
+  string full_path = 2;
+  int64 size_bytes = 3;
+  bool is_sector_aligned_512 = 4;
+  string last_modified_utc = 5;
+}
+
+message CliListPagesResponse {
+  string pages_directory = 1;
+  int32 segment_count = 2;
+  int64 total_bytes = 3;
+  repeated CliPageSegmentDto segments = 4;
+}
+
+message CliInspectSstRequest {
+  string file_name = 1;
+}
+
+message CliSstFileDto {
+  string file_name = 1;
+  int64 size_bytes = 2;
+  string last_modified_utc = 3;
+  bool has_valid_magic = 4;
+}
+
+message CliInspectSstResponse {
+  string sstables_directory = 1;
+  int32 file_count = 2;
+  int64 total_bytes = 3;
+  repeated CliSstFileDto files = 4;
+}
+
+message CliCountKeysRequest {
+  bytes start_key = 1;
+  bytes end_key = 2;
+}
+
+message CliCountKeysResponse {
+  int64 count = 1;
+}
+
+// =========================================================================
+// BACKUP & RESTORE MESSAGES
+// =========================================================================
+
+message CliArchiveBackupRequest {
+  string destination_path = 1;
+  bool include_license = 2;
+}
+
+message CliArchiveBackupResponse {
+  bool success = 1;
+  string destination_path = 2;
+  int32 file_count = 3;
+  int64 total_bytes = 4;
+  string sha256_manifest = 5;
+  string message = 6;
+}
+
+message CliRestoreArchiveRequest {
+  string source_path = 1;
+  bool verify_checksums = 2;
+}
+
+message CliRestoreArchiveResponse {
+  bool success = 1;
+  int32 file_count = 2;
+  int64 total_bytes = 3;
+  string message = 4;
+}
+
+message CliIncrementalBackupRequest {
+  string repository_path = 1;
+  int32 parallelism = 2;
+  bool include_license = 3;
+  int64 max_bytes_per_second = 4;
+}
+
+message CliIncrementalBackupResponse {
+  bool success = 1;
+  string backup_id = 2;
+  int32 files_copied = 3;
+  int32 files_reused = 4;
+  int64 bytes_copied = 5;
+  int64 total_bytes = 6;
+  string created_at_utc = 7;
+  string message = 8;
+}
+
+message CliListBackupsRequest {
+  string repository_path = 1;
+}
+
+message CliBackupEntryDto {
+  string backup_id = 1;
+  string created_at_utc = 2;
+  int32 file_count = 3;
+  int64 total_bytes = 4;
+}
+
+message CliListBackupsResponse {
+  string repository_path = 1;
+  repeated CliBackupEntryDto backups = 2;
+}
+
+message CliVerifyBackupRequest {
+  string repository_path = 1;
+  string backup_id = 2;
+}
+
+message CliVerifyBackupResponse {
+  string backup_id = 1;
+  bool valid = 2;
+  int32 files_checked = 3;
+  int64 bytes_checked = 4;
+  repeated string failures = 5;
+}
+
+message CliRestoreBackupRequest {
+  string repository_path = 1;
+  string backup_id = 2;
+  string target_directory = 3;
+  int32 parallelism = 4;
+}
+
+message CliRestoreBackupResponse {
+  bool success = 1;
+  string backup_id = 2;
+  int32 files_restored = 3;
+  int64 bytes_restored = 4;
+  string message = 5;
+}
+
+message CliDeleteBackupRequest {
+  string repository_path = 1;
+  string backup_id = 2;
+}
+
+message CliDeleteBackupResponse {
+  bool success = 1;
+  string backup_id = 2;
+  int64 bytes_freed = 3;
+}
+
+// =========================================================================
+// CLI AUTHENTICATION MESSAGES
+// =========================================================================
+
+message CliAuthRequest {
+  string username = 1;
+}
+
+message CliAuthResponse {
+  bool authenticated = 1;
+  string key_id = 2;
+  string scope = 3;
+  string server_version = 4;
+  string message = 5;
+}

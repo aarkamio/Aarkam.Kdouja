@@ -1,6 +1,6 @@
 services:
   kdouja:
-    image: aarkam/aarkam.kdouja:v1.1.0
+    image: aarkam/aarkam.kdouja:v1.3.9
     container_name: aarkam-kdouja
     restart: unless-stopped
     ports:

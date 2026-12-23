@@ -12,21 +12,96 @@ service KeyValueService {
   rpc WriteBatch (BatchWriteRequest) returns (BatchWriteResponse);
   rpc Scan (ScanRequest) returns (stream KeyValueRecord);
   rpc GetMetrics (MetricsRequest) returns (MetricsResponse);
+  rpc GetLatestSequence (GetLatestSequenceRequest) returns (GetLatestSequenceResponse);
+  // 1.2.4 (additive): one value sent or read in chunks, for values above the 32 MB message limit of Put and Get, up to
+  // the engine's 512 MiB value limit.
+  rpc PutStream (stream PutStreamRequest) returns (PutResponse);
+  rpc GetStream (GetStreamRequest) returns (stream GetStreamResponse);
+  // 1.3.3 (additive): atomic counter and compare-and-swap.
+  rpc Increment (IncrementRequest) returns (IncrementResponse);
+  rpc CompareAndSwap (CompareAndSwapRequest) returns (CompareAndSwapResponse);
+  // 1.3.5 (additive): the change feed. Every put and delete after after_sequence, in sequence order, then each new one as
+  // it is written, until the call is cancelled. FailedPrecondition when the daemon keeps no change feed
+  // (Kdouja:EnableChangeFeed); OutOfRange when it no longer has the change after after_sequence, with the oldest sequence it
+  // can deliver in the trailer kdouja-change-feed-oldest.
+  rpc Watch (WatchRequest) returns (stream ChangeRecord);
+}
+
+message WatchRequest {
+  int64 after_sequence = 1;
+  bytes key_prefix = 2;
+}
+
+enum ChangeType {
+  CHANGE_TYPE_UNSPECIFIED = 0;
+  CHANGE_TYPE_PUT = 1;
+  CHANGE_TYPE_DELETE = 2;
+}
+
+// One change. batch_last_sequence is the last sequence of the batch it was written in (its own sequence when written
+// alone): a replica applies a batch once it has the change whose sequence is that. expires_at_ms is 0 for no expiry.
+message ChangeRecord {
+  int64 sequence = 1;
+  int64 batch_last_sequence = 2;
+  ChangeType type = 3;
+  bytes key = 4;
+  bytes value = 5;
+  uint32 value_type = 6;
+  int64 expires_at_ms = 7;
+}
+
+// 1.3.3: adds delta to the 8-byte little-endian counter at key (absent: 0) and returns the new value. A value that is not a
+// counter gives FailedPrecondition; a result outside int64 gives OutOfRange. The counter keeps its expiry unless ttl_ms > 0.
+message IncrementRequest {
+  bytes key = 1;
+  sint64 delta = 2;
+  int64 ttl_ms = 3;
+  bool sync = 4;
+}
+
+message IncrementResponse {
+  sint64 value = 1;
+}
+
+// 1.3.3: replaces the value at key with new_value only if it is now expected, byte for byte. expect_absent: the key must
+// not exist instead (expected is then ignored); delete: remove the key instead of writing new_value.
+message CompareAndSwapRequest {
+  bytes key = 1;
+  bytes expected = 2;
+  bool expect_absent = 3;
+  bytes new_value = 4;
+  bool delete = 5;
+  int64 ttl_ms = 6;
+  uint32 value_type = 7;
+  bool sync = 8;
+}
+
+message CompareAndSwapResponse {
+  bool swapped = 1;
 }
 
 message GetRequest {
   bytes key = 1;
+  // 1.3.2: also return the value's type and expiry (value_type, expires_at_ms).
+  bool with_type = 2;
 }
 
 message GetResponse {
   bool found = 1;
   bytes value = 2;
+  // 1.3.2, with with_type: the value's type (KdoujaValueType: 0 bytes, 1 text, 2 JSON, 3 int64, 4 float64, 5 protobuf,
+  // 6 MessagePack, 128-254 an application's) and its expiry in Unix milliseconds (0: none).
+  uint32 value_type = 3;
+  int64 expires_at_ms = 4;
 }
 
 message PutRequest {
   bytes key = 1;
   bytes value = 2;
   bool sync = 3;
+  int64 ttl_ms = 4;
+  // 1.3.2: the type stored with the value (see GetResponse.value_type); 0 by default. Any other needs the store in format 2.
+  uint32 value_type = 5;
 }
 
 message PutResponse {
@@ -53,6 +128,7 @@ message MutationEntry {
   OperationType type = 1;
   bytes key = 2;
   bytes value = 3;
+  int64 ttl_ms = 4;
 }
 
 message BatchWriteRequest {
@@ -118,4 +194,705 @@ message ChunkReadResponse {
   bytes ciphertext = 1;
   bytes iv = 2;
   bytes tag = 3;
+}
+
+// The first message of a PutStream carries the header; every message after it one chunk of the value, in order. The
+// chunks together must be exactly value_length bytes. The value is written once the stream ends, as one Put.
+// Once the daemon has checked the header and made room for the value, it sends response headers with
+// "kdouja-upload: accepted"; a client should send chunks only after that. A refused upload (a missing scope, a bad
+// header) is answered at once with a status and no such header, so no chunk is in flight when it is refused.
+message PutStreamRequest {
+  oneof part {
+    PutStreamHeader header = 1;
+    bytes chunk = 2;
+  }
+}
+
+message PutStreamHeader {
+  bytes key = 1;
+  int64 value_length = 2;
+  bool sync = 3;
+  int64 ttl_ms = 4;
+  // 1.3.2: as PutRequest.value_type.
+  uint32 value_type = 5;
+}
+
+message GetStreamRequest {
+  bytes key = 1;
+  // The most bytes of the value per message: 0 for the default (1 MB), otherwise 4 KB to 16 MB.
+  int32 chunk_size = 2;
+}
+
+// The first message says whether the key was found and how long its value is, and carries the first chunk; the
+// messages after it carry the rest, in order.
+message GetStreamResponse {
+  bool found = 1;
+  int64 value_length = 2;
+  bytes chunk = 3;
+}
+
+message GetLatestSequenceRequest {
+  bytes key = 1;
+}
+
+message GetLatestSequenceResponse {
+  int64 sequence_number = 1;
+}
+
+// Raw sector-aligned PageStore service (v1.1.0) providing 1:1 IPageStore parity across Embedded and SAT
+service PageService {
+  rpc AllocatePage (AllocatePageRequest) returns (AllocatePageResponse);
+  rpc AllocatePages (AllocatePagesRequest) returns (AllocatePagesResponse);
+  rpc WritePage (WritePageRequest) returns (WritePageResponse);
+  rpc ReadPage (ReadPageRequest) returns (ReadPageResponse);
+  rpc ReleasePage (ReleasePageRequest) returns (ReleasePageResponse);
+  rpc GetPageStoreInfo (PageStoreInfoRequest) returns (PageStoreInfoResponse);
+}
+
+message AllocatePageRequest {}
+
+message AllocatePageResponse {
+  int64 page_id = 1;
+}
+
+message AllocatePagesRequest {
+  int32 count = 1;
+}
+
+message AllocatePagesResponse {
+  int64 start_page_id = 1;
+  int32 count = 2;
+}
+
+message WritePageRequest {
+  int64 page_id = 1;
+  bytes data = 2;
+}
+
+message WritePageResponse {
+  int64 page_id = 1;
+}
+
+message ReadPageRequest {
+  int64 page_id = 1;
+}
+
+message ReadPageResponse {
+  bool found = 1;
+  bytes data = 2;
+}
+
+message ReleasePageRequest {
+  int64 page_id = 1;
+}
+
+message ReleasePageResponse {
+  bool success = 1;
+}
+
+message PageStoreInfoRequest {}
+
+message PageStoreInfoResponse {
+  int32 page_size_bytes = 1;
+  int32 physical_page_size_bytes = 2;
+  string alignment_mode = 3;
+  bool is_direct_io_active = 4;
+  int32 open_segment_handles = 5;
+  int32 max_open_segment_handles = 6;
+}
+
+// Operational admin & multi-volume management service (v1.1.0) for Embedded <-> SAT parity
+service AdminService {
+  rpc Flush (FlushRequest) returns (FlushResponse);
+  rpc Compact (CompactRequest) returns (CompactResponse);
+  rpc PrepareHandover (PrepareHandoverRequest) returns (PrepareHandoverResponse);
+  rpc GetStorageHealth (StorageHealthRequest) returns (StorageHealthResponse);
+  rpc AddVolume (AddVolumeRequest) returns (AddVolumeResponse);
+  rpc SetVolumeReadOnly (SetVolumeReadOnlyRequest) returns (SetVolumeReadOnlyResponse);
+  rpc GetLicenseStatus (LicenseStatusRequest) returns (LicenseStatusResponse);
+  // v1.1.0 (additive): the volumes this node stores pages on, from the same data as GetStorageHealth. Requires admin scope.
+  rpc GetVolumes (GetVolumesRequest) returns (GetVolumesResponse);
+  // v1.3.7 (additive): move a volume's segments to the other volumes while reads and writes go on; let it take segments
+  // again; take a volume that holds no segments out. Require admin scope.
+  rpc DrainVolume (DrainVolumeRequest) returns (DrainVolumeResponse);
+  rpc ResumeVolume (ResumeVolumeRequest) returns (ResumeVolumeResponse);
+  rpc RemoveVolume (RemoveVolumeRequest) returns (RemoveVolumeResponse);
+}
+
+message FlushRequest {}
+
+message FlushResponse {
+  bool success = 1;
+  int64 sequence_number = 2;
+}
+
+message CompactRequest {}
+
+message CompactResponse {
+  bool success = 1;
+  int32 sstables_before = 2;
+  int32 sstables_after = 3;
+  int64 elapsed_ms = 4;
+}
+
+message PrepareHandoverRequest {}
+
+message PrepareHandoverResponse {
+  bool success = 1;
+  int64 sequence_number = 2;
+  int32 active_sstables = 3;
+  string manifest_path_mode = 4;
+  int32 page_size_bytes = 5;
+}
+
+message StorageHealthRequest {}
+
+message VolumeStatusDto {
+  string volume_id = 1;
+  string directory_path = 2;
+  int64 total_bytes = 3;
+  int64 available_bytes = 4;
+  double used_ratio = 5;
+  string pressure_level = 6;
+  // v1.3.7 (additive), from a page store that reports them:
+  string tier = 7;
+  string media = 8;               // Nvme, Ssd, Hdd, Unknown
+  int32 weight = 9;
+  bool read_only = 10;
+  string state = 11;              // Active, Draining, Drained
+  string health = 12;             // Ok, Warning, Failed
+  int32 segments = 13;
+  int64 used_bytes = 14;          // bytes of this store's segment files on the volume
+  int64 bytes_read = 15;          // since the store opened
+  int64 bytes_written = 16;
+  int64 reads = 17;
+  int64 writes = 18;
+  int64 errors = 19;
+  double read_bytes_per_second = 20;
+  double write_bytes_per_second = 21;
+  int32 drain_segments_left = 22;
+  int64 drain_bytes_moved = 23;
+  bool details = 24;              // true when the fields from 7 on are filled
+}
+
+message StorageHealthResponse {
+  string overall_pressure_level = 1;
+  repeated VolumeStatusDto volumes = 2;
+  int32 open_segment_handles = 3;
+  int32 max_open_segment_handles = 4;
+  bool is_direct_io_active = 5;
+}
+
+message GetVolumesRequest {}
+
+message GetVolumesResponse {
+  repeated VolumeStatusDto volumes = 1;
+  // True when the node runs a multi-volume PageStore (AddVolume / SetVolumeReadOnly apply).
+  bool multi_volume = 2;
+}
+
+message AddVolumeRequest {
+  string volume_id = 1;
+  string directory_path = 2;
+  string tier = 3;
+  int32 weight = 4;
+  int64 max_capacity_bytes = 5;
+  bool read_only = 6;
+  string media = 7;               // v1.3.7: Nvme, Ssd, Hdd or Unknown; empty finds it from the drive
+}
+
+message DrainVolumeRequest {
+  string volume_id = 1;
+  // True: answer when the drain is done (cancelling the call stops it between copies). False: start it and answer at
+  // once; GetVolumes shows its progress.
+  bool wait = 2;
+}
+
+message DrainVolumeResponse {
+  bool success = 1;
+  string message = 2;
+  int32 segments_moved = 3;       // when waited for
+  int64 bytes_moved = 4;
+  int64 elapsed_ms = 5;
+}
+
+message ResumeVolumeRequest {
+  string volume_id = 1;
+}
+
+message ResumeVolumeResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message RemoveVolumeRequest {
+  string volume_id = 1;
+}
+
+message RemoveVolumeResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message AddVolumeResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message SetVolumeReadOnlyRequest {
+  string volume_id = 1;
+  bool read_only = 2;
+}
+
+message SetVolumeReadOnlyResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message LicenseStatusRequest {}
+
+message LicenseStatusResponse {
+  string status = 1;
+  string tier_name = 2;
+  string plan_description = 3;
+  string license_key = 4;
+  bool is_free_trial = 5;
+  bool is_write_allowed = 6;
+  int32 days_remaining = 7;
+  string expires_at_utc = 8;
+  string node_fingerprint = 9;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Streams and consumer groups (1.3.6). FailedPrecondition when the daemon keeps no streams (Kdouja:EnableStreams),
+// NotFound for a missing stream or group, OutOfRange with the trailer kdouja-stream-first-offset for offsets the stream
+// no longer holds.
+// ---------------------------------------------------------------------------------------------------------------------
+service StreamService {
+  // Appends records as one write (creating the stream if it does not exist); answers once they are durable.
+  rpc Append (StreamAppendRequest) returns (StreamAppendResponse);
+  // Reads from an offset; with follow, goes on with new records until the call is cancelled.
+  rpc Read (StreamReadRequest) returns (stream StreamEntryMessage);
+  rpc CreateStream (CreateStreamRequest) returns (CreateStreamResponse);
+  rpc DeleteStream (DeleteStreamRequest) returns (DeleteStreamResponse);
+  rpc ListStreams (ListStreamsRequest) returns (ListStreamsResponse);
+  rpc GetStreamInfo (GetStreamInfoRequest) returns (StreamInfoMessage);
+  rpc Trim (StreamTrimRequest) returns (StreamTrimResponse);
+  rpc CreateGroup (CreateStreamGroupRequest) returns (CreateStreamGroupResponse);
+  rpc DeleteGroup (DeleteStreamGroupRequest) returns (DeleteStreamGroupResponse);
+  rpc SetGroupOffset (SetStreamGroupOffsetRequest) returns (SetStreamGroupOffsetResponse);
+  rpc ReadGroup (StreamReadGroupRequest) returns (StreamGroupEntries);
+  rpc Ack (StreamAckRequest) returns (StreamAckResponse);
+  rpc Claim (StreamClaimRequest) returns (StreamGroupEntries);
+  rpc Pending (StreamPendingRequest) returns (StreamPendingResponse);
+}
+
+message StreamRecordMessage {
+  bytes key = 1;
+  bytes value = 2;
+  uint32 value_type = 3;
+}
+
+message StreamAppendRequest {
+  string stream_name = 1;
+  repeated StreamRecordMessage records = 2;
+}
+
+message StreamAppendResponse {
+  int64 first_offset = 1;
+  int64 last_offset = 2;
+}
+
+message StreamEntryMessage {
+  int64 offset = 1;
+  int64 timestamp_ms = 2;
+  bytes key = 3;
+  bytes value = 4;
+  uint32 value_type = 5;
+}
+
+message StreamReadRequest {
+  string stream_name = 1;
+  int64 from_offset = 2;   // 1 or more
+  int64 max_count = 3;     // 0: no limit
+  bool follow = 4;
+}
+
+message CreateStreamRequest {
+  string stream_name = 1;
+  optional int64 max_bytes = 2;   // absent: the daemon's Kdouja:StreamRetentionBytes; 0: no bound
+  optional int64 max_age_ms = 3;  // absent: the daemon's Kdouja:StreamRetentionAgeSeconds; 0: no bound
+}
+
+message CreateStreamResponse {
+  bool created = 1;
+}
+
+message DeleteStreamRequest {
+  string stream_name = 1;
+}
+
+message DeleteStreamResponse {
+  bool deleted = 1;
+}
+
+message ListStreamsRequest {
+}
+
+message ListStreamsResponse {
+  repeated string names = 1;
+}
+
+message GetStreamInfoRequest {
+  string stream_name = 1;
+}
+
+message StreamConsumerInfoMessage {
+  string name = 1;
+  int32 pending = 2;
+  int64 last_seen_ms = 3;
+}
+
+message StreamGroupInfoMessage {
+  string name = 1;
+  int64 last_delivered_offset = 2;
+  int64 lag = 3;
+  int32 pending = 4;
+  repeated StreamConsumerInfoMessage consumers = 5;
+}
+
+message StreamInfoMessage {
+  string name = 1;
+  int64 first_offset = 2;
+  int64 last_offset = 3;
+  int64 bytes = 4;
+  int32 files = 5;
+  int64 created_ms = 6;
+  int64 max_bytes = 7;
+  int64 max_age_ms = 8;
+  repeated StreamGroupInfoMessage groups = 9;
+}
+
+message StreamTrimRequest {
+  string stream_name = 1;
+  int64 before_offset = 2;
+}
+
+message StreamTrimResponse {
+  int64 first_offset = 1;
+}
+
+message CreateStreamGroupRequest {
+  string stream_name = 1;
+  string group = 2;
+  optional int64 start_after_offset = 3;  // absent: new records only; 0: everything the stream holds
+}
+
+message CreateStreamGroupResponse {
+  bool created = 1;
+}
+
+message DeleteStreamGroupRequest {
+  string stream_name = 1;
+  string group = 2;
+}
+
+message DeleteStreamGroupResponse {
+  bool deleted = 1;
+}
+
+message SetStreamGroupOffsetRequest {
+  string stream_name = 1;
+  string group = 2;
+  int64 last_delivered_offset = 3;
+}
+
+message SetStreamGroupOffsetResponse {
+}
+
+message StreamReadGroupRequest {
+  string stream_name = 1;
+  string group = 2;
+  string consumer = 3;
+  int32 max_count = 4;
+  int64 wait_ms = 5;  // at most 60,000
+}
+
+message StreamGroupEntryMessage {
+  StreamEntryMessage entry = 1;
+  int32 delivery_count = 2;
+}
+
+message StreamGroupEntries {
+  repeated StreamGroupEntryMessage entries = 1;
+}
+
+message StreamAckRequest {
+  string stream_name = 1;
+  string group = 2;
+  repeated int64 offsets = 3;
+}
+
+message StreamAckResponse {
+  int32 acknowledged = 1;
+}
+
+message StreamClaimRequest {
+  string stream_name = 1;
+  string group = 2;
+  string consumer = 3;
+  int64 min_idle_ms = 4;
+  int32 max_count = 5;
+}
+
+message StreamPendingRequest {
+  string stream_name = 1;
+  string group = 2;
+  string consumer = 3;  // empty: every consumer
+  int32 max_count = 4;  // 0: 1,000
+}
+
+message StreamPendingEntryMessage {
+  int64 offset = 1;
+  string consumer = 2;
+  int64 delivered_at_ms = 3;
+  int32 delivery_count = 4;
+}
+
+message StreamPendingResponse {
+  repeated StreamPendingEntryMessage entries = 1;
+}
+
+// 1.3.8: hashes, sorted sets and lists. Each operation is atomic on its collection; a collection expires as a whole
+// (ttl_ms > 0 sets its time to live, which otherwise stays). An operation on a key that holds another kind of value
+// gives FailedPrecondition with the trailer kdouja-error-code: WRONG_TYPE; a store not in format 2 gives
+// FailedPrecondition; more than 10,000 items in one call, or a NaN score, gives InvalidArgument. Reads take the read
+// scope, the rest the write scope.
+service CollectionService {
+  rpc HashSet (HashSetRequest) returns (CollectionCountResponse);
+  rpc HashGet (HashGetRequest) returns (HashGetResponse);
+  rpc HashDelete (HashDeleteRequest) returns (CollectionCountResponse);
+  rpc HashGetAll (CollectionKeyRequest) returns (HashGetAllResponse);
+  rpc HashIncrement (HashIncrementRequest) returns (HashIncrementResponse);
+  rpc HashLength (CollectionKeyRequest) returns (CollectionCountResponse);
+  rpc SortedSetAdd (SortedSetAddRequest) returns (CollectionCountResponse);
+  rpc SortedSetRemove (SortedSetRemoveRequest) returns (CollectionCountResponse);
+  rpc SortedSetScore (SortedSetMemberRequest) returns (SortedSetScoreResponse);
+  rpc SortedSetRank (SortedSetMemberRequest) returns (SortedSetRankResponse);
+  rpc SortedSetRangeByScore (SortedSetRangeByScoreRequest) returns (SortedSetEntriesResponse);
+  rpc SortedSetLength (CollectionKeyRequest) returns (CollectionCountResponse);
+  rpc ListPush (ListPushRequest) returns (CollectionCountResponse);
+  rpc ListPop (ListPopRequest) returns (ListValuesResponse);
+  rpc ListRange (ListRangeRequest) returns (ListValuesResponse);
+  rpc ListLength (CollectionKeyRequest) returns (CollectionCountResponse);
+  rpc DeleteCollection (CollectionKeyRequest) returns (DeleteCollectionResponse);
+}
+
+message CollectionKeyRequest {
+  bytes key = 1;
+}
+
+message CollectionCountResponse {
+  int64 count = 1;
+}
+
+message HashField {
+  bytes field = 1;
+  bytes value = 2;
+}
+
+message HashSetRequest {
+  bytes key = 1;
+  repeated HashField fields = 2;
+  int64 ttl_ms = 3;
+}
+
+message HashGetRequest {
+  bytes key = 1;
+  bytes field = 2;
+}
+
+message HashGetResponse {
+  bool found = 1;
+  bytes value = 2;
+}
+
+message HashDeleteRequest {
+  bytes key = 1;
+  repeated bytes fields = 2;
+}
+
+message HashGetAllResponse {
+  repeated HashField fields = 1;
+}
+
+message HashIncrementRequest {
+  bytes key = 1;
+  bytes field = 2;
+  sint64 delta = 3;
+  int64 ttl_ms = 4;
+}
+
+message HashIncrementResponse {
+  sint64 value = 1;
+}
+
+message SortedSetMember {
+  bytes member = 1;
+  double score = 2;
+}
+
+message SortedSetAddRequest {
+  bytes key = 1;
+  repeated SortedSetMember members = 2;
+  int64 ttl_ms = 3;
+}
+
+message SortedSetRemoveRequest {
+  bytes key = 1;
+  repeated bytes members = 2;
+}
+
+message SortedSetMemberRequest {
+  bytes key = 1;
+  bytes member = 2;
+}
+
+message SortedSetScoreResponse {
+  bool found = 1;
+  double score = 2;
+}
+
+message SortedSetRankResponse {
+  bool found = 1;
+  int64 rank = 2;
+}
+
+// Members with min <= score <= max, by score then member; has_min / has_max false: no bound. count 0: up to 10,000.
+message SortedSetRangeByScoreRequest {
+  bytes key = 1;
+  bool has_min = 2;
+  double min = 3;
+  bool has_max = 4;
+  double max = 5;
+  int64 offset = 6;
+  int32 count = 7;
+}
+
+message SortedSetEntriesResponse {
+  repeated SortedSetMember members = 1;
+}
+
+message ListPushRequest {
+  bytes key = 1;
+  repeated bytes values = 2;
+  bool left = 3;
+  int64 ttl_ms = 4;
+}
+
+// count 0: one value.
+message ListPopRequest {
+  bytes key = 1;
+  int32 count = 2;
+  bool left = 3;
+}
+
+// start and stop both included; negative counts from the end (-1: the last).
+message ListRangeRequest {
+  bytes key = 1;
+  sint64 start = 2;
+  sint64 stop = 3;
+}
+
+message ListValuesResponse {
+  repeated bytes values = 1;
+}
+
+message DeleteCollectionResponse {
+  bool existed = 1;
+}
+
+// 1.3.9: time series. Points (a time in milliseconds since the Unix epoch and a value) gather under a series and are
+// sealed, a block of Kdouja:TimeSeriesBlockPoints at a time, into compressed blocks with a rollup header. A series is
+// named by its key, or by a metric and tags (the key is then metric{tag=value,...}, tags in ordinal order). A point at or
+// before the last sealed one, or a NaN value, gives OutOfRange or InvalidArgument and the whole call writes nothing. A
+// series is a collection: CollectionService.DeleteCollection deletes it, ttl_ms > 0 sets its time to live, a key that holds
+// something else gives FailedPrecondition with the trailer kdouja-error-code: WRONG_TYPE. Reads take the read scope, the
+// rest the write scope.
+service TimeSeriesService {
+  rpc Append (TimeSeriesAppendRequest) returns (TimeSeriesCountResponse);
+  rpc Seal (TimeSeriesRequest) returns (TimeSeriesCountResponse);
+  rpc Range (TimeSeriesRangeRequest) returns (stream TimeSeriesPointsResponse);
+  rpc Aggregate (TimeSeriesAggregateRequest) returns (TimeSeriesAggregateResponse);
+  rpc Info (TimeSeriesRequest) returns (TimeSeriesInfoResponse);
+}
+
+// The key, or else the metric and its tags.
+message TimeSeriesId {
+  bytes key = 1;
+  string metric = 2;
+  map<string, string> tags = 3;
+}
+
+message TimeSeriesPointMessage {
+  sint64 timestamp_ms = 1;
+  double value = 2;
+}
+
+message TimeSeriesAppendRequest {
+  TimeSeriesId series = 1;
+  repeated TimeSeriesPointMessage points = 2;  // at most 10,000
+  int64 ttl_ms = 3;
+}
+
+message TimeSeriesRequest {
+  TimeSeriesId series = 1;
+}
+
+message TimeSeriesCountResponse {
+  int64 count = 1;
+}
+
+// from and to both included; absent: unbounded.
+message TimeSeriesRangeRequest {
+  TimeSeriesId series = 1;
+  optional sint64 from_ms = 2;
+  optional sint64 to_ms = 3;
+}
+
+// The points in time order, at most 4,096 a message.
+message TimeSeriesPointsResponse {
+  repeated TimeSeriesPointMessage points = 1;
+}
+
+// bucket_ms 0: one aggregate for the range; else one per bucket of that width (starting at its multiples) that holds a point.
+message TimeSeriesAggregateRequest {
+  TimeSeriesId series = 1;
+  optional sint64 from_ms = 2;
+  optional sint64 to_ms = 3;
+  int64 bucket_ms = 4;
+}
+
+message TimeSeriesAggregateMessage {
+  sint64 start_ms = 1;
+  int64 count = 2;
+  double min = 3;
+  double max = 4;
+  double sum = 5;
+  sint64 first_ms = 6;
+  sint64 last_ms = 7;
+}
+
+message TimeSeriesAggregateResponse {
+  repeated TimeSeriesAggregateMessage buckets = 1;
+}
+
+message TimeSeriesInfoResponse {
+  bool found = 1;
+  int64 points = 2;
+  int64 sealed_points = 3;
+  int32 blocks = 4;
+  int64 block_bytes = 5;
+  sint64 first_ms = 6;
+  sint64 last_ms = 7;
 }
