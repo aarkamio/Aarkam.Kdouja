@@ -1,9 +1,9 @@
 <div align="center">
 
-# Aarkam Kdouja — Multi-Model LSM Storage Engine (`v1.5.2`)
+# Aarkam Kdouja — Multi-Model LSM Storage Engine (`v1.5.3`)
 ### Key-value, streams, collections, time series and vector search in one daemon
 
-[![Version](https://img.shields.io/badge/version-v1.5.2-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
+[![Version](https://img.shields.io/badge/version-v1.5.3-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Docker Image](https://img.shields.io/badge/docker-aarkam%2Faarkam.kdouja-2496ED.svg?style=for-the-badge&logo=docker)](https://hub.docker.com/r/aarkam/aarkam.kdouja)
 [![Target OS](https://img.shields.io/badge/platform-Linux%20x64%20%7C%20Windows%20x64-333333.svg?style=for-the-badge&logo=linux)](https://github.com/aarkamio/Aarkam.Kdouja)
 [![Architecture](https://img.shields.io/badge/arch-x86__64%20(AVX2)-orange.svg?style=for-the-badge)](https://github.com/aarkamio/Aarkam.Kdouja)
@@ -28,16 +28,16 @@ It runs as this container, as the `kdoujad` daemon on Windows or Linux, or insid
 ## 2. Quick Start
 
 ```bash
-docker pull aarkam/aarkam.kdouja:v1.5.2
+docker pull aarkam/aarkam.kdouja:v1.5.3
 
 docker run -d --name kdouja-server \
   -p 127.0.0.1:7777:7777 -p 57777:57777 \
   -v kdouja-data:/var/lib/kdouja \
   -e KDOUJA_API_KEY="<a long random secret>" \
-  aarkam/aarkam.kdouja:v1.5.2
+  aarkam/aarkam.kdouja:v1.5.3
 
 curl -s http://127.0.0.1:7777/healthz
-docker exec kdouja-server kdouja --version     # 1.5.2
+docker exec kdouja-server kdouja --version     # 1.5.3
 ```
 
 ---
@@ -84,7 +84,7 @@ docker run -d --name kdouja-server \
   -e Kdouja__EncryptFilesAtRest=true \
   -e Kdouja__ManifestFormatVersion=6 \
   -e KDOUJA_ENABLE_DIRECT_IO=true \
-  aarkam/aarkam.kdouja:v1.5.2
+  aarkam/aarkam.kdouja:v1.5.3
 ```
 
 ```powershell
@@ -94,7 +94,7 @@ docker run -d --name kdouja-server `
   -v "F:\Aarkam\Kdouja\data:/var/lib/kdouja" `
   -e KDOUJA_API_KEY="<a long random secret>" `
   -e KDOUJA_ENABLE_DIRECT_IO="false" `
-  aarkam/aarkam.kdouja:v1.5.2
+  aarkam/aarkam.kdouja:v1.5.3
 ```
 
 Check it:
@@ -148,7 +148,7 @@ kd verify --deep --json
 
 ---
 
-## 4. Environment Variables (`v1.5.2`)
+## 4. Environment Variables (`v1.5.3`)
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
@@ -184,7 +184,7 @@ kd verify --deep --json
 
 ---
 
-## 5. Docker Compose (`v1.5.2`)
+## 5. Docker Compose (`v1.5.3`)
 
 The repository root has `docker-compose.yml`. Set `KDOUJA_API_KEY` (and `KDOUJA_HOST_DATA_DIR`) in `.env` or the shell, then:
 
@@ -198,6 +198,6 @@ docker compose logs -f kdouja
 
 ## 6. Upgrading the Container
 
-1. `docker exec -e KDOUJA_TOKEN -e KDOUJA_API_KEY kdouja-server kdouja backups create --repo pre-1.5.2` (with `KDOUJA_BACKUP_ROOT` set), or snapshot the volume.
-2. `docker pull aarkam/aarkam.kdouja:v1.5.2`, then recreate the container with the same volumes and variables.
-3. If you used `Kdouja__EncryptFilesAtRest=true` with the key inside the data volume, mount the key from a secret volume (`KDOUJA_WAL_KEY_FILE`) or set `Kdouja__AllowWalKeyInDataDirectory=true`; otherwise `1.5.2` stops at start with a message saying so.
+1. `docker exec -e KDOUJA_TOKEN -e KDOUJA_API_KEY kdouja-server kdouja backups create --repo pre-1.5.3` (with `KDOUJA_BACKUP_ROOT` set), or snapshot the volume.
+2. `docker pull aarkam/aarkam.kdouja:v1.5.3`, then recreate the container with the same volumes and variables.
+3. If you used `Kdouja__EncryptFilesAtRest=true` with the key inside the data volume, mount the key from a secret volume (`KDOUJA_WAL_KEY_FILE`) or set `Kdouja__AllowWalKeyInDataDirectory=true`; otherwise the daemon stops at start (since `1.5.2`) with a message saying so and exit code 78 (`docker inspect -f '{{.State.ExitCode}}' kdouja-server`).

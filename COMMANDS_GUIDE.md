@@ -1,6 +1,6 @@
-# Aarkam Kdouja CLI — Commands Guide (`v1.5.2`)
+# Aarkam Kdouja CLI — Commands Guide (`v1.5.3`)
 
-> **Applies to:** `kdouja` / `kdouja-cli` `1.5.2` (the same binary under two names)
+> **Applies to:** `kdouja` / `kdouja-cli` `1.5.3` (the same binary under two names)
 > **Runtime:** self-contained .NET 10 (release archives and Docker image)
 > **Talks to:** a running `kdoujad` over gRPC, `https://localhost:57777` by default (`--endpoint` or `KDOUJA_ENDPOINT` to change it)
 
@@ -35,7 +35,7 @@ Every data command goes to the daemon, so the CLI is safe to use while `kdoujad`
 
 | Command | What it does |
 | :--- | :--- |
-| `kdouja --version` / `--help` | Version (`1.5.2`) / help for any command |
+| `kdouja --version` / `--help` | Version (`1.5.3`) / help for any command |
 | `kdouja auth login \| logout \| status \| whoami` | Operator session |
 | `kdouja put \| get \| del \| scan`, `kdouja kv count` | Keys and values |
 | `kdouja stream append \| read \| list \| info \| trim \| delete \| group ...` | Streams and consumer groups (needs `Kdouja:EnableStreams`) |
@@ -308,7 +308,7 @@ kdouja prepare-cutover             # flush and checkpoint before moving a store 
 
 ## 13. Replication (`replication`) — Preview
 
-Replication is a preview in `1.5.2` (see the release notes). A node is configured with `KDOUJA_REPLICATION_NODE_ID`, `KDOUJA_REPLICATION_NODES`, `KDOUJA_REPLICATION_INITIAL_ROLE` and `KDOUJA_REPLICATION_REQUIRED_ACKS`.
+Replication is a preview in `1.5.3` (see the release notes). A node is configured with `KDOUJA_REPLICATION_NODE_ID`, `KDOUJA_REPLICATION_NODES`, `KDOUJA_REPLICATION_INITIAL_ROLE` and `KDOUJA_REPLICATION_REQUIRED_ACKS`.
 
 ```bash
 kdouja replication status --endpoint https://node-b:57777     # role, term, sequence; a leader shows each follower's lag

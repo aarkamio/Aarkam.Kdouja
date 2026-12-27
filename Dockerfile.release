@@ -1,12 +1,12 @@
 # =========================================================================
-# Aarkam Kdouja — Multi-Model LSM Storage Engine (v1.5.2)
+# Aarkam Kdouja — Multi-Model LSM Storage Engine (v1.5.3)
 # Production Container Image (Option A: Release Artifact Distribution)
 # =========================================================================
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS runtime
 
 LABEL org.opencontainers.image.title="Aarkam Kdouja" \
       org.opencontainers.image.description="Multi-model LSM storage engine: key-value, streams, collections, time series and vector search" \
-      org.opencontainers.image.version="1.5.2" \
+      org.opencontainers.image.version="1.5.3" \
       org.opencontainers.image.vendor="Aarkam.IO" \
       org.opencontainers.image.licenses="Proprietary"
 

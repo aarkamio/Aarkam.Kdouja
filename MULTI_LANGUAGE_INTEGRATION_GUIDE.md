@@ -763,13 +763,13 @@ if ($status->code === \Grpc\STATUS_OK) {
 
 ## 13. C# / .NET Official SDK (`Aarkam.Kdouja.SDK`)
 
-For .NET 8.0 / .NET 10.0 applications, use the official NuGet packages (`v1.1.1`):
+For .NET 8.0 / .NET 10.0 applications, use the official NuGet packages (`v1.5.3`):
 
 ```bash
-dotnet add package Aarkam.Kdouja.SDK --version 1.1.1
-dotnet add package Aarkam.Kdouja.SDK.Remote --version 1.1.1   # Standalone gRPC daemon
+dotnet add package Aarkam.Kdouja.SDK --version 1.5.3
+dotnet add package Aarkam.Kdouja.SDK.Remote --version 1.5.3   # Standalone gRPC daemon
 # or for zero-hop in-process embedded mode:
-dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.1.1
+dotnet add package Aarkam.Kdouja.SDK.Embedded --version 1.5.3
 ```
 
 ```csharp
