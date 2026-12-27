@@ -1,11 +1,11 @@
 services:
   kdouja:
-    image: aarkam/aarkam.kdouja:v1.3.9
+    image: aarkam/aarkam.kdouja:v1.5.2
     container_name: aarkam-kdouja
     restart: unless-stopped
     ports:
       # Plain HTTP (CLI bridge, /healthz) stays on the host's loopback. Remote clients use HTTPS/gRPC on 57777:
-      # with an API key set, v1.1.0 serves only /healthz over plain HTTP from the network.
+      # with an API key set, only /healthz is served over plain HTTP from the network.
       - "127.0.0.1:7777:7777"
       - "57777:57777"
     ulimits:
@@ -18,10 +18,20 @@ services:
     environment:
       - KDOUJA_API_KEY=${KDOUJA_API_KEY:?Set KDOUJA_API_KEY in .env or shell before starting Kdouja}
       - KDOUJA_WAL_KEY=${KDOUJA_WAL_KEY:-}
-      # Optional (v1.1.0): scoped keys, WAL key on a separate mount, AddVolume roots. Mount the files read-only below.
+      # Optional: scoped keys, the WAL key on a separate mount, AddVolume roots. Mount the files read-only below.
       - KDOUJA_API_KEYS_FILE=${KDOUJA_API_KEYS_FILE:-}
       - KDOUJA_WAL_KEY_FILE=${KDOUJA_WAL_KEY_FILE:-}
       - KDOUJA_VOLUME_ROOTS=${KDOUJA_VOLUME_ROOTS:-}
+      # Features (all off by default). Encryption at rest needs store format 6 and KDOUJA_WAL_KEY_FILE (or KDOUJA_WAL_KEY).
+      - Kdouja__EnableStreams=${KDOUJA_ENABLE_STREAMS:-false}
+      - Kdouja__EnableChangeFeed=${KDOUJA_ENABLE_CHANGE_FEED:-false}
+      - Kdouja__EncryptFilesAtRest=${KDOUJA_ENCRYPT_FILES_AT_REST:-false}
+      # Store format: 2 for collections, time series and vectors; 6 for encryption at rest. One way (older releases refuse the store).
+      - Kdouja__ManifestFormatVersion=${KDOUJA_STORE_FORMAT:-0}
+      # Directories the daemon may use for backups, server-side ingest and export (inside the container).
+      - KDOUJA_BACKUP_ROOT=${KDOUJA_BACKUP_ROOT:-}
+      - KDOUJA_INGEST_ROOT=${KDOUJA_INGEST_ROOT:-}
+      - KDOUJA_EXPORT_ROOT=${KDOUJA_EXPORT_ROOT:-}
       - KDOUJA_HTTP_PORT=7777
       - KDOUJA_HTTPS_PORT=57777
       - KDOUJA_ENABLE_HTTPS=true
@@ -38,6 +48,8 @@ services:
       # Bind-mount directly to a dedicated non-OS NVMe/SSD partition for peak Direct I/O throughput.
       # Override via KDOUJA_HOST_DATA_DIR (e.g., F:\Aarkam\Kdouja\data on Windows or /mnt/nvme/aarkam/kdouja on Linux).
       - ${KDOUJA_HOST_DATA_DIR:-/mnt/nvme/aarkam/kdouja}:/var/lib/kdouja
+      # The WAL key apart from the data, read-only (set KDOUJA_WAL_KEY_FILE=/run/kdouja-keys/wal.key).
+      - ${KDOUJA_HOST_KEY_DIR:-/etc/aarkam/kdouja-keys}:/run/kdouja-keys:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:7777/healthz"]
       interval: 10s

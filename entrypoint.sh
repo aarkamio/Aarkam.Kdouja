@@ -16,7 +16,7 @@ case "$1" in
         shift
         exec "$CLI_BIN" "$@"
         ;;
-    info|stats|health|ping|config|verify|check|backup|restore|export|import|pages|kv|compact|bench|dump-sst|sst|license|auth|repl|shell|interactive|get|put|del|delete|scan|prepare-cutover|volumes|stream|hash|zset|list|ts|--help|-h|--version|-v|help)
+    info|stats|health|ping|config|verify|check|backup|backups|restore|export|import|ingest|pages|kv|compact|bench|dump-sst|sst|license|auth|repl|shell|interactive|get|put|del|delete|scan|prepare-cutover|volumes|stream|hash|zset|list|ts|vector|replication|--help|-h|--version|-v|help)
         exec "$CLI_BIN" "$@"
         ;;
     "")

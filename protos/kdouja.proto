@@ -25,17 +25,65 @@ service KeyValueService {
   // (Kdouja:EnableChangeFeed); OutOfRange when it no longer has the change after after_sequence, with the oldest sequence it
   // can deliver in the trailer kdouja-change-feed-oldest.
   rpc Watch (WatchRequest) returns (stream ChangeRecord);
+  // 1.4.3 (additive): a bulk export of a key range from one snapshot, written in parallel parts, each streamed whole in key
+  // order once it and the parts before it are written. NDJSON parts concatenate into one file; each Parquet part is a file
+  // of its own. Collections and time series are left out. The last message carries the summary.
+  rpc Export (ExportRequest) returns (stream ExportChunk);
+}
+
+enum ExportFormat {
+  EXPORT_FORMAT_NDJSON = 0;
+  EXPORT_FORMAT_PARQUET = 1;
+}
+
+message ExportRequest {
+  // The first key (inclusive); empty from the first in the store.
+  bytes start_key = 1;
+  // The last key (inclusive, as a scan's end); empty through the last in the store.
+  bytes end_key = 2;
+  ExportFormat format = 3;
+  // The most parts written at the same time; 0 for the default.
+  int32 max_parallelism = 4;
+  // The most records (0: all); an export with a limit is one part.
+  int64 limit = 5;
+}
+
+message ExportChunk {
+  // The part these bytes belong to, from 0, and how many parts there are.
+  int32 part = 1;
+  int32 parts = 2;
+  // The next bytes of that part.
+  bytes data = 3;
+  // The part's last bytes have been sent.
+  bool part_end = 4;
+  // Set on the last message only.
+  ExportSummary summary = 5;
+}
+
+message ExportSummary {
+  int64 records = 1;
+  int64 bytes = 2;
+  int32 parts = 3;
+  // Entries of collections and time series left out.
+  int64 skipped = 4;
+  // The snapshot exported: every write up to this sequence number.
+  int64 sequence = 5;
+  double seconds = 6;
 }
 
 message WatchRequest {
   int64 after_sequence = 1;
   bytes key_prefix = 2;
+  // 1.5.0 (additive): also send a record of type CHANGE_TYPE_PROGRESS, with no key or value, when every change was sent and
+  // the sequences after the last have none (writes that failed): its sequence is the newest. Daemons before 1.5.0 ignore it.
+  bool include_progress = 3;
 }
 
 enum ChangeType {
   CHANGE_TYPE_UNSPECIFIED = 0;
   CHANGE_TYPE_PUT = 1;
   CHANGE_TYPE_DELETE = 2;
+  CHANGE_TYPE_PROGRESS = 3; // 1.5.0: only to a watch with include_progress
 }
 
 // One change. batch_last_sequence is the last sequence of the batch it was written in (its own sequence when written
@@ -134,6 +182,15 @@ message MutationEntry {
 message BatchWriteRequest {
   repeated MutationEntry mutations = 1;
   bool sync = 2;
+  repeated VectorMutation vectors = 3;  // 1.4.7: written with the mutations, all or none
+}
+
+// A vector put (components) or delete (delete = true) of a batch (1.4.7); see WriteBatch.VectorUpsert.
+message VectorMutation {
+  bytes collection = 1;
+  bytes id = 2;
+  repeated float components = 3;
+  bool delete = 4;
 }
 
 message BatchWriteResponse {
@@ -317,6 +374,35 @@ service AdminService {
   rpc DrainVolume (DrainVolumeRequest) returns (DrainVolumeResponse);
   rpc ResumeVolume (ResumeVolumeRequest) returns (ResumeVolumeResponse);
   rpc RemoveVolume (RemoveVolumeRequest) returns (RemoveVolumeResponse);
+  // v1.4.2 (additive): bulk ingest of sorted NDJSON or CSV files, uploaded in the stream or read from under the daemon's
+  // Kdouja:IngestRoot, built into tables and installed in one manifest edit. Requires admin scope. Input that is not in
+  // key order, malformed or refused gives InvalidArgument; keys of the range written meanwhile give Aborted (nothing is
+  // installed; ingest again).
+  rpc Ingest (stream IngestRequest) returns (IngestResponse);
+}
+
+message IngestRequest {
+  // An uploaded file: its name (".csv" for CSV, ".parquet" for Parquet from 1.4.3, anything else NDJSON). A name other
+  // than the last starts the next file.
+  string file_name = 1;
+  // The next bytes of that file.
+  bytes data = 2;
+  // Files under Kdouja:IngestRoot that the daemon reads itself (first message).
+  repeated string server_files = 3;
+  // The most parts built at the same time; 0 for the default.
+  int32 max_parallelism = 4;
+}
+
+message IngestResponse {
+  int64 records = 1;
+  int64 bytes = 2;
+  int32 tables = 3;
+  // Tables put on each level, L0 first.
+  repeated int32 tables_by_level = 4;
+  int64 table_bytes = 5;
+  int64 sequence = 6;
+  double build_seconds = 7;
+  double install_seconds = 8;
 }
 
 message FlushRequest {}
@@ -825,6 +911,10 @@ service TimeSeriesService {
   rpc Range (TimeSeriesRangeRequest) returns (stream TimeSeriesPointsResponse);
   rpc Aggregate (TimeSeriesAggregateRequest) returns (TimeSeriesAggregateResponse);
   rpc Info (TimeSeriesRequest) returns (TimeSeriesInfoResponse);
+  // 1.4.1: one series, or every series of a metric whose tags match, aggregated in buckets; one message a series, or one
+  // for them all with combine. More series than max_series (default 1,000, at most 10,000), or more than 10,000 buckets a
+  // series, gives OutOfRange.
+  rpc Query (TimeSeriesQueryRequest) returns (stream TimeSeriesQueryResponse);
 }
 
 // The key, or else the metric and its tags.
@@ -887,6 +977,52 @@ message TimeSeriesAggregateResponse {
   repeated TimeSeriesAggregateMessage buckets = 1;
 }
 
+// 1.4.1. series.key names one series; else series.metric names the metric and series.tags the filter: each tag with this
+// value, or with any value where the value is "*". from and to both included; absent: unbounded. step_ms 0: one bucket for
+// the range. No aggregations: count, sum, min, max and avg. An aggregate not asked for is NaN (first_ms and last_ms are
+// always set).
+message TimeSeriesQueryRequest {
+  TimeSeriesId series = 1;
+  optional sint64 from_ms = 2;
+  optional sint64 to_ms = 3;
+  int64 step_ms = 4;
+  repeated TimeSeriesAggregation aggregations = 5;
+  bool combine = 6;
+  int32 max_series = 7;
+}
+
+enum TimeSeriesAggregation {
+  TIME_SERIES_AGGREGATION_UNSPECIFIED = 0;
+  TIME_SERIES_AGGREGATION_COUNT = 1;
+  TIME_SERIES_AGGREGATION_SUM = 2;
+  TIME_SERIES_AGGREGATION_MIN = 3;
+  TIME_SERIES_AGGREGATION_MAX = 4;
+  TIME_SERIES_AGGREGATION_AVG = 5;
+  TIME_SERIES_AGGREGATION_FIRST = 6;
+  TIME_SERIES_AGGREGATION_LAST = 7;
+}
+
+message TimeSeriesQueryBucket {
+  sint64 start_ms = 1;
+  int64 count = 2;
+  double sum = 3;
+  double min = 4;
+  double max = 5;
+  double avg = 6;
+  sint64 first_ms = 7;
+  double first = 8;
+  sint64 last_ms = 9;
+  double last = 10;
+}
+
+// One series (key, metric, tags), or all of them together (key empty, tags: the filter's tags that name a value).
+message TimeSeriesQueryResponse {
+  bytes key = 1;
+  string metric = 2;
+  map<string, string> tags = 3;
+  repeated TimeSeriesQueryBucket buckets = 4;
+}
+
 message TimeSeriesInfoResponse {
   bool found = 1;
   int64 points = 2;
@@ -895,4 +1031,191 @@ message TimeSeriesInfoResponse {
   int64 block_bytes = 5;
   sint64 first_ms = 6;
   sint64 last_ms = 7;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Vector collections (1.4.7): KeyValueEngine.VectorCreateAsync, VectorUpsertAsync, VectorDeleteAsync, VectorSearchAsync,
+// VectorInfoAsync, VectorBuildIndexAsync and VectorBuildGraphAsync. A document, its ACL and its vectors are written
+// together by KeyValueService.WriteBatch (BatchWriteRequest.vectors).
+// ---------------------------------------------------------------------------------------------------------------------
+
+service VectorService {
+  rpc Create (VectorCreateRequest) returns (VectorCreateResponse);
+  rpc Upsert (VectorUpsertRequest) returns (VectorCountResponse);
+  rpc Delete (VectorDeleteRequest) returns (VectorCountResponse);
+  rpc Search (VectorSearchRequest) returns (VectorSearchResponse);
+  rpc Info (VectorCollectionRequest) returns (VectorInfoResponse);
+  rpc BuildIndex (VectorCollectionRequest) returns (VectorBuildResponse);
+  rpc BuildGraph (VectorBuildGraphRequest) returns (VectorBuildResponse);
+}
+
+enum VectorMetricKind {
+  VECTOR_METRIC_COSINE = 0;
+  VECTOR_METRIC_DOT_PRODUCT = 1;
+  VECTOR_METRIC_EUCLIDEAN = 2;
+}
+
+enum VectorSearchModeKind {
+  VECTOR_SEARCH_PQ = 0;
+  VECTOR_SEARCH_BINARY = 1;
+  VECTOR_SEARCH_HYBRID = 2;
+  VECTOR_SEARCH_EXACT = 3;
+  VECTOR_SEARCH_GRAPH = 4;
+}
+
+message VectorItemMessage {
+  bytes id = 1;
+  repeated float components = 2;
+}
+
+message VectorCreateRequest {
+  bytes collection = 1;
+  int32 dimension = 2;
+  VectorMetricKind metric = 3;
+}
+
+message VectorCreateResponse {
+  bool created = 1;  // false: there already, with the same dimension and metric
+}
+
+message VectorUpsertRequest {
+  bytes collection = 1;
+  repeated VectorItemMessage items = 2;
+  optional VectorMetricKind metric = 3;  // absent: the collection's, or cosine for a new one
+}
+
+message VectorCountResponse {
+  int32 count = 1;  // upsert: ids that are new; delete: vectors deleted
+}
+
+message VectorDeleteRequest {
+  bytes collection = 1;
+  repeated bytes ids = 2;
+}
+
+message VectorSearchRequest {
+  bytes collection = 1;
+  repeated float query = 2;
+  int32 k = 3;
+  VectorSearchModeKind mode = 4;
+  int32 candidates = 5;      // 0: the default
+  bytes id_prefix = 6;
+  bool include_vectors = 7;
+  int32 beam_width = 8;      // 0: the default
+  // With acl_key_prefix: only vectors whose ACL, the value at acl_key_prefix + id as of the search's snapshot, lists
+  // principal or *, separated by commas or line breaks (VectorAcl.ForPrincipal).
+  bytes acl_key_prefix = 9;
+  string principal = 10;
+}
+
+message VectorMatchMessage {
+  bytes id = 1;
+  float distance = 2;
+  repeated float components = 3;
+}
+
+message VectorSearchResponse {
+  repeated VectorMatchMessage matches = 1;
+}
+
+message VectorCollectionRequest {
+  bytes collection = 1;
+}
+
+message VectorInfoResponse {
+  bool found = 1;
+  int64 count = 2;
+  int32 dimension = 3;
+  VectorMetricKind metric = 4;
+  bool indexed = 5;
+  int64 indexed_vectors = 6;
+  int64 index_bytes = 7;
+  bool has_graph = 8;
+  int64 graph_nodes = 9;
+  int64 graph_page_bytes = 10;
+  int64 graph_memory_bytes = 11;
+}
+
+message VectorBuildGraphRequest {
+  bytes collection = 1;
+  int32 max_degree = 2;       // 0: the default
+  int32 build_list_size = 3;  // 0: the default
+}
+
+message VectorBuildResponse {
+  bool built = 1;  // false: no collection
+  int64 nodes = 2;
+  double seconds = 3;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Replication (1.4.8). Followers read the leader's KeyValueService.Watch and apply its batches whole, at the leader's own
+// sequence numbers; they report how far they got with ReportApplied, and a leader acknowledges a write once enough of them
+// have it. Promote makes a node the leader of a new term, after fencing every node it reaches at that term.
+// ---------------------------------------------------------------------------------------------------------------------
+
+service ReplicationService {
+  rpc Status (ReplicationStatusRequest) returns (ReplicationStatusResponse);
+  rpc ReportApplied (ReportAppliedRequest) returns (ReportAppliedResponse);
+  rpc Fence (FenceRequest) returns (ReplicationStatusResponse);
+  rpc Promote (PromoteRequest) returns (PromoteResponse);
+}
+
+enum ReplicaRoleKind {
+  REPLICA_ROLE_STANDALONE = 0;
+  REPLICA_ROLE_LEADER = 1;
+  REPLICA_ROLE_FOLLOWER = 2;
+}
+
+message ReplicationStatusRequest {
+}
+
+message TermStartRecord {
+  int64 term = 1;
+  int64 start_sequence = 2;
+}
+
+message FollowerProgressRecord {
+  string node_id = 1;
+  int64 term = 2;
+  int64 applied_sequence = 3;
+  int64 reported_at_ms = 4;
+}
+
+message ReplicationStatusResponse {
+  bool enabled = 1;                  // false: the daemon is not part of a replication group
+  string node_id = 2;
+  ReplicaRoleKind role = 3;
+  int64 term = 4;
+  string leader_id = 5;              // empty: not known
+  repeated TermStartRecord history = 6;
+  int64 applied_sequence = 7;        // the node's last change
+  string resync_required = 8;        // not empty: the node has to be copied again from a backup of the leader
+  int32 required_acks = 9;
+  repeated FollowerProgressRecord followers = 10;  // a leader's followers, as they last reported
+  string following = 11;             // the leader a follower reads from now, empty if none
+  int32 group_size = 12;
+  int64 oldest_available_sequence = 13;  // the oldest change the node's feed still has
+}
+
+message ReportAppliedRequest {
+  string node_id = 1;
+  int64 term = 2;
+  int64 applied_sequence = 3;
+}
+
+message ReportAppliedResponse {
+  int64 term = 1;  // the leader's term after the report
+}
+
+message FenceRequest {
+  int64 term = 1;
+}
+
+message PromoteRequest {
+}
+
+message PromoteResponse {
+  int64 term = 1;
+  int64 start_sequence = 2;  // the first sequence of the new term
 }
