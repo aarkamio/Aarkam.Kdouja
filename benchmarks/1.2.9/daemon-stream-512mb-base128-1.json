@@ -1,0 +1,82 @@
+{
+  "ValueBytes": 536870848,
+  "LogicalCores": 8,
+  "MemoryBudgetBytes": 0,
+  "DaemonWorkingSetBeforeBytes": 73195520,
+  "DaemonPeakAfterFirstRunBytes": 2963881984,
+  "DaemonPeakWorkingSetBytes": 7143620608,
+  "Runs": [
+    {
+      "ChunkBytes": 262144,
+      "Run": 1,
+      "PutSeconds": 13.922,
+      "PutMegabytesPerSecond": 36.8,
+      "GetSeconds": 4.991,
+      "GetMegabytesPerSecond": 102.6
+    },
+    {
+      "ChunkBytes": 262144,
+      "Run": 2,
+      "PutSeconds": 10.616,
+      "PutMegabytesPerSecond": 48.2,
+      "GetSeconds": 5.193,
+      "GetMegabytesPerSecond": 98.6
+    },
+    {
+      "ChunkBytes": 262144,
+      "Run": 3,
+      "PutSeconds": 13.796,
+      "PutMegabytesPerSecond": 37.1,
+      "GetSeconds": 5.272,
+      "GetMegabytesPerSecond": 97.1
+    },
+    {
+      "ChunkBytes": 1048576,
+      "Run": 1,
+      "PutSeconds": 13.809,
+      "PutMegabytesPerSecond": 37.1,
+      "GetSeconds": 5.625,
+      "GetMegabytesPerSecond": 91
+    },
+    {
+      "ChunkBytes": 1048576,
+      "Run": 2,
+      "PutSeconds": 8.987,
+      "PutMegabytesPerSecond": 57,
+      "GetSeconds": 5.109,
+      "GetMegabytesPerSecond": 100.2
+    },
+    {
+      "ChunkBytes": 1048576,
+      "Run": 3,
+      "PutSeconds": 12.938,
+      "PutMegabytesPerSecond": 39.6,
+      "GetSeconds": 4.974,
+      "GetMegabytesPerSecond": 102.9
+    },
+    {
+      "ChunkBytes": 4194304,
+      "Run": 1,
+      "PutSeconds": 13.866,
+      "PutMegabytesPerSecond": 36.9,
+      "GetSeconds": 5.703,
+      "GetMegabytesPerSecond": 89.8
+    },
+    {
+      "ChunkBytes": 4194304,
+      "Run": 2,
+      "PutSeconds": 14.412,
+      "PutMegabytesPerSecond": 35.5,
+      "GetSeconds": 6.275,
+      "GetMegabytesPerSecond": 81.6
+    },
+    {
+      "ChunkBytes": 4194304,
+      "Run": 3,
+      "PutSeconds": 10.503,
+      "PutMegabytesPerSecond": 48.7,
+      "GetSeconds": 5.631,
+      "GetMegabytesPerSecond": 90.9
+    }
+  ]
+}

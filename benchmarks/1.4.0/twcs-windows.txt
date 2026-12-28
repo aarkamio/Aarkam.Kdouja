@@ -1,0 +1,35 @@
+start=2026-12-24T22:29:41.0984301+03:00
+round 1 battery=2 start=2026-12-24T22:29:41.2033262+03:00
+   1,000 keys a window, 12 windows: dropped 6 windows, 6 files, 6,000 keys (467,393 bytes) in 29.54 ms, 0 bytes written; deleting the same keys one by one: 371 ms, 40,656 bytes of tombstones flushed; reads correct
+  10,000 keys a window, 12 windows: dropped 6 windows, 6 files, 60,000 keys (4,662,300 bytes) in 13.42 ms, 0 bytes written; deleting the same keys one by one: 1931 ms, 405,540 bytes of tombstones flushed; reads correct
+ 100,000 keys a window, 12 windows: dropped 6 windows, 6 files, 600,000 keys (46,599,364 bytes) in 27.68 ms, 0 bytes written; deleting the same keys one by one: 8389 ms, 4,054,174 bytes of tombstones flushed; reads correct
+Wrote results\twcs-windows-keys-r1.json
+keys exit=0
+   1,000 keys a window, 6 windows: dropped 3 windows, 3 files, 3,000 keys (234,116 bytes) in 20.90 ms, 0 bytes written; deleting the same keys one by one: 260 ms, 20,428 bytes of tombstones flushed; reads correct
+   1,000 keys a window, 24 windows: dropped 12 windows, 12 files, 12,000 keys (934,062 bytes) in 18.22 ms, 0 bytes written; deleting the same keys one by one: 442 ms, 81,209 bytes of tombstones flushed; reads correct
+   1,000 keys a window, 96 windows: dropped 48 windows, 48 files, 48,000 keys (3,733,819 bytes) in 33.11 ms, 0 bytes written; deleting the same keys one by one: 1498 ms, 324,084 bytes of tombstones flushed; reads correct
+Wrote results\twcs-windows-files-r1.json
+files exit=0 battery=2 end=2026-12-24T22:31:17.0691553+03:00
+round 2 battery=2 start=2026-12-24T22:31:17.0949734+03:00
+   1,000 keys a window, 12 windows: dropped 6 windows, 6 files, 6,000 keys (467,393 bytes) in 26.75 ms, 0 bytes written; deleting the same keys one by one: 272 ms, 40,656 bytes of tombstones flushed; reads correct
+  10,000 keys a window, 12 windows: dropped 6 windows, 6 files, 60,000 keys (4,662,300 bytes) in 14.94 ms, 0 bytes written; deleting the same keys one by one: 1739 ms, 405,540 bytes of tombstones flushed; reads correct
+ 100,000 keys a window, 12 windows: dropped 6 windows, 6 files, 600,000 keys (46,599,364 bytes) in 28.47 ms, 0 bytes written; deleting the same keys one by one: 17416 ms, 4,054,174 bytes of tombstones flushed; reads correct
+Wrote results\twcs-windows-keys-r2.json
+keys exit=0
+   1,000 keys a window, 6 windows: dropped 3 windows, 3 files, 3,000 keys (234,116 bytes) in 31.12 ms, 0 bytes written; deleting the same keys one by one: 207 ms, 20,428 bytes of tombstones flushed; reads correct
+   1,000 keys a window, 24 windows: dropped 12 windows, 12 files, 12,000 keys (934,062 bytes) in 16.99 ms, 0 bytes written; deleting the same keys one by one: 590 ms, 81,209 bytes of tombstones flushed; reads correct
+   1,000 keys a window, 96 windows: dropped 48 windows, 48 files, 48,000 keys (3,733,819 bytes) in 30.94 ms, 0 bytes written; deleting the same keys one by one: 1196 ms, 324,084 bytes of tombstones flushed; reads correct
+Wrote results\twcs-windows-files-r2.json
+files exit=0 battery=2 end=2026-12-24T22:33:24.2121922+03:00
+round 3 battery=2 start=2026-12-24T22:33:24.2337366+03:00
+   1,000 keys a window, 12 windows: dropped 6 windows, 6 files, 6,000 keys (467,393 bytes) in 23.21 ms, 0 bytes written; deleting the same keys one by one: 276 ms, 40,656 bytes of tombstones flushed; reads correct
+  10,000 keys a window, 12 windows: dropped 6 windows, 6 files, 60,000 keys (4,662,300 bytes) in 14.97 ms, 0 bytes written; deleting the same keys one by one: 1532 ms, 405,540 bytes of tombstones flushed; reads correct
+ 100,000 keys a window, 12 windows: dropped 6 windows, 6 files, 600,000 keys (46,599,364 bytes) in 33.69 ms, 0 bytes written; deleting the same keys one by one: 15599 ms, 4,054,174 bytes of tombstones flushed; reads correct
+Wrote results\twcs-windows-keys-r3.json
+keys exit=0
+   1,000 keys a window, 6 windows: dropped 3 windows, 3 files, 3,000 keys (234,116 bytes) in 32.18 ms, 0 bytes written; deleting the same keys one by one: 304 ms, 20,428 bytes of tombstones flushed; reads correct
+   1,000 keys a window, 24 windows: dropped 12 windows, 12 files, 12,000 keys (934,062 bytes) in 17.52 ms, 0 bytes written; deleting the same keys one by one: 525 ms, 81,209 bytes of tombstones flushed; reads correct
+   1,000 keys a window, 96 windows: dropped 48 windows, 48 files, 48,000 keys (3,733,819 bytes) in 33.40 ms, 0 bytes written; deleting the same keys one by one: 1252 ms, 324,084 bytes of tombstones flushed; reads correct
+Wrote results\twcs-windows-files-r3.json
+files exit=0 battery=2 end=2026-12-24T22:35:29.5863084+03:00
+DONE

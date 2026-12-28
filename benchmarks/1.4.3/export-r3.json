@@ -1,0 +1,48 @@
+{
+  "Records": 5000000,
+  "ValueBytes": 100,
+  "DataBytes": 580000000,
+  "ServerGc": true,
+  "ScanSeconds": 3.5344191,
+  "ScanRecordsPerSecond": 1414659.6253964335,
+  "Runs": [
+    {
+      "Format": "ndjson",
+      "Parallel": 1,
+      "Parts": 1,
+      "Seconds": 6.0090796,
+      "RecordsPerSecond": 832074.1832076913,
+      "DataMegabytesPerSecond": 92.04922223290652,
+      "OutputBytes": 690000000
+    },
+    {
+      "Format": "ndjson",
+      "Parallel": 8,
+      "Parts": 8,
+      "Seconds": 6.938989,
+      "RecordsPerSecond": 720566.0651717419,
+      "DataMegabytesPerSecond": 79.71350055687147,
+      "OutputBytes": 690000000
+    },
+    {
+      "Format": "parquet",
+      "Parallel": 1,
+      "Parts": 1,
+      "Seconds": 10.5495923,
+      "RecordsPerSecond": 473951.9649493943,
+      "DataMegabytesPerSecond": 52.43151467717146,
+      "OutputBytes": 543669823
+    },
+    {
+      "Format": "parquet",
+      "Parallel": 8,
+      "Parts": 8,
+      "Seconds": 4.1420932,
+      "RecordsPerSecond": 1207119.144494383,
+      "DataMegabytesPerSecond": 133.53902889380302,
+      "OutputBytes": 543664306
+    }
+  ],
+  "NdjsonIngestsBackTheSame": true,
+  "ParquetIngestsBackTheSame": true
+}

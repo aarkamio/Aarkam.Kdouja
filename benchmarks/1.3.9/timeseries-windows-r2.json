@@ -1,0 +1,353 @@
+{
+  "Compression": [
+    {
+      "Group": "all",
+      "Timestamps": "as recorded (ms)",
+      "Series": 397,
+      "Points": 1295014,
+      "BlockBytes": 2010767,
+      "BytesPerPoint": 1.5526990441802173,
+      "Ratio": 10.304636986781661
+    },
+    {
+      "Group": "disk",
+      "Timestamps": "as recorded (ms)",
+      "Series": 44,
+      "Points": 143528,
+      "BlockBytes": 211692,
+      "BytesPerPoint": 1.4749177860765843,
+      "Ratio": 10.84806227916029
+    },
+    {
+      "Group": "load",
+      "Timestamps": "as recorded (ms)",
+      "Series": 3,
+      "Points": 9786,
+      "BlockBytes": 22212,
+      "BytesPerPoint": 2.269773145309626,
+      "Ratio": 7.0491626148028095
+    },
+    {
+      "Group": "meminfo",
+      "Timestamps": "as recorded (ms)",
+      "Series": 53,
+      "Points": 172886,
+      "BlockBytes": 296154,
+      "BytesPerPoint": 1.713001631132654,
+      "Ratio": 9.340329693335224
+    },
+    {
+      "Group": "net",
+      "Timestamps": "as recorded (ms)",
+      "Series": 32,
+      "Points": 104384,
+      "BlockBytes": 149877,
+      "BytesPerPoint": 1.4358234978540771,
+      "Ratio": 11.143430946709636
+    },
+    {
+      "Group": "stat",
+      "Timestamps": "as recorded (ms)",
+      "Series": 90,
+      "Points": 293580,
+      "BlockBytes": 449763,
+      "BytesPerPoint": 1.5319946862865317,
+      "Ratio": 10.443900454239232
+    },
+    {
+      "Group": "vmstat",
+      "Timestamps": "as recorded (ms)",
+      "Series": 175,
+      "Points": 570850,
+      "BlockBytes": 881069,
+      "BytesPerPoint": 1.5434334763948498,
+      "Ratio": 10.366497970079529
+    },
+    {
+      "Group": "all",
+      "Timestamps": "rounded to 1 s",
+      "Series": 397,
+      "Points": 1228318,
+      "BlockBytes": 1275475,
+      "BytesPerPoint": 1.0383915240190245,
+      "Ratio": 15.408446265116917
+    },
+    {
+      "Group": "disk",
+      "Timestamps": "rounded to 1 s",
+      "Series": 44,
+      "Points": 136136,
+      "BlockBytes": 128161,
+      "BytesPerPoint": 0.9414188752424046,
+      "Ratio": 16.995622693331043
+    },
+    {
+      "Group": "load",
+      "Timestamps": "rounded to 1 s",
+      "Series": 3,
+      "Points": 9282,
+      "BlockBytes": 16629,
+      "BytesPerPoint": 1.7915319974143504,
+      "Ratio": 8.930903842684467
+    },
+    {
+      "Group": "meminfo",
+      "Timestamps": "rounded to 1 s",
+      "Series": 53,
+      "Points": 163982,
+      "BlockBytes": 193802,
+      "BytesPerPoint": 1.1818492273542218,
+      "Ratio": 13.538105901899877
+    },
+    {
+      "Group": "net",
+      "Timestamps": "rounded to 1 s",
+      "Series": 32,
+      "Points": 99008,
+      "BlockBytes": 89366,
+      "BytesPerPoint": 0.9026139301874596,
+      "Ratio": 17.726294116330596
+    },
+    {
+      "Group": "stat",
+      "Timestamps": "rounded to 1 s",
+      "Series": 90,
+      "Points": 278460,
+      "BlockBytes": 290440,
+      "BytesPerPoint": 1.0430223371399843,
+      "Ratio": 15.34003580773998
+    },
+    {
+      "Group": "vmstat",
+      "Timestamps": "rounded to 1 s",
+      "Series": 175,
+      "Points": 541450,
+      "BlockBytes": 557077,
+      "BytesPerPoint": 1.0288613907101303,
+      "Ratio": 15.551171561561508
+    },
+    {
+      "Group": "all",
+      "Timestamps": "as recorded (ms), Gorilla only",
+      "Series": 397,
+      "Points": 1295014,
+      "BlockBytes": 2273553,
+      "BytesPerPoint": 1.7556204025593545,
+      "Ratio": 9.113587411421681
+    },
+    {
+      "Group": "disk",
+      "Timestamps": "as recorded (ms), Gorilla only",
+      "Series": 44,
+      "Points": 143528,
+      "BlockBytes": 222895,
+      "BytesPerPoint": 1.5529722423499248,
+      "Ratio": 10.302824199735301
+    },
+    {
+      "Group": "load",
+      "Timestamps": "as recorded (ms), Gorilla only",
+      "Series": 3,
+      "Points": 9786,
+      "BlockBytes": 22961,
+      "BytesPerPoint": 2.3463110566114858,
+      "Ratio": 6.819215190976003
+    },
+    {
+      "Group": "meminfo",
+      "Timestamps": "as recorded (ms), Gorilla only",
+      "Series": 53,
+      "Points": 172886,
+      "BlockBytes": 323178,
+      "BytesPerPoint": 1.8693127263051954,
+      "Ratio": 8.559295496599397
+    },
+    {
+      "Group": "net",
+      "Timestamps": "as recorded (ms), Gorilla only",
+      "Series": 32,
+      "Points": 104384,
+      "BlockBytes": 158150,
+      "BytesPerPoint": 1.5150789393010422,
+      "Ratio": 10.560505848877648
+    },
+    {
+      "Group": "stat",
+      "Timestamps": "as recorded (ms), Gorilla only",
+      "Series": 90,
+      "Points": 293580,
+      "BlockBytes": 555662,
+      "BytesPerPoint": 1.8927106751141085,
+      "Ratio": 8.453484312405743
+    },
+    {
+      "Group": "vmstat",
+      "Timestamps": "as recorded (ms), Gorilla only",
+      "Series": 175,
+      "Points": 570850,
+      "BlockBytes": 990707,
+      "BytesPerPoint": 1.735494438118595,
+      "Ratio": 9.219274719972706
+    },
+    {
+      "Group": "all",
+      "Timestamps": "rounded to 1 s, Gorilla only",
+      "Series": 397,
+      "Points": 1228318,
+      "BlockBytes": 1406272,
+      "BytesPerPoint": 1.1448761639901068,
+      "Ratio": 13.975310608474036
+    },
+    {
+      "Group": "disk",
+      "Timestamps": "rounded to 1 s, Gorilla only",
+      "Series": 44,
+      "Points": 136136,
+      "BlockBytes": 128263,
+      "BytesPerPoint": 0.9421681259916554,
+      "Ratio": 16.982107076865503
+    },
+    {
+      "Group": "load",
+      "Timestamps": "rounded to 1 s, Gorilla only",
+      "Series": 3,
+      "Points": 9282,
+      "BlockBytes": 16629,
+      "BytesPerPoint": 1.7915319974143504,
+      "Ratio": 8.930903842684467
+    },
+    {
+      "Group": "meminfo",
+      "Timestamps": "rounded to 1 s, Gorilla only",
+      "Series": 53,
+      "Points": 163982,
+      "BlockBytes": 204102,
+      "BytesPerPoint": 1.2446609993779805,
+      "Ratio": 12.854905880393137
+    },
+    {
+      "Group": "net",
+      "Timestamps": "rounded to 1 s, Gorilla only",
+      "Series": 32,
+      "Points": 99008,
+      "BlockBytes": 89566,
+      "BytesPerPoint": 0.9046339689722043,
+      "Ratio": 17.686711475336622
+    },
+    {
+      "Group": "stat",
+      "Timestamps": "rounded to 1 s, Gorilla only",
+      "Series": 90,
+      "Points": 278460,
+      "BlockBytes": 358854,
+      "BytesPerPoint": 1.2887093298858006,
+      "Ratio": 12.415522747412597
+    },
+    {
+      "Group": "vmstat",
+      "Timestamps": "rounded to 1 s, Gorilla only",
+      "Series": 175,
+      "Points": 541450,
+      "BlockBytes": 608858,
+      "BytesPerPoint": 1.124495336596177,
+      "Ratio": 14.228605027773307
+    }
+  ],
+  "StoreBytesOnDisk": 5462782,
+  "StoreBytesPerPoint": 4.218318875317178,
+  "StoreBytesOnDiskSealed": 6113809,
+  "StoreBytesPerPointSealed": 4.721036992650273,
+  "ReadBackCorrect": true,
+  "Engine": [
+    {
+      "Case": "ingest, 100 points a call",
+      "Fsync": false,
+      "Writers": 1,
+      "Operations": 1295014,
+      "Seconds": 11.2336097,
+      "PerSecond": 115280.30923132392,
+      "P50Microseconds": 0,
+      "P99Microseconds": 0
+    },
+    {
+      "Case": "read every point back",
+      "Fsync": false,
+      "Writers": 1,
+      "Operations": 1295014,
+      "Seconds": 0.5185788,
+      "PerSecond": 2497236.678398731,
+      "P50Microseconds": 0,
+      "P99Microseconds": 0
+    },
+    {
+      "Case": "range, a tenth of a series",
+      "Fsync": false,
+      "Writers": 1,
+      "Operations": 54302,
+      "Seconds": 10.0002498,
+      "PerSecond": 5430.064356992362,
+      "P50Microseconds": 150.70000000000002,
+      "P99Microseconds": 745.5
+    },
+    {
+      "Case": "aggregate, 1-minute buckets",
+      "Fsync": false,
+      "Writers": 1,
+      "Operations": 14138,
+      "Seconds": 10.0003354,
+      "PerSecond": 1413.752582738375,
+      "P50Microseconds": 635.2,
+      "P99Microseconds": 1448
+    },
+    {
+      "Case": "aggregate, whole series",
+      "Fsync": false,
+      "Writers": 1,
+      "Operations": 166365,
+      "Seconds": 10.0000166,
+      "PerSecond": 16636.472383455843,
+      "P50Microseconds": 49.6,
+      "P99Microseconds": 517.8000000000001
+    },
+    {
+      "Case": "append, one point a call",
+      "Fsync": false,
+      "Writers": 1,
+      "Operations": 245645,
+      "Seconds": 10.0036739,
+      "PerSecond": 24555.478562730837,
+      "P50Microseconds": 27.900000000000002,
+      "P99Microseconds": 86.2
+    },
+    {
+      "Case": "append, one point a call",
+      "Fsync": false,
+      "Writers": 8,
+      "Operations": 441434,
+      "Seconds": 10.0043982,
+      "PerSecond": 44123.9933852293,
+      "P50Microseconds": 100.60000000000001,
+      "P99Microseconds": 1506.3000000000002
+    },
+    {
+      "Case": "append, one point a call",
+      "Fsync": true,
+      "Writers": 1,
+      "Operations": 27338,
+      "Seconds": 10.0678867,
+      "PerSecond": 2715.36627443374,
+      "P50Microseconds": 237.3,
+      "P99Microseconds": 680.4000000000001
+    },
+    {
+      "Case": "append, one point a call",
+      "Fsync": true,
+      "Writers": 8,
+      "Operations": 95331,
+      "Seconds": 10.0124894,
+      "PerSecond": 9521.208581753905,
+      "P50Microseconds": 567.7,
+      "P99Microseconds": 1780.5
+    }
+  ]
+}

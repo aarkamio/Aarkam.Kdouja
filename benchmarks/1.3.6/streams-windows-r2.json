@@ -1,0 +1,82 @@
+{
+  "Appends": [
+    {
+      "Fsync": "off",
+      "Writers": 1,
+      "Appends": 306278,
+      "Seconds": 10.0013683,
+      "AppendsPerSecond": 30623.60977147497,
+      "P50Microseconds": 30.7,
+      "P99Microseconds": 104.6,
+      "Correct": true
+    },
+    {
+      "Fsync": "off",
+      "Writers": 4,
+      "Appends": 236821,
+      "Seconds": 10.002215,
+      "AppendsPerSecond": 23676.85557648981,
+      "P50Microseconds": 191.6,
+      "P99Microseconds": 467.6,
+      "Correct": true
+    },
+    {
+      "Fsync": "on",
+      "Writers": 1,
+      "Appends": 9825,
+      "Seconds": 10.0000465,
+      "AppendsPerSecond": 982.495431396244,
+      "P50Microseconds": 944.2,
+      "P99Microseconds": 1671.4,
+      "Correct": true
+    },
+    {
+      "Fsync": "on",
+      "Writers": 4,
+      "Appends": 19666,
+      "Seconds": 10.0019629,
+      "AppendsPerSecond": 1966.2140518437634,
+      "P50Microseconds": 2008.7,
+      "P99Microseconds": 4118.6,
+      "Correct": true
+    }
+  ],
+  "Replay": {
+    "Records": 2000000,
+    "Files": 5,
+    "OpenMilliseconds": 673.7107,
+    "FirstRecordP50Microseconds": 1007.9,
+    "FirstRecordP99Microseconds": 27377.7,
+    "FirstRecordMaxMicroseconds": 178892.4,
+    "Read1000P50Microseconds": 3026.5,
+    "Read1000P99Microseconds": 29053.4,
+    "FullReadRecordsPerSecond": 556313.393475818,
+    "Correct": true
+  },
+  "SlowConsumer": [
+    {
+      "Case": "alone",
+      "Writers": 4,
+      "Appends": 240149,
+      "Seconds": 10.0003019,
+      "AppendsPerSecond": 24014.175012056385,
+      "P50Microseconds": 178.3,
+      "P99Microseconds": 537.2,
+      "GroupLagAtEnd": 0,
+      "GroupPendingAtEnd": 0,
+      "Correct": true
+    },
+    {
+      "Case": "slow-group",
+      "Writers": 4,
+      "Appends": 230902,
+      "Seconds": 10.0001512,
+      "AppendsPerSecond": 23089.850881454673,
+      "P50Microseconds": 192.1,
+      "P99Microseconds": 538.1,
+      "GroupLagAtEnd": 230223,
+      "GroupPendingAtEnd": 1,
+      "Correct": true
+    }
+  ]
+}

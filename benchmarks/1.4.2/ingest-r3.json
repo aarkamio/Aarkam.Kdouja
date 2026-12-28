@@ -1,0 +1,44 @@
+{
+  "Records": 5000000,
+  "ValueBytes": 100,
+  "InputBytes": 695000000,
+  "ServerGc": true,
+  "Parallel": 8,
+  "Puts": {
+    "Name": "puts",
+    "Writers": 256,
+    "Seconds": 81.4582079,
+    "SettledSeconds": 86.7644305,
+    "RecordsPerSecond": 61381.16868637862,
+    "StoreBytes": 567687024
+  },
+  "Batches": {
+    "Name": "batches of 1,000",
+    "Writers": 4,
+    "Seconds": 30.2995469,
+    "SettledSeconds": 39.5558997,
+    "RecordsPerSecond": 165018.96931006582,
+    "StoreBytes": 559839377
+  },
+  "ParseSeconds": 0.8414029,
+  "IngestSeconds": 3.7969888,
+  "BuildSeconds": 3.6870893,
+  "InstallSeconds": 0.1098995,
+  "IngestRecordsPerSecond": 1316832.9598443904,
+  "Tables": 16,
+  "TablesByLevel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16
+  ],
+  "TableBytes": 557416170,
+  "SpeedupOverPuts": 21.453370602515342,
+  "SpeedupOverPutsSettled": 22.85085236490558,
+  "SpeedupOverBatches": 7.979888405254185,
+  "SpeedupOverBatchesSettled": 10.417702496251767,
+  "Same": true
+}

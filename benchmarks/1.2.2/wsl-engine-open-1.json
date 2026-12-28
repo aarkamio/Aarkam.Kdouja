@@ -1,0 +1,42 @@
+[
+  {
+    "Run": 1,
+    "ValueBytes": 100,
+    "Entries": 1607397,
+    "WalBytes": 281294475,
+    "OpenSeconds": 2.611,
+    "ReplaySeconds": 2.424,
+    "ReplayMegabytesPerSecond": 110.7,
+    "RecoveredEntries": 1607397
+  },
+  {
+    "Run": 2,
+    "ValueBytes": 1024,
+    "Entries": 246045,
+    "WalBytes": 270403455,
+    "OpenSeconds": 0.505,
+    "ReplaySeconds": 0.402,
+    "ReplayMegabytesPerSecond": 640.8,
+    "RecoveredEntries": 246045
+  },
+  {
+    "Run": 3,
+    "ValueBytes": 16384,
+    "Entries": 16317,
+    "WalBytes": 268561503,
+    "OpenSeconds": 0.327,
+    "ReplaySeconds": 0.237,
+    "ReplayMegabytesPerSecond": 1082.5,
+    "RecoveredEntries": 16317
+  },
+  {
+    "Run": 4,
+    "ValueBytes": 100,
+    "Entries": 1607397,
+    "WalBytes": 281294475,
+    "OpenSeconds": 2.011,
+    "ReplaySeconds": 1.83,
+    "ReplayMegabytesPerSecond": 146.6,
+    "RecoveredEntries": 1607397
+  }
+]

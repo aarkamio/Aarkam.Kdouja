@@ -1,0 +1,92 @@
+# Linux trial anchors as an ordinary user (uid 1000), WSL 2, before (1.5.0, 49971a6) and after the fix
+/var/lib/aarkam: does not exist (so the user's data folder is taken, as for any user who is not root)
+
+===== before
+== 1: HOME with no ~/.local/share, store d1, then a new store d2
+status=TrialActive trial=True write=True
+error=
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-before/d1/.aarkam_hwm
+<work>/t-before/d1/.aarkam_trial
+<work>/t-before/d2/.aarkam_hwm
+<work>/t-before/d2/.aarkam_trial
+== 2: HOME with no ~/.local/share, read-only store folder
+status=Invalid trial=False write=False
+error=Unable to verify or persist monotonic license clock anchor: Access to the path '<work>/t-before/ro/.aarkam_hwm.tmp' is denied.
+files:
+== 3: XDG_DATA_HOME set (absolute), store d3
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-before/d3/.aarkam_hwm
+<work>/t-before/d3/.aarkam_trial
+== 4: XDG_DATA_HOME relative (ignored, as the spec says), store d4
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-before/d4/.aarkam_hwm
+<work>/t-before/d4/.aarkam_trial
+== 5: HOME not writable, store d5 (the store folder, as before)
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-before/d5/.aarkam_hwm
+<work>/t-before/d5/.aarkam_trial
+
+===== after
+== 1: HOME with no ~/.local/share, store d1, then a new store d2
+status=TrialActive trial=True write=True
+error=
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-after/h1/.local/share/Aarkam/Kdouja/.aarkam_hwm
+<work>/t-after/h1/.local/share/Aarkam/Kdouja/.aarkam_trial
+== 2: HOME with no ~/.local/share, read-only store folder
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-after/h2/.local/share/Aarkam/Kdouja/.aarkam_hwm
+<work>/t-after/h2/.local/share/Aarkam/Kdouja/.aarkam_trial
+== 3: XDG_DATA_HOME set (absolute), store d3
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-after/xdg/Aarkam/Kdouja/.aarkam_hwm
+<work>/t-after/xdg/Aarkam/Kdouja/.aarkam_trial
+== 4: XDG_DATA_HOME relative (ignored, as the spec says), store d4
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-after/h4/.local/share/Aarkam/Kdouja/.aarkam_hwm
+<work>/t-after/h4/.local/share/Aarkam/Kdouja/.aarkam_trial
+== 5: HOME not writable, store d5 (the store folder, as before)
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-after/d5/.aarkam_hwm
+<work>/t-after/d5/.aarkam_trial
+
+===== rollback and upgrade
+== 6: after writes the anchors (HOME with no ~/.local/share), then before opens a new store d6b with the same HOME
+status=TrialActive trial=True write=True
+error=
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-mixed/h6/.local/share/Aarkam/Kdouja/.aarkam_hwm
+<work>/t-mixed/h6/.local/share/Aarkam/Kdouja/.aarkam_trial
+== 7: before writes its anchors in store d7, then after opens d7 with the same HOME
+status=TrialActive trial=True write=True
+error=
+status=TrialActive trial=True write=True
+error=
+files:
+<work>/t-mixed/d7/.aarkam_hwm
+<work>/t-mixed/d7/.aarkam_trial
+<work>/t-mixed/h7/.local/share/Aarkam/Kdouja/.aarkam_hwm
+<work>/t-mixed/h7/.local/share/Aarkam/Kdouja/.aarkam_trial
+
+Each run is a fresh process calling KdoujaLicenseManager.GetLicenseStatus(<store folder>) from a build without test hooks; "files" lists every file under the HOME, XDG_DATA_HOME and store folders of the case.

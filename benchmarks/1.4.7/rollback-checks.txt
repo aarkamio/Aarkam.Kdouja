@@ -1,0 +1,34 @@
+# Rollback checks for 1.4.7 against the real 1.4.6 build (commit aa6eeab), WSL 2.
+== A: 1.4.7 puts 20,000 keys and 3,000 vectors of a cosine collection in batches of 100 documents (body, ACL and vector in one batch), creates an empty Euclidean collection, builds the graph and closes; 1.4.6 reads the keys and vectors and searches the graph 1.4.7 built; a probe built on the 1.4.6 engine searches the empty collection, reads the bodies and ACLs, puts 10 vectors in it and compacts; 1.4.7 reads everything back, with searches under an ACL
+engine 1.4.7: wrote 20000 keys to a
+engine 1.4.7: wrote 3000 vectors to a collection in batches of 100 documents (body, ACL, vector) and searched it (index built); created an empty collection (0 vectors of 24, Euclidean)
+engine 1.4.7: built the collection's graph, 3000 nodes
+engine 1.4.7: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+engine 1.4.7: graph built here, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.4.7: 6000 of 6000 bodies and ACLs read back; 300 of 300 found as their own nearest with the ACL of "reader" (by the codes and exactly), 0 results it does not allow; "rb:empty": 0 vectors of 24, Euclidean, 0 of 0 found as their own nearest, 0 results for a search
+  -> exit 0
+engine 1.4.6: opened a, 20000 of 20000 keys read back
+engine 1.4.6: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+engine 1.4.6: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+engine 1.4.6: "rb:empty" before: 0 vectors of 24, Euclidean, 0 results for a search; 3000 of 3000 bodies with their ACLs read; put 10 vectors in it (10): 10 vectors, 10 of 10 found as their own nearest; compacted
+  -> exit 0
+engine 1.4.7: opened a, 20000 of 20000 keys read back
+engine 1.4.7: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+engine 1.4.7: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.4.7: 6000 of 6000 bodies and ACLs read back; 300 of 300 found as their own nearest with the ACL of "reader" (by the codes and exactly), 0 results it does not allow; "rb:empty": 10 vectors of 24, Euclidean, 10 of 10 found as their own nearest
+  -> exit 0
+== B: 1.4.6 writes the vectors again (the same values) and compacts; 1.4.7 reads the collection created empty before any release put a vector in it, and the documents
+engine 1.4.7: wrote 20000 keys to b
+engine 1.4.7: wrote 3000 vectors to a collection in batches of 100 documents (body, ACL, vector) and searched it (index built); created an empty collection (0 vectors of 24, Euclidean)
+engine 1.4.7: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+engine 1.4.7: 6000 of 6000 bodies and ACLs read back; 300 of 300 found as their own nearest with the ACL of "reader" (by the codes and exactly), 0 results it does not allow; "rb:empty": 0 vectors of 24, Euclidean, 0 of 0 found as their own nearest, 0 results for a search
+  -> exit 0
+engine 1.4.6: wrote 20000 keys to b
+engine 1.4.6: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.4.6: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+  -> exit 0
+engine 1.4.7: opened b, 20000 of 20000 keys read back
+engine 1.4.7: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+engine 1.4.7: 6000 of 6000 bodies and ACLs read back; 300 of 300 found as their own nearest with the ACL of "reader" (by the codes and exactly), 0 results it does not allow; "rb:empty": 0 vectors of 24, Euclidean, 0 of 0 found as their own nearest, 0 results for a search
+  -> exit 0

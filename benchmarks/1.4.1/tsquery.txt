@@ -1,0 +1,110 @@
+start=2026-12-25T01:52:13.3519309+03:00
+round 1 battery=2 start=2026-12-25T01:52:13.4956265+03:00
+   30 days  one series, whole span              1 series      1 buckets  first    45.80 ms  median    24.72 ms  slowest    37.06 ms  blocks: 253 from headers, 0 decoded
+   30 days  one series, by day                  1 series     30 buckets  first    69.56 ms  median    30.93 ms  slowest    48.87 ms  blocks: 225 from headers, 28 decoded
+   30 days  one series, by hour                 1 series    720 buckets  first    70.47 ms  median    64.56 ms  slowest    80.69 ms  blocks: 0 from headers, 253 decoded
+   30 days  one series, by day, first and last  1 series     30 buckets  first    21.75 ms  median    27.09 ms  slowest    32.15 ms  blocks: 225 from headers, 31 decoded
+   30 days  one series, one month, by day       1 series     30 buckets  first    25.62 ms  median    24.12 ms  slowest    30.20 ms  blocks: 225 from headers, 28 decoded
+   30 days  every series, by day                4 series    120 buckets  first    93.66 ms  median    94.32 ms  slowest   130.70 ms  blocks: 900 from headers, 112 decoded
+   30 days  every series combined, by day       1 series     30 buckets  first    81.41 ms  median    83.83 ms  slowest   108.33 ms  blocks: 900 from headers, 112 decoded
+   30 days  region eu, by day                   2 series     60 buckets  first    46.73 ms  median    40.08 ms  slowest    50.80 ms  blocks: 450 from headers, 56 decoded
+   30 days  range read, by day, worked out      1 series     30 buckets  first   286.74 ms  median    85.27 ms  slowest    98.12 ms  blocks: 253 decoded
+   30 days  plain scan of every series' blocks  4 series  1,524 entries, 7,119,429 bytes  first    64.34 ms  median    64.86 ms  slowest    75.03 ms
+30 days: 4 series of 259,200 points (1,036,800 in all), 253 blocks a series of 1,775,079 bytes (6.85 B a point); written, flushed and compacted in 3.4 s; query results agree with the points
+   90 days  one series, whole span              1 series      1 buckets  first    67.96 ms  median    58.75 ms  slowest    72.31 ms  blocks: 759 from headers, 0 decoded
+   90 days  one series, by day                  1 series     90 buckets  first    74.86 ms  median    65.66 ms  slowest   120.73 ms  blocks: 675 from headers, 84 decoded
+   90 days  one series, by hour                 1 series  2,160 buckets  first   211.56 ms  median   200.90 ms  slowest   287.07 ms  blocks: 0 from headers, 759 decoded
+   90 days  one series, by day, first and last  1 series     90 buckets  first    64.99 ms  median    65.07 ms  slowest    72.75 ms  blocks: 675 from headers, 95 decoded
+   90 days  one series, one month, by day       1 series     30 buckets  first    33.81 ms  median    32.76 ms  slowest    45.94 ms  blocks: 225 from headers, 29 decoded
+   90 days  every series, by day                4 series    360 buckets  first   255.41 ms  median   256.28 ms  slowest   332.25 ms  blocks: 2,700 from headers, 336 decoded
+   90 days  every series combined, by day       1 series     90 buckets  first   282.38 ms  median   257.28 ms  slowest   348.25 ms  blocks: 2,700 from headers, 336 decoded
+   90 days  region eu, by day                   2 series    180 buckets  first   202.09 ms  median   128.79 ms  slowest   135.96 ms  blocks: 1,350 from headers, 168 decoded
+   90 days  range read, by day, worked out      1 series     90 buckets  first   262.12 ms  median   259.75 ms  slowest   281.03 ms  blocks: 759 decoded
+   90 days  plain scan of every series' blocks  4 series  4,572 entries, 21,330,753 bytes  first   191.18 ms  median   192.32 ms  slowest   197.32 ms
+90 days: 4 series of 777,600 points (3,110,400 in all), 759 blocks a series of 5,322,132 bytes (6.85 B a point); written, flushed and compacted in 5.2 s; query results agree with the points
+  180 days  one series, whole span              1 series      1 buckets  first   101.09 ms  median    97.99 ms  slowest   102.24 ms  blocks: 1,518 from headers, 0 decoded
+  180 days  one series, by day                  1 series    180 buckets  first   124.30 ms  median   124.85 ms  slowest   126.42 ms  blocks: 1,350 from headers, 168 decoded
+  180 days  one series, by hour                 1 series  4,320 buckets  first   390.83 ms  median   390.67 ms  slowest   396.57 ms  blocks: 0 from headers, 1,518 decoded
+  180 days  one series, by day, first and last  1 series    180 buckets  first   126.94 ms  median   127.93 ms  slowest   131.70 ms  blocks: 1,350 from headers, 191 decoded
+  180 days  one series, one month, by day       1 series     30 buckets  first    51.85 ms  median    52.24 ms  slowest    53.94 ms  blocks: 225 from headers, 29 decoded
+  180 days  every series, by day                4 series    720 buckets  first   505.36 ms  median   500.48 ms  slowest   590.38 ms  blocks: 5,400 from headers, 672 decoded
+  180 days  every series combined, by day       1 series    180 buckets  first   297.94 ms  median   496.69 ms  slowest   501.90 ms  blocks: 5,400 from headers, 672 decoded
+  180 days  region eu, by day                   2 series    360 buckets  first   251.20 ms  median   252.59 ms  slowest   262.39 ms  blocks: 2,700 from headers, 336 decoded
+  180 days  range read, by day, worked out      1 series    180 buckets  first   547.09 ms  median   337.73 ms  slowest   532.95 ms  blocks: 1,518 decoded
+  180 days  plain scan of every series' blocks  4 series  9,144 entries, 42,655,015 bytes  first   400.23 ms  median   394.67 ms  slowest   420.27 ms
+180 days: 4 series of 1,555,200 points (6,220,800 in all), 1,518 blocks a series of 10,645,852 bytes (6.85 B a point); written, flushed and compacted in 7.3 s; query results agree with the points
+Wrote results\tsquery-r1.json
+exit=0
+round 2 battery=2 start=2026-12-25T01:54:11.7707801+03:00
+   30 days  one series, whole span              1 series      1 buckets  first    42.26 ms  median    19.75 ms  slowest    33.30 ms  blocks: 253 from headers, 0 decoded
+   30 days  one series, by day                  1 series     30 buckets  first    68.81 ms  median    37.44 ms  slowest    53.67 ms  blocks: 225 from headers, 28 decoded
+   30 days  one series, by hour                 1 series    720 buckets  first   131.35 ms  median    61.57 ms  slowest   165.00 ms  blocks: 0 from headers, 253 decoded
+   30 days  one series, by day, first and last  1 series     30 buckets  first    22.13 ms  median    20.90 ms  slowest    24.53 ms  blocks: 225 from headers, 31 decoded
+   30 days  one series, one month, by day       1 series     30 buckets  first    19.39 ms  median    19.54 ms  slowest    21.23 ms  blocks: 225 from headers, 28 decoded
+   30 days  every series, by day                4 series    120 buckets  first    87.82 ms  median    79.92 ms  slowest    81.91 ms  blocks: 900 from headers, 112 decoded
+   30 days  every series combined, by day       1 series     30 buckets  first    78.07 ms  median    79.92 ms  slowest   136.15 ms  blocks: 900 from headers, 112 decoded
+   30 days  region eu, by day                   2 series     60 buckets  first    41.68 ms  median    40.83 ms  slowest    47.44 ms  blocks: 450 from headers, 56 decoded
+   30 days  range read, by day, worked out      1 series     30 buckets  first   272.66 ms  median    84.43 ms  slowest   113.80 ms  blocks: 253 decoded
+   30 days  plain scan of every series' blocks  4 series  1,524 entries, 7,119,429 bytes  first    63.42 ms  median    62.47 ms  slowest    66.50 ms
+30 days: 4 series of 259,200 points (1,036,800 in all), 253 blocks a series of 1,775,079 bytes (6.85 B a point); written, flushed and compacted in 2.6 s; query results agree with the points
+   90 days  one series, whole span              1 series      1 buckets  first    56.58 ms  median    54.20 ms  slowest    64.82 ms  blocks: 759 from headers, 0 decoded
+   90 days  one series, by day                  1 series     90 buckets  first    72.33 ms  median    66.11 ms  slowest   103.10 ms  blocks: 675 from headers, 84 decoded
+   90 days  one series, by hour                 1 series  2,160 buckets  first   226.78 ms  median   198.00 ms  slowest   305.84 ms  blocks: 0 from headers, 759 decoded
+   90 days  one series, by day, first and last  1 series     90 buckets  first    63.89 ms  median    63.46 ms  slowest    65.11 ms  blocks: 675 from headers, 95 decoded
+   90 days  one series, one month, by day       1 series     30 buckets  first    35.71 ms  median    33.47 ms  slowest    35.84 ms  blocks: 225 from headers, 29 decoded
+   90 days  every series, by day                4 series    360 buckets  first   262.66 ms  median   250.83 ms  slowest   262.48 ms  blocks: 2,700 from headers, 336 decoded
+   90 days  every series combined, by day       1 series     90 buckets  first   246.22 ms  median   250.82 ms  slowest   263.37 ms  blocks: 2,700 from headers, 336 decoded
+   90 days  region eu, by day                   2 series    180 buckets  first   123.28 ms  median   122.25 ms  slowest   132.92 ms  blocks: 1,350 from headers, 168 decoded
+   90 days  range read, by day, worked out      1 series     90 buckets  first   151.72 ms  median   144.23 ms  slowest   160.27 ms  blocks: 759 decoded
+   90 days  plain scan of every series' blocks  4 series  4,572 entries, 21,330,753 bytes  first   105.86 ms  median   114.16 ms  slowest   193.80 ms
+90 days: 4 series of 777,600 points (3,110,400 in all), 759 blocks a series of 5,322,132 bytes (6.85 B a point); written, flushed and compacted in 3.3 s; query results agree with the points
+  180 days  one series, whole span              1 series      1 buckets  first   134.14 ms  median    98.37 ms  slowest   113.35 ms  blocks: 1,518 from headers, 0 decoded
+  180 days  one series, by day                  1 series    180 buckets  first   141.65 ms  median   125.66 ms  slowest   165.53 ms  blocks: 1,350 from headers, 168 decoded
+  180 days  one series, by hour                 1 series  4,320 buckets  first   460.49 ms  median   417.24 ms  slowest   454.41 ms  blocks: 0 from headers, 1,518 decoded
+  180 days  one series, by day, first and last  1 series    180 buckets  first   128.30 ms  median   127.75 ms  slowest   130.04 ms  blocks: 1,350 from headers, 191 decoded
+  180 days  one series, one month, by day       1 series     30 buckets  first    56.55 ms  median    54.07 ms  slowest    73.75 ms  blocks: 225 from headers, 29 decoded
+  180 days  every series, by day                4 series    720 buckets  first   507.50 ms  median   503.10 ms  slowest   585.93 ms  blocks: 5,400 from headers, 672 decoded
+  180 days  every series combined, by day       1 series    180 buckets  first   497.07 ms  median   500.49 ms  slowest   525.46 ms  blocks: 5,400 from headers, 672 decoded
+  180 days  region eu, by day                   2 series    360 buckets  first   249.74 ms  median   253.84 ms  slowest   267.80 ms  blocks: 2,700 from headers, 336 decoded
+  180 days  range read, by day, worked out      1 series    180 buckets  first   524.10 ms  median   526.98 ms  slowest   541.31 ms  blocks: 1,518 decoded
+  180 days  plain scan of every series' blocks  4 series  9,144 entries, 42,655,015 bytes  first   395.26 ms  median   394.03 ms  slowest   427.56 ms
+180 days: 4 series of 1,555,200 points (6,220,800 in all), 1,518 blocks a series of 10,645,852 bytes (6.85 B a point); written, flushed and compacted in 6.0 s; query results agree with the points
+Wrote results\tsquery-r2.json
+exit=0
+round 3 battery=2 start=2026-12-25T01:56:07.2694912+03:00
+   30 days  one series, whole span              1 series      1 buckets  first    41.71 ms  median    20.06 ms  slowest    31.50 ms  blocks: 253 from headers, 0 decoded
+   30 days  one series, by day                  1 series     30 buckets  first    67.80 ms  median    34.92 ms  slowest    57.77 ms  blocks: 225 from headers, 28 decoded
+   30 days  one series, by hour                 1 series    720 buckets  first    80.24 ms  median    61.15 ms  slowest    76.37 ms  blocks: 0 from headers, 253 decoded
+   30 days  one series, by day, first and last  1 series     30 buckets  first    21.56 ms  median    22.36 ms  slowest    30.27 ms  blocks: 225 from headers, 31 decoded
+   30 days  one series, one month, by day       1 series     30 buckets  first    20.28 ms  median    19.99 ms  slowest    26.27 ms  blocks: 225 from headers, 28 decoded
+   30 days  every series, by day                4 series    120 buckets  first   106.10 ms  median    85.69 ms  slowest   106.46 ms  blocks: 900 from headers, 112 decoded
+   30 days  every series combined, by day       1 series     30 buckets  first    77.48 ms  median    83.77 ms  slowest   105.32 ms  blocks: 900 from headers, 112 decoded
+   30 days  region eu, by day                   2 series     60 buckets  first    50.51 ms  median    43.53 ms  slowest    53.41 ms  blocks: 450 from headers, 56 decoded
+   30 days  range read, by day, worked out      1 series     30 buckets  first   260.17 ms  median    82.48 ms  slowest    88.05 ms  blocks: 253 decoded
+   30 days  plain scan of every series' blocks  4 series  1,524 entries, 7,119,429 bytes  first    64.77 ms  median    61.85 ms  slowest    64.80 ms
+30 days: 4 series of 259,200 points (1,036,800 in all), 253 blocks a series of 1,775,079 bytes (6.85 B a point); written, flushed and compacted in 2.6 s; query results agree with the points
+   90 days  one series, whole span              1 series      1 buckets  first    48.81 ms  median    49.16 ms  slowest    55.80 ms  blocks: 759 from headers, 0 decoded
+   90 days  one series, by day                  1 series     90 buckets  first    68.58 ms  median    61.59 ms  slowest    78.85 ms  blocks: 675 from headers, 84 decoded
+   90 days  one series, by hour                 1 series  2,160 buckets  first   188.62 ms  median   190.39 ms  slowest   207.29 ms  blocks: 0 from headers, 759 decoded
+   90 days  one series, by day, first and last  1 series     90 buckets  first    61.22 ms  median    61.82 ms  slowest    67.22 ms  blocks: 675 from headers, 95 decoded
+   90 days  one series, one month, by day       1 series     30 buckets  first    32.84 ms  median    32.24 ms  slowest    37.47 ms  blocks: 225 from headers, 29 decoded
+   90 days  every series, by day                4 series    360 buckets  first   252.65 ms  median   244.63 ms  slowest   246.72 ms  blocks: 2,700 from headers, 336 decoded
+   90 days  every series combined, by day       1 series     90 buckets  first   248.72 ms  median   245.84 ms  slowest   261.43 ms  blocks: 2,700 from headers, 336 decoded
+   90 days  region eu, by day                   2 series    180 buckets  first   125.70 ms  median   122.98 ms  slowest   134.98 ms  blocks: 1,350 from headers, 168 decoded
+   90 days  range read, by day, worked out      1 series     90 buckets  first   348.66 ms  median   328.09 ms  slowest   339.81 ms  blocks: 759 decoded
+   90 days  plain scan of every series' blocks  4 series  4,572 entries, 21,330,753 bytes  first   192.04 ms  median   191.21 ms  slowest   198.75 ms
+90 days: 4 series of 777,600 points (3,110,400 in all), 759 blocks a series of 5,322,132 bytes (6.85 B a point); written, flushed and compacted in 3.4 s; query results agree with the points
+  180 days  one series, whole span              1 series      1 buckets  first   121.99 ms  median   100.19 ms  slowest   113.33 ms  blocks: 1,518 from headers, 0 decoded
+  180 days  one series, by day                  1 series    180 buckets  first   135.33 ms  median   125.04 ms  slowest   128.81 ms  blocks: 1,350 from headers, 168 decoded
+  180 days  one series, by hour                 1 series  4,320 buckets  first   515.54 ms  median   395.37 ms  slowest   435.19 ms  blocks: 0 from headers, 1,518 decoded
+  180 days  one series, by day, first and last  1 series    180 buckets  first   129.36 ms  median   128.09 ms  slowest   162.30 ms  blocks: 1,350 from headers, 191 decoded
+  180 days  one series, one month, by day       1 series     30 buckets  first    73.27 ms  median    55.32 ms  slowest    73.22 ms  blocks: 225 from headers, 29 decoded
+  180 days  every series, by day                4 series    720 buckets  first   564.13 ms  median   503.66 ms  slowest   586.61 ms  blocks: 5,400 from headers, 672 decoded
+  180 days  every series combined, by day       1 series    180 buckets  first   501.43 ms  median   530.93 ms  slowest   712.49 ms  blocks: 5,400 from headers, 672 decoded
+  180 days  region eu, by day                   2 series    360 buckets  first   259.50 ms  median   260.93 ms  slowest   322.90 ms  blocks: 2,700 from headers, 336 decoded
+  180 days  range read, by day, worked out      1 series    180 buckets  first   741.69 ms  median   733.43 ms  slowest   800.24 ms  blocks: 1,518 decoded
+  180 days  plain scan of every series' blocks  4 series  9,144 entries, 42,655,015 bytes  first   401.48 ms  median   395.69 ms  slowest   413.17 ms
+180 days: 4 series of 1,555,200 points (6,220,800 in all), 1,518 blocks a series of 10,645,852 bytes (6.85 B a point); written, flushed and compacted in 6.3 s; query results agree with the points
+Wrote results\tsquery-r3.json
+exit=0
+DONE

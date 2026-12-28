@@ -1,0 +1,90 @@
+{
+  "Label": "ci-smoke",
+  "EngineVersion": "1.1.4",
+  "RecordedUtc": "2026-12-13T03:47:54.5486878Z",
+  "Machine": {
+    "OperatingSystem": "Microsoft Windows 10.0.26300",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "MemoryBytes": 34154205184,
+    "WorkDirectoryDrive": "C:\\"
+  },
+  "Settings": {
+    "Keys": 5000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 200,
+    "LargeValues64K": 50,
+    "LargeValues1M": 5,
+    "Repetitions": 1,
+    "WorkDirectory": null
+  },
+  "Workloads": [
+    {
+      "Name": "fill-seq",
+      "Operations": 5000,
+      "Seconds": 0.2074,
+      "OpsPerSecond": 24109.5,
+      "MegabytesPerSecond": 2.67,
+      "P50Microseconds": 158.9,
+      "P99Microseconds": 758.9
+    },
+    {
+      "Name": "fill-random",
+      "Operations": 5000,
+      "Seconds": 0.1595,
+      "OpsPerSecond": 31348.4,
+      "MegabytesPerSecond": 3.47,
+      "P50Microseconds": 184.7,
+      "P99Microseconds": 1601.3
+    },
+    {
+      "Name": "read-random",
+      "Operations": 5000,
+      "Seconds": 0.0877,
+      "OpsPerSecond": 57025.2,
+      "MegabytesPerSecond": 6.31,
+      "P50Microseconds": 56.8,
+      "P99Microseconds": 1070.1
+    },
+    {
+      "Name": "scan",
+      "Operations": 5000,
+      "Seconds": 0.0473,
+      "OpsPerSecond": 105711.2,
+      "MegabytesPerSecond": 11.69,
+      "P50Microseconds": 0,
+      "P99Microseconds": 0
+    },
+    {
+      "Name": "put-synced",
+      "Operations": 200,
+      "Seconds": 0.0548,
+      "OpsPerSecond": 3646.3,
+      "MegabytesPerSecond": 0.4,
+      "P50Microseconds": 1913.2,
+      "P99Microseconds": 5620.1
+    },
+    {
+      "Name": "put-64k",
+      "Operations": 50,
+      "Seconds": 0.2376,
+      "OpsPerSecond": 210.5,
+      "MegabytesPerSecond": 13.15,
+      "P50Microseconds": 1157.2,
+      "P99Microseconds": 6651.2
+    },
+    {
+      "Name": "put-1m",
+      "Operations": 5,
+      "Seconds": 0.2315,
+      "OpsPerSecond": 21.6,
+      "MegabytesPerSecond": 21.59,
+      "P50Microseconds": 11669,
+      "P99Microseconds": 12516.1
+    }
+  ]
+}

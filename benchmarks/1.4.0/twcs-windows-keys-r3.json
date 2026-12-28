@@ -1,0 +1,41 @@
+[
+  {
+    "KeysPerWindow": 1000,
+    "Windows": 12,
+    "WindowsDropped": 6,
+    "FilesDropped": 6,
+    "KeysDropped": 6000,
+    "BytesDropped": 467393,
+    "DropMilliseconds": 23.2053,
+    "BytesWrittenByDrop": 0,
+    "DeleteMilliseconds": 275.6723,
+    "TombstoneBytesWritten": 40656,
+    "Correct": true
+  },
+  {
+    "KeysPerWindow": 10000,
+    "Windows": 12,
+    "WindowsDropped": 6,
+    "FilesDropped": 6,
+    "KeysDropped": 60000,
+    "BytesDropped": 4662300,
+    "DropMilliseconds": 14.9742,
+    "BytesWrittenByDrop": 0,
+    "DeleteMilliseconds": 1532.2075,
+    "TombstoneBytesWritten": 405540,
+    "Correct": true
+  },
+  {
+    "KeysPerWindow": 100000,
+    "Windows": 12,
+    "WindowsDropped": 6,
+    "FilesDropped": 6,
+    "KeysDropped": 600000,
+    "BytesDropped": 46599364,
+    "DropMilliseconds": 33.6938,
+    "BytesWrittenByDrop": 0,
+    "DeleteMilliseconds": 15598.5201,
+    "TombstoneBytesWritten": 4054174,
+    "Correct": true
+  }
+]

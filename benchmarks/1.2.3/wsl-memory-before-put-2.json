@@ -1,0 +1,76 @@
+{
+  "EngineVersion": "1.2.2",
+  "Phase": "put",
+  "ValueBytes": 536870848,
+  "Result": "put and flushed",
+  "Sha256": "05B0A30DB46EB3497E4291A0C29B3FCE02560A68992120E77A266C6A1929EA25",
+  "LogicalCores": 8,
+  "ProcessPeakWorkingSet": 3296202752,
+  "Baseline": {
+    "WorkingSet": 61087744,
+    "Private": 106868736,
+    "Managed": 5231568
+  },
+  "Steps": [
+    {
+      "Name": "open",
+      "Seconds": 0.329,
+      "PeakWorkingSetAboveBaseline": 24993792,
+      "PeakPrivateAboveBaseline": 37228544,
+      "PeakManagedAboveBaseline": 8561992,
+      "EndWorkingSetAboveBaseline": 24993792,
+      "EndPrivateAboveBaseline": 37228544,
+      "EndManagedAboveBaseline": 8561992
+    },
+    {
+      "Name": "value allocated by the caller",
+      "Seconds": 0,
+      "PeakWorkingSetAboveBaseline": 546213888,
+      "PeakPrivateAboveBaseline": 558821376,
+      "PeakManagedAboveBaseline": 543114904,
+      "EndWorkingSetAboveBaseline": 546213888,
+      "EndPrivateAboveBaseline": 558821376,
+      "EndManagedAboveBaseline": 539785912
+    },
+    {
+      "Name": "put",
+      "Seconds": 5.576,
+      "PeakWorkingSetAboveBaseline": 2695069696,
+      "PeakPrivateAboveBaseline": 3270205440,
+      "PeakManagedAboveBaseline": 3225375440,
+      "EndWorkingSetAboveBaseline": 2695069696,
+      "EndPrivateAboveBaseline": 3270205440,
+      "EndManagedAboveBaseline": 3223832288
+    },
+    {
+      "Name": "crash copy",
+      "Seconds": 0,
+      "PeakWorkingSetAboveBaseline": 2695303168,
+      "PeakPrivateAboveBaseline": 3270389760,
+      "PeakManagedAboveBaseline": 3225529240,
+      "EndWorkingSetAboveBaseline": 2695303168,
+      "EndPrivateAboveBaseline": 3270389760,
+      "EndManagedAboveBaseline": 3224894824
+    },
+    {
+      "Name": "flush",
+      "Seconds": 4.191,
+      "PeakWorkingSetAboveBaseline": 3234979840,
+      "PeakPrivateAboveBaseline": 3834400768,
+      "PeakManagedAboveBaseline": 3768030520,
+      "EndWorkingSetAboveBaseline": 3234979840,
+      "EndPrivateAboveBaseline": 3834400768,
+      "EndManagedAboveBaseline": 3766968232
+    },
+    {
+      "Name": "close",
+      "Seconds": 0,
+      "PeakWorkingSetAboveBaseline": 3235110912,
+      "PeakPrivateAboveBaseline": 3834400768,
+      "PeakManagedAboveBaseline": 3767145664,
+      "EndWorkingSetAboveBaseline": 3235110912,
+      "EndPrivateAboveBaseline": 3834388480,
+      "EndManagedAboveBaseline": 3767145664
+    }
+  ]
+}

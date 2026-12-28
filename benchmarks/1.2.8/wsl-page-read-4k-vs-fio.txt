@@ -1,0 +1,13 @@
+WSL 2, ext4 on the laptop's C: drive. Kdouja: workload page-read-4k (65,536 pages of 4 KB, 256 MB, random order, 32 in flight, direct I/O). fio: --rw=randread --bs=4k --iodepth=32 --direct=1 --ioengine=libaio --sync=dsync on a 256 MB file it wrote first.
+== 1.2.7 (c94db71), round 1
+  page-read-4k          6,416 ops/s       25.1 MB/s   p50     914.1 us   p99   7,535.7 us
+== 1.2.8, round 1
+  page-read-4k          9,281 ops/s       36.2 MB/s   p50   2,556.5 us   p99  15,792.2 us
+== fio, round 1
+fio randread 4k qd32     86.0 MB/s
+== 1.2.7 (c94db71), round 2
+  page-read-4k          7,077 ops/s       27.6 MB/s   p50     839.3 us   p99   7,652.6 us
+== 1.2.8, round 2
+  page-read-4k          9,891 ops/s       38.6 MB/s   p50   2,319.5 us   p99  15,882.2 us
+== fio, round 2
+fio randread 4k qd32     67.8 MB/s

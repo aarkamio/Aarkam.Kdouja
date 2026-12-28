@@ -1,0 +1,6 @@
+Erasure-coded page store, 4+2, 4096-byte pages, 200,000 pages, 8 writers; every volume a folder on one drive (C:\).
+Plain page store (one volume): new pages one a call 62,870 pages/s, 64 a call 136,656 pages/s; read 158,508 pages/s.
+Erasure coded: new pages one a call 8,243 pages/s (0.13x plain), 64 a call (whole stripes) 55,928 pages/s (0.41x); overwrites one a call 25,425 pages/s; read 113,121 pages/s (0.71x); 1.51 bytes stored a byte of pages (1.50 for the code, the rest the 16-byte block trailers).
+With 2 of 6 volumes gone: read 53,212 pages/s (0.47x whole), 66,667 of 200,000 pages decoded from the others.
+Rebuild of a replaced volume: 100,000 stripes, 392 MiB written in 8.5 s (46 MiB/s); afterwards 2 volumes may be lost again.
+Every page read back as written.

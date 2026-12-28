@@ -1,0 +1,25 @@
+== round 1 2026-12-21T04:45:13.1398951+03:00 (on AC)
+append   fsync=off writers=1      40,135 appends/s  p50    18.9 µs  p99     73.2 µs
+append   fsync=off writers=4      22,373 appends/s  p50   203.1 µs  p99    455.8 µs
+append   fsync=on  writers=1         876 appends/s  p50 1,105.9 µs  p99  1,783.3 µs
+append   fsync=on  writers=4       2,164 appends/s  p50 1,927.3 µs  p99  3,718.4 µs
+replay   2,000,000 records in 5 files, opened in 693 ms; first record p50 1,038.8 µs p99 24,335.0 max 158,623; 1,000 records p50 3,097 µs p99 32,544; full read 540,439 records/s
+writers  alone      writers=4      22,448 appends/s  p50   207.0 µs  p99    428.6 µs
+writers  slow-group writers=4      23,292 appends/s  p50   183.8 µs  p99    564.0 µs  group behind by 232,255, 1 pending
+== round 2 2026-12-21T04:46:30.2946904+03:00 (on AC)
+append   fsync=off writers=1      30,624 appends/s  p50    30.7 µs  p99    104.6 µs
+append   fsync=off writers=4      23,677 appends/s  p50   191.6 µs  p99    467.6 µs
+append   fsync=on  writers=1         982 appends/s  p50   944.2 µs  p99  1,671.4 µs
+append   fsync=on  writers=4       1,966 appends/s  p50 2,008.7 µs  p99  4,118.6 µs
+replay   2,000,000 records in 5 files, opened in 674 ms; first record p50 1,007.9 µs p99 27,377.7 max 178,892; 1,000 records p50 3,026 µs p99 29,053; full read 556,313 records/s
+writers  alone      writers=4      24,014 appends/s  p50   178.3 µs  p99    537.2 µs
+writers  slow-group writers=4      23,090 appends/s  p50   192.1 µs  p99    538.1 µs  group behind by 230,223, 1 pending
+== round 3 2026-12-21T04:47:46.4448964+03:00 (on AC)
+append   fsync=off writers=1      36,375 appends/s  p50    19.2 µs  p99     81.3 µs
+append   fsync=off writers=4      23,997 appends/s  p50   168.1 µs  p99    553.4 µs
+append   fsync=on  writers=1         929 appends/s  p50   992.1 µs  p99  1,749.4 µs
+append   fsync=on  writers=4       2,008 appends/s  p50 1,967.5 µs  p99  4,144.8 µs
+replay   2,000,000 records in 5 files, opened in 698 ms; first record p50 980.6 µs p99 25,940.6 max 160,364; 1,000 records p50 2,905 µs p99 37,100; full read 573,129 records/s
+writers  alone      writers=4      23,958 appends/s  p50   189.4 µs  p99    457.5 µs
+writers  slow-group writers=4      23,102 appends/s  p50   195.9 µs  p99    483.4 µs  group behind by 230,355, 1 pending
+DONE 2026-12-21T04:49:02.9018103+03:00

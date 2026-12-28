@@ -1,0 +1,18 @@
+Range reads before and after the MemTable seek (1.3.8): collections benchmark smoke runs, 1 second per case, same machine and build except the change
+dotnet Aarkam.Kdouja.Benchmarks.dll collections --seconds 1
+
+== before: a scan walks the whole MemTable from its first entry
+hgetall    fsync=off writers=1             81 ops/s  p50   11,850 µs  p99   19,446 µs
+hgetall    fsync=off writers=8            119 ops/s  p50   66,936 µs  p99   83,957 µs
+zrange10   fsync=off writers=1            634 ops/s  p50    1,452 µs  p99    3,459 µs
+zrange10   fsync=off writers=8          1,519 ops/s  p50    5,031 µs  p99   11,102 µs
+lrange10   fsync=off writers=1            825 ops/s  p50    1,238 µs  p99    2,340 µs
+lrange10   fsync=off writers=8          1,321 ops/s  p50    5,947 µs  p99    7,969 µs
+
+== after: a scan seeks to its start and stops after its end
+hgetall    fsync=off writers=1         12,637 ops/s  p50       64 µs  p99      529 µs
+hgetall    fsync=off writers=8         32,514 ops/s  p50      101 µs  p99    2,123 µs
+zrange10   fsync=off writers=1         89,835 ops/s  p50        9 µs  p99       21 µs
+zrange10   fsync=off writers=8        288,685 ops/s  p50       16 µs  p99      121 µs
+lrange10   fsync=off writers=1         82,430 ops/s  p50        9 µs  p99       20 µs
+lrange10   fsync=off writers=8        243,731 ops/s  p50       16 µs  p99      980 µs

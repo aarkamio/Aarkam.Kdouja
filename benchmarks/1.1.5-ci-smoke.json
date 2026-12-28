@@ -1,0 +1,141 @@
+{
+  "Label": "ci-smoke",
+  "EngineVersion": "1.1.5",
+  "RecordedUtc": "2026-12-13T05:36:08.0149296Z",
+  "Machine": {
+    "OperatingSystem": "Microsoft Windows 10.0.26300",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "MemoryBytes": 34154205184,
+    "WorkDirectoryDrive": "C:\\"
+  },
+  "Settings": {
+    "Keys": 5000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 200,
+    "LargeValues64K": 50,
+    "LargeValues1M": 5,
+    "Repetitions": 1,
+    "WorkDirectory": null,
+    "FsyncProbes": 50,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 2000,
+    "BatchEntries": 100,
+    "SyncedBatches": 50,
+    "WalGroupCommitMaxDelayMicroseconds": null
+  },
+  "Workloads": [
+    {
+      "Name": "fill-seq",
+      "Operations": 5000,
+      "Seconds": 0.2431,
+      "OpsPerSecond": 20567.8,
+      "MegabytesPerSecond": 2.28,
+      "P50Microseconds": 178.7,
+      "P99Microseconds": 1410.4
+    },
+    {
+      "Name": "fill-random",
+      "Operations": 5000,
+      "Seconds": 0.1803,
+      "OpsPerSecond": 27731.1,
+      "MegabytesPerSecond": 3.07,
+      "P50Microseconds": 190.4,
+      "P99Microseconds": 2430.5
+    },
+    {
+      "Name": "read-random",
+      "Operations": 5000,
+      "Seconds": 0.1029,
+      "OpsPerSecond": 48600.5,
+      "MegabytesPerSecond": 5.38,
+      "P50Microseconds": 56.1,
+      "P99Microseconds": 1289.4
+    },
+    {
+      "Name": "scan",
+      "Operations": 5000,
+      "Seconds": 0.0753,
+      "OpsPerSecond": 66433.5,
+      "MegabytesPerSecond": 7.35,
+      "P50Microseconds": 0,
+      "P99Microseconds": 0
+    },
+    {
+      "Name": "put-synced",
+      "Operations": 200,
+      "Seconds": 0.0366,
+      "OpsPerSecond": 5459.9,
+      "MegabytesPerSecond": 0.6,
+      "P50Microseconds": 1347,
+      "P99Microseconds": 4212
+    },
+    {
+      "Name": "put-64k",
+      "Operations": 50,
+      "Seconds": 0.2214,
+      "OpsPerSecond": 225.8,
+      "MegabytesPerSecond": 14.11,
+      "P50Microseconds": 1359.9,
+      "P99Microseconds": 9412.7
+    },
+    {
+      "Name": "put-1m",
+      "Operations": 5,
+      "Seconds": 0.26,
+      "OpsPerSecond": 19.2,
+      "MegabytesPerSecond": 19.23,
+      "P50Microseconds": 11108.3,
+      "P99Microseconds": 12861.6
+    },
+    {
+      "Name": "fsync-latency",
+      "Operations": 50,
+      "Seconds": 0.0484,
+      "OpsPerSecond": 1033.4,
+      "MegabytesPerSecond": 0.16,
+      "P50Microseconds": 860,
+      "P99Microseconds": 2120.1
+    },
+    {
+      "Name": "put-synced-256",
+      "Operations": 2000,
+      "Seconds": 0.0547,
+      "OpsPerSecond": 36583.1,
+      "MegabytesPerSecond": 4.05,
+      "P50Microseconds": 5562.2,
+      "P99Microseconds": 9661.2
+    },
+    {
+      "Name": "batch-synced",
+      "Operations": 5000,
+      "Seconds": 0.0873,
+      "OpsPerSecond": 57245.1,
+      "MegabytesPerSecond": 6.33,
+      "P50Microseconds": 10754.6,
+      "P99Microseconds": 37487.4
+    },
+    {
+      "Name": "put-256-nosync",
+      "Operations": 2000,
+      "Seconds": 0.0674,
+      "OpsPerSecond": 29678.3,
+      "MegabytesPerSecond": 3.28,
+      "P50Microseconds": 2861.1,
+      "P99Microseconds": 33542.6
+    },
+    {
+      "Name": "batch-nosync",
+      "Operations": 5000,
+      "Seconds": 0.104,
+      "OpsPerSecond": 48092,
+      "MegabytesPerSecond": 5.32,
+      "P50Microseconds": 16984.9,
+      "P99Microseconds": 26915.9
+    }
+  ]
+}

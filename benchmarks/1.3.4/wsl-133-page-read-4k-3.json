@@ -1,0 +1,50 @@
+{
+  "Label": "133-page-read-4k",
+  "EngineVersion": "1.3.3",
+  "RecordedUtc": "2026-12-19T10:01:32.4961059Z",
+  "Machine": {
+    "OperatingSystem": "Ubuntu 26.04.1 LTS",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "MemoryBytes": 16667799552,
+    "WorkDirectoryDrive": "/"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null,
+    "BlockCacheCapacity": null,
+    "BlockSizeBytes": null,
+    "Pages": 65536,
+    "PageQueueDepth": 32,
+    "SustainedPuts": 1000000,
+    "EngineOptionOverrides": null
+  },
+  "Workloads": [
+    {
+      "Name": "page-read-4k",
+      "Operations": 65536,
+      "Seconds": 1.755,
+      "OpsPerSecond": 37343.1,
+      "MegabytesPerSecond": 145.87,
+      "P50Microseconds": 761.3,
+      "P99Microseconds": 2482,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": null
+    }
+  ]
+}

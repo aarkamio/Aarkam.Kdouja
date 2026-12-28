@@ -1,0 +1,737 @@
+{
+  "Label": "wsl-1",
+  "RecordedUtc": "2026-12-16T07:31:35.0082116Z",
+  "Machine": {
+    "OperatingSystem": "Ubuntu 26.04.1 LTS",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "MemoryBytes": 16667791360,
+    "WorkDirectoryDrive": "/"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "Batches": 3000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "SustainedPuts": 1000000,
+    "Repetitions": 3,
+    "IngestGigabytes": 4,
+    "IngestWriters": 4,
+    "IngestBatch": 32,
+    "RecoveryMegabytes": 256
+  },
+  "Engines": {
+    "kdouja": "1.2.5",
+    "rocksdb": "RocksDB binding 11.14.0.8969"
+  },
+  "EngineSettings": {
+    "kdouja": {
+      "EnableDirectIO": "false",
+      "WalEncryptionKey": "set (the WAL is encrypted; RocksDB has no WAL encryption)"
+    },
+    "rocksdb": {
+      "write_buffer_size": "32 MB (Kdouja MemTableFlushThresholdBytes)",
+      "max_write_buffer_number": "2",
+      "compression": "LZ4 (Kdouja Compression)",
+      "block_size": "4 KB (Kdouja SSTableBlockSizeBytes)",
+      "block_cache": "LRU 32 MB (Kdouja BlockCacheSizeBytes)",
+      "filter_policy": "bloom, 10 bits per key",
+      "level0 triggers": "4 / 8 / 12 (Kdouja MaxL0FilesBeforeCompaction, MaxL0FilesBackpressureThreshold, \u002B4)",
+      "level_compaction_dynamic_level_bytes": "true, base 10 MB, x10 (Kdouja LevelTargetsFromDataSize, BaseLevelTargetSizeBytes, LevelSizeMultiplier)",
+      "target_file_size": "64 MB, x2 (Kdouja TargetFileSizeBytes, TargetFileSizeMultiplier)",
+      "max_background_jobs": "4 (Kdouja MaxConcurrentCompactions 3, plus a flush)",
+      "max_subcompactions": "4 (Kdouja MaxSubcompactions)",
+      "rate_limiter": "256 MB/s (Kdouja CompactionBandwidthRateBytesPerSecond)",
+      "max_total_wal_size": "512 MB (Kdouja MaxWalSizeBytes)",
+      "wal": "on, not encrypted; sync per write when the workload syncs"
+    }
+  },
+  "Workloads": [
+    {
+      "Workload": "fill-seq",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "fill-seq",
+          "Operations": 200000,
+          "Seconds": 6.0361,
+          "OpsPerSecond": 33133.9,
+          "MegabytesPerSecond": 3.67,
+          "P50Microseconds": 94.8,
+          "P99Microseconds": 1479.8,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "fill-seq",
+          "Operations": 200000,
+          "Seconds": 15.5378,
+          "OpsPerSecond": 12871.9,
+          "MegabytesPerSecond": 1.42,
+          "P50Microseconds": 538.2,
+          "P99Microseconds": 1841.4,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 2.574
+    },
+    {
+      "Workload": "fill-random",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "fill-random",
+          "Operations": 200000,
+          "Seconds": 6.0692,
+          "OpsPerSecond": 32953.1,
+          "MegabytesPerSecond": 3.65,
+          "P50Microseconds": 149.8,
+          "P99Microseconds": 1415.2,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "fill-random",
+          "Operations": 200000,
+          "Seconds": 14.0815,
+          "OpsPerSecond": 14203.1,
+          "MegabytesPerSecond": 1.57,
+          "P50Microseconds": 523.9,
+          "P99Microseconds": 1173.9,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 2.32
+    },
+    {
+      "Workload": "read-random-1",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "read-random-1",
+          "Operations": 200000,
+          "Seconds": 0.8699,
+          "OpsPerSecond": 229905.6,
+          "MegabytesPerSecond": 25.43,
+          "P50Microseconds": 3,
+          "P99Microseconds": 16.3,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "read-random-1",
+          "Operations": 200000,
+          "Seconds": 1.4886,
+          "OpsPerSecond": 134354.3,
+          "MegabytesPerSecond": 14.86,
+          "P50Microseconds": 5.7,
+          "P99Microseconds": 33.6,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 1.711
+    },
+    {
+      "Workload": "read-random",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "read-random",
+          "Operations": 200000,
+          "Seconds": 0.4077,
+          "OpsPerSecond": 490532.1,
+          "MegabytesPerSecond": 54.27,
+          "P50Microseconds": 4.7,
+          "P99Microseconds": 51.7,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "read-random",
+          "Operations": 200000,
+          "Seconds": 0.4395,
+          "OpsPerSecond": 455108.1,
+          "MegabytesPerSecond": 50.35,
+          "P50Microseconds": 10.6,
+          "P99Microseconds": 58.9,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 1.078
+    },
+    {
+      "Workload": "read-random-16",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "read-random-16",
+          "Operations": 200000,
+          "Seconds": 0.3736,
+          "OpsPerSecond": 535267.7,
+          "MegabytesPerSecond": 59.21,
+          "P50Microseconds": 4.7,
+          "P99Microseconds": 44.8,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "read-random-16",
+          "Operations": 200000,
+          "Seconds": 0.448,
+          "OpsPerSecond": 446445.8,
+          "MegabytesPerSecond": 49.39,
+          "P50Microseconds": 10.6,
+          "P99Microseconds": 108.3,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 1.199
+    },
+    {
+      "Workload": "read-memtable-8",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "read-memtable-8",
+          "Operations": 400000,
+          "Seconds": 0.5028,
+          "OpsPerSecond": 795540.8,
+          "MegabytesPerSecond": 88.01,
+          "P50Microseconds": 5,
+          "P99Microseconds": 32.4,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "read-memtable-8",
+          "Operations": 400000,
+          "Seconds": 0.5678,
+          "OpsPerSecond": 704531.4,
+          "MegabytesPerSecond": 77.94,
+          "P50Microseconds": 6.2,
+          "P99Microseconds": 46.4,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 1.129
+    },
+    {
+      "Workload": "read-while-writing",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "read-while-writing",
+          "Operations": 400000,
+          "Seconds": 0.5034,
+          "OpsPerSecond": 794586.3,
+          "MegabytesPerSecond": 87.9,
+          "P50Microseconds": 4.7,
+          "P99Microseconds": 17.1,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "read-while-writing",
+          "Operations": 400000,
+          "Seconds": 0.52,
+          "OpsPerSecond": 769286.2,
+          "MegabytesPerSecond": 85.1,
+          "P50Microseconds": 5.6,
+          "P99Microseconds": 40.8,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 1.033
+    },
+    {
+      "Workload": "scan",
+      "Unit": "keys/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "scan",
+          "Operations": 200000,
+          "Seconds": 0.2212,
+          "OpsPerSecond": 904050.8,
+          "MegabytesPerSecond": 100.01,
+          "P50Microseconds": 0,
+          "P99Microseconds": 0,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "scan",
+          "Operations": 200000,
+          "Seconds": 0.2151,
+          "OpsPerSecond": 929860.2,
+          "MegabytesPerSecond": 102.87,
+          "P50Microseconds": 0,
+          "P99Microseconds": 0,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 0.972
+    },
+    {
+      "Workload": "put-synced",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "put-synced",
+          "Operations": 4000,
+          "Seconds": 3.1557,
+          "OpsPerSecond": 1267.5,
+          "MegabytesPerSecond": 0.14,
+          "P50Microseconds": 5955.9,
+          "P99Microseconds": 13708.5,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "put-synced",
+          "Operations": 4000,
+          "Seconds": 3.3263,
+          "OpsPerSecond": 1202.5,
+          "MegabytesPerSecond": 0.13,
+          "P50Microseconds": 6339.9,
+          "P99Microseconds": 12936.4,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 1.054
+    },
+    {
+      "Workload": "put-synced-256",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "put-synced-256",
+          "Operations": 100000,
+          "Seconds": 3.6588,
+          "OpsPerSecond": 27331,
+          "MegabytesPerSecond": 3.02,
+          "P50Microseconds": 8382.4,
+          "P99Microseconds": 18303.9,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "put-synced-256",
+          "Operations": 100000,
+          "Seconds": 6.0249,
+          "OpsPerSecond": 16597.7,
+          "MegabytesPerSecond": 1.84,
+          "P50Microseconds": 13882.1,
+          "P99Microseconds": 44272.8,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 1.647
+    },
+    {
+      "Workload": "put-256-nosync",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "put-256-nosync",
+          "Operations": 100000,
+          "Seconds": 1.7348,
+          "OpsPerSecond": 57643.1,
+          "MegabytesPerSecond": 6.38,
+          "P50Microseconds": 3312.7,
+          "P99Microseconds": 15422.1,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "put-256-nosync",
+          "Operations": 100000,
+          "Seconds": 3.2053,
+          "OpsPerSecond": 31198.5,
+          "MegabytesPerSecond": 3.45,
+          "P50Microseconds": 6355.8,
+          "P99Microseconds": 41047.9,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 1.848
+    },
+    {
+      "Workload": "batch-synced",
+      "Unit": "entries/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "batch-synced",
+          "Operations": 300000,
+          "Seconds": 4.0832,
+          "OpsPerSecond": 73471.8,
+          "MegabytesPerSecond": 8.13,
+          "P50Microseconds": 7775.4,
+          "P99Microseconds": 68642.8,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "batch-synced",
+          "Operations": 300000,
+          "Seconds": 4.0075,
+          "OpsPerSecond": 74860.3,
+          "MegabytesPerSecond": 8.28,
+          "P50Microseconds": 9036.5,
+          "P99Microseconds": 73311.6,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 0.981
+    },
+    {
+      "Workload": "batch-nosync",
+      "Unit": "entries/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "batch-nosync",
+          "Operations": 300000,
+          "Seconds": 1.449,
+          "OpsPerSecond": 207039.6,
+          "MegabytesPerSecond": 22.9,
+          "P50Microseconds": 2210.4,
+          "P99Microseconds": 10910.7,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "batch-nosync",
+          "Operations": 300000,
+          "Seconds": 0.7406,
+          "OpsPerSecond": 405091.7,
+          "MegabytesPerSecond": 44.81,
+          "P50Microseconds": 1706.6,
+          "P99Microseconds": 7228.3,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 0.511
+    },
+    {
+      "Workload": "put-64k",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "put-64k",
+          "Operations": 2000,
+          "Seconds": 2.3316,
+          "OpsPerSecond": 857.8,
+          "MegabytesPerSecond": 53.61,
+          "P50Microseconds": 472.7,
+          "P99Microseconds": 5451.5,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "put-64k",
+          "Operations": 2000,
+          "Seconds": 1.1797,
+          "OpsPerSecond": 1695.4,
+          "MegabytesPerSecond": 105.96,
+          "P50Microseconds": 1221,
+          "P99Microseconds": 4071.9,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 0.506
+    },
+    {
+      "Workload": "put-1m",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "put-1m",
+          "Operations": 200,
+          "Seconds": 1.4302,
+          "OpsPerSecond": 139.8,
+          "MegabytesPerSecond": 139.84,
+          "P50Microseconds": 5354.9,
+          "P99Microseconds": 848870.3,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "put-1m",
+          "Operations": 200,
+          "Seconds": 1.13,
+          "OpsPerSecond": 177,
+          "MegabytesPerSecond": 176.98,
+          "P50Microseconds": 13532,
+          "P99Microseconds": 95941.6,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 0.79
+    },
+    {
+      "Workload": "sustained-write",
+      "Unit": "ops/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "sustained-write",
+          "Operations": 1000000,
+          "Seconds": 65.9267,
+          "OpsPerSecond": 15168.4,
+          "MegabytesPerSecond": 15.04,
+          "P50Microseconds": 150.1,
+          "P99Microseconds": 6765.3,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": {
+          "StallSeconds": 44.718,
+          "StoppedWrites": 0
+        }
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "sustained-write",
+          "Operations": 1000000,
+          "Seconds": 85.031,
+          "OpsPerSecond": 11760.4,
+          "MegabytesPerSecond": 11.66,
+          "P50Microseconds": 624.6,
+          "P99Microseconds": 2122.9,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": {
+          "StallSeconds": 0,
+          "StoppedWrites": 0
+        }
+      },
+      "Ratio": 1.29
+    },
+    {
+      "Workload": "ingest-16k",
+      "Unit": "values/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "ingest-16k",
+          "Operations": 262144,
+          "Seconds": 93.5587,
+          "OpsPerSecond": 2801.9,
+          "MegabytesPerSecond": 43.82,
+          "P50Microseconds": 5766.1,
+          "P99Microseconds": 1723306.1,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": {
+          "StallSeconds": 1.058,
+          "StoppedWrites": 0
+        }
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "ingest-16k",
+          "Operations": 262144,
+          "Seconds": 31.4895,
+          "OpsPerSecond": 8324.8,
+          "MegabytesPerSecond": 130.2,
+          "P50Microseconds": 6148.4,
+          "P99Microseconds": 248531.3,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": {
+          "StallSeconds": 17.223,
+          "StoppedWrites": 0
+        }
+      },
+      "Ratio": 0.337
+    },
+    {
+      "Workload": "recover-100b",
+      "Unit": "entries/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "recover-100b",
+          "Operations": 2314098,
+          "Seconds": 3.7456,
+          "OpsPerSecond": 617821.3,
+          "MegabytesPerSecond": 68.35,
+          "P50Microseconds": 0,
+          "P99Microseconds": 0,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "recover-100b",
+          "Operations": 2314098,
+          "Seconds": 3.3052,
+          "OpsPerSecond": 700133.1,
+          "MegabytesPerSecond": 77.45,
+          "P50Microseconds": 0,
+          "P99Microseconds": 0,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 0.882
+    },
+    {
+      "Workload": "recover-16k",
+      "Unit": "entries/s",
+      "Kdouja": {
+        "Engine": "kdouja",
+        "Result": {
+          "Name": "recover-16k",
+          "Operations": 16368,
+          "Seconds": 0.3561,
+          "OpsPerSecond": 45963.9,
+          "MegabytesPerSecond": 718.89,
+          "P50Microseconds": 0,
+          "P99Microseconds": 0,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "RocksDb": {
+        "Engine": "rocksdb",
+        "Result": {
+          "Name": "recover-16k",
+          "Operations": 16368,
+          "Seconds": 1.0835,
+          "OpsPerSecond": 15107.2,
+          "MegabytesPerSecond": 236.28,
+          "P50Microseconds": 0,
+          "P99Microseconds": 0,
+          "AllocatedBytesPerOp": null,
+          "SustainedLoad": null
+        },
+        "Stalls": null
+      },
+      "Ratio": 3.043
+    }
+  ]
+}

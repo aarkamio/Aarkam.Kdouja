@@ -1,0 +1,42 @@
+[
+  {
+    "Format": 2,
+    "Values": 1024,
+    "Keys": 256,
+    "IngestSeconds": 7.81,
+    "IngestMBps": 131.1,
+    "SettleSeconds": 3.31,
+    "UserMB": 1024,
+    "SSTableMBFlushed": 1024.1,
+    "CompactionMBWritten": 2216.2,
+    "BlobMBWritten": 0,
+    "BlobMBRelocated": 0,
+    "WriteAmplification": 3.16,
+    "WriteAmplificationWithWal": 4.16,
+    "SSTables": 7,
+    "BlobFiles": 0,
+    "BlobMBOnDisk": 0,
+    "StoreMBOnDisk": 323.1,
+    "Correct": true
+  },
+  {
+    "Format": 3,
+    "Values": 1024,
+    "Keys": 256,
+    "IngestSeconds": 4.78,
+    "IngestMBps": 214.1,
+    "SettleSeconds": 0.07,
+    "UserMB": 1024,
+    "SSTableMBFlushed": 0,
+    "CompactionMBWritten": 0,
+    "BlobMBWritten": 1024,
+    "BlobMBRelocated": 0,
+    "WriteAmplification": 1,
+    "WriteAmplificationWithWal": 2,
+    "SSTables": 1,
+    "BlobFiles": 10,
+    "BlobMBOnDisk": 276,
+    "StoreMBOnDisk": 276,
+    "Correct": true
+  }
+]

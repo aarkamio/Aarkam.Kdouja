@@ -1,0 +1,26 @@
+# Rollback checks for 1.4.4 against the real 1.4.3 build (commit e111b76), WSL 2.
+== A: 1.4.4 puts 20,000 keys and 3,000 vectors (a cosine collection), searches them and closes (index saved); 1.4.3 reads the keys, writes and compacts over the vectors; 1.4.4 reads every vector back and finds each searched one as its own nearest
+engine 1.4.4: wrote 20000 keys to a
+engine 1.4.4: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.4.4: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+  -> exit 0
+engine 1.4.3: opened a, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.4.3: wrote 20000 keys to a
+  -> exit 0
+engine 1.4.4: opened a, 20000 of 20000 keys read back
+engine 1.4.4: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+== B: as A, with the keys typed (one in ten JSON) and ingested; 1.4.3 reads them with their types
+engine 1.4.4: ingested 20000 keys into 2 table(s), at L6
+engine 1.4.4: flushed and compacted 20000 keys, one in ten as JSON, to b
+engine 1.4.4: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.4.4: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+  -> exit 0
+engine 1.4.3: opened b, 20000 of 20000 keys read back, with their types
+  -> exit 0
+engine 1.4.3: wrote 20000 keys, one in ten as JSON, to b
+  -> exit 0
+engine 1.4.4: opened b, 20000 of 20000 keys read back, with their types
+engine 1.4.4: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0

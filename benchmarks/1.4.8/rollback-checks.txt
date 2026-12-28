@@ -1,0 +1,30 @@
+# Rollback checks for 1.4.8 against the real 1.4.7 build (commit ab53638), WSL 2.
+== A: 1.4.8 writes 20,000 keys (one in ten as JSON) and compacts; 1.4.7 reads them, writes them again and compacts; 1.4.8 reads them back
+engine 1.4.8: wrote 20000 keys, one in ten as JSON, to a
+  -> exit 0
+engine 1.4.7: opened a, 20000 of 20000 keys read back, with their types
+  -> exit 0
+engine 1.4.7: wrote 20000 keys, one in ten as JSON, to a
+  -> exit 0
+engine 1.4.8: opened a, 20000 of 20000 keys read back, with their types
+  -> exit 0
+== B: 1.4.8 makes a store a follower and fills it from a leader in the same process, at the leader's sequences (replication.json in its folder); 1.4.7 opens it as a store like any other, reads every key, writes them again and compacts (it does not know the file, and takes writes); 1.4.8 opens it again as a follower, reads every key and the batch, and refuses a write of its own; then leaves replication and writes
+engine 1.4.8: replicated 20000 keys and a batch of 10 from a leader, at its sequences (to 20010, the leader at 20010); this store is a Follower of term 1
+engine 1.4.8: wrote 20000 keys to b
+  change feed: sequences 1 to 20010 available, 20010 changes read, strictly increasing; a subscriber from the start gets every change; 1 log files
+  -> exit 0
+engine 1.4.7: opened b, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.4.7: wrote 20000 keys to b
+  -> exit 0
+engine 1.4.8: opened b, 20000 of 20000 keys read back
+engine 1.4.8: replication Follower, term 1, the batch of 10 read back 10/10, a write of its own refused
+  change feed: sequences 40011 to 40010 available, 0 changes read, strictly increasing; a subscriber from the start is refused (oldest 40011); 1 log files
+  -> exit 0
+engine 1.4.8: opened b, 20000 of 20000 keys read back
+engine 1.4.8: replication Follower, term 1, the batch of 10 read back 10/10, a write of its own refused
+engine 1.4.8: left replication (Standalone); a write of its own taken
+  change feed: sequences 40011 to 40011 available, 1 changes read, strictly increasing; a subscriber from the start is refused (oldest 40011); 2 log files
+  -> exit 0
+engine 1.4.7: opened b, 20000 of 20000 keys read back
+  -> exit 0

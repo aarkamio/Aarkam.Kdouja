@@ -1,0 +1,76 @@
+{
+  "Label": "ab-windows-after",
+  "EngineVersion": "1.2.2",
+  "RecordedUtc": "2026-12-15T17:19:00.6052783Z",
+  "Machine": {
+    "OperatingSystem": "Microsoft Windows 10.0.26300",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "MemoryBytes": 34154205184,
+    "WorkDirectoryDrive": "C:\\"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null,
+    "BlockCacheCapacity": null,
+    "BlockSizeBytes": null,
+    "Pages": 65536,
+    "PageQueueDepth": 32,
+    "SustainedPuts": 1000000,
+    "EngineOptionOverrides": null
+  },
+  "Workloads": [
+    {
+      "Name": "put-64k",
+      "Operations": 2000,
+      "Seconds": 1.4076,
+      "OpsPerSecond": 1420.8,
+      "MegabytesPerSecond": 88.8,
+      "P50Microseconds": 690.5,
+      "P99Microseconds": 2160.6,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": null
+    },
+    {
+      "Name": "sustained-write",
+      "Operations": 1000000,
+      "Seconds": 55.3373,
+      "OpsPerSecond": 18071,
+      "MegabytesPerSecond": 17.92,
+      "P50Microseconds": 78.6,
+      "P99Microseconds": 14066.5,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": {
+        "SlowedWrites": 10548,
+        "StoppedWrites": 215,
+        "WriteStallSeconds": 195.767,
+        "Samples": 219,
+        "SamplesStalled": 114,
+        "MaxCompactionDebtMB": 208.4,
+        "EndCompactionDebtMB": 202.7,
+        "MaxLevel0Files": 12,
+        "MaxRunningCompactions": 2,
+        "MaxRunningSubcompactions": 4,
+        "CompletedCompactions": 23,
+        "CompactionMBWritten": 1377.4,
+        "WriteAmplification": 4.51,
+        "SSTableFiles": 21
+      }
+    }
+  ]
+}

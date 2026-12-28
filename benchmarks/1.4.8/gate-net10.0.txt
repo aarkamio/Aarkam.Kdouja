@@ -1,0 +1,14 @@
+Replication failover gate (1.4.8): 3 kdoujad processes on loopback, 1 acknowledgement per write, 8 writers on the leader.
+Rounds: 10; acknowledged writes in all: 90441; lost: 0.
+Replicated (acknowledged by a follower): 754 calls/s, p50 9.45 ms, p99 32.68 ms, max 344.1 ms.
+Not replicated (one daemon, same load): 1871 calls/s, p50 3.18 ms, p99 12.02 ms, max 726.4 ms.
+Round 1: killed a at sequence 7653; 7667 acknowledged so far, 8 write(s) cut off; promoted b to term 2 in 2169 ms; a followed, caught up in 3.0 s.
+Round 2: killed b at sequence 17165; 17163 acknowledged so far, 8 write(s) cut off; promoted a to term 3 in 2101 ms; b followed, caught up in 3.5 s.
+Round 3: killed a at sequence 26857; 26856 acknowledged so far, 8 write(s) cut off; promoted b to term 4 in 2114 ms; a followed, caught up in 3.2 s.
+Round 4: killed b at sequence 36573; 36563 acknowledged so far, 8 write(s) cut off; promoted a to term 5 in 2097 ms; b followed, caught up in 3.3 s.
+Round 5: killed a at sequence 47325; 47309 acknowledged so far, 8 write(s) cut off; promoted b to term 6 in 2113 ms; a followed, caught up in 3.3 s.
+Round 6: killed b at sequence 56442; 56424 acknowledged so far, 8 write(s) cut off; promoted a to term 7 in 2157 ms; b followed, caught up in 4.3 s.
+Round 7: killed a at sequence 64428; 64405 acknowledged so far, 8 write(s) cut off; promoted b to term 8 in 2127 ms; a followed, caught up in 3.3 s.
+Round 8: killed b at sequence 74145; 74117 acknowledged so far, 8 write(s) cut off; promoted a to term 9 in 2128 ms; b followed, caught up in 3.2 s.
+Round 9: killed a at sequence 80954; 80924 acknowledged so far, 8 write(s) cut off; promoted b to term 10 in 2125 ms; a followed, caught up in 3.2 s.
+Round 10: killed b at sequence 90478; 90441 acknowledged so far, 8 write(s) cut off; promoted a to term 11 in 2117 ms; b followed, caught up in 3.3 s.

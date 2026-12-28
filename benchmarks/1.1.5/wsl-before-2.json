@@ -1,0 +1,87 @@
+{
+  "Label": "linux-before-115",
+  "EngineVersion": "1.1.4",
+  "RecordedUtc": "2026-12-13T05:17:46.5469861Z",
+  "Machine": {
+    "OperatingSystem": "Ubuntu 26.04.1 LTS",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "MemoryBytes": 16667795456,
+    "WorkDirectoryDrive": "/"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null
+  },
+  "Workloads": [
+    {
+      "Name": "put-synced",
+      "Operations": 4000,
+      "Seconds": 3.235,
+      "OpsPerSecond": 1236.5,
+      "MegabytesPerSecond": 0.14,
+      "P50Microseconds": 6046.4,
+      "P99Microseconds": 13897.3
+    },
+    {
+      "Name": "fsync-latency",
+      "Operations": 1000,
+      "Seconds": 3.0299,
+      "OpsPerSecond": 330,
+      "MegabytesPerSecond": 0.05,
+      "P50Microseconds": 2806.5,
+      "P99Microseconds": 6755.9
+    },
+    {
+      "Name": "put-synced-256",
+      "Operations": 100000,
+      "Seconds": 6.2893,
+      "OpsPerSecond": 15900,
+      "MegabytesPerSecond": 1.76,
+      "P50Microseconds": 15521.5,
+      "P99Microseconds": 27121.5
+    },
+    {
+      "Name": "batch-synced",
+      "Operations": 300000,
+      "Seconds": 19.9808,
+      "OpsPerSecond": 15014.4,
+      "MegabytesPerSecond": 1.66,
+      "P50Microseconds": 10172.9,
+      "P99Microseconds": 69689.7
+    },
+    {
+      "Name": "put-256-nosync",
+      "Operations": 100000,
+      "Seconds": 0.9805,
+      "OpsPerSecond": 101992.2,
+      "MegabytesPerSecond": 11.28,
+      "P50Microseconds": 1815.2,
+      "P99Microseconds": 8336.6
+    },
+    {
+      "Name": "batch-nosync",
+      "Operations": 300000,
+      "Seconds": 29.1347,
+      "OpsPerSecond": 10297,
+      "MegabytesPerSecond": 1.14,
+      "P50Microseconds": 1125.1,
+      "P99Microseconds": 11678.8
+    }
+  ]
+}

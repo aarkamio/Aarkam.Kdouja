@@ -1,0 +1,95 @@
+{
+  "Label": "after-1.1.7",
+  "EngineVersion": "1.1.6",
+  "RecordedUtc": "2026-12-14T01:15:21.043905Z",
+  "Machine": {
+    "OperatingSystem": "Microsoft Windows 10.0.26300",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "MemoryBytes": 34154205184,
+    "WorkDirectoryDrive": "C:\\"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null,
+    "BlockCacheCapacity": null,
+    "BlockSizeBytes": null
+  },
+  "Workloads": [
+    {
+      "Name": "fill-random",
+      "Operations": 200000,
+      "Seconds": 3.8139,
+      "OpsPerSecond": 52440,
+      "MegabytesPerSecond": 5.8,
+      "P50Microseconds": 82.1,
+      "P99Microseconds": 359.9,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "read-random",
+      "Operations": 200000,
+      "Seconds": 2.2875,
+      "OpsPerSecond": 87430.7,
+      "MegabytesPerSecond": 9.67,
+      "P50Microseconds": 53.5,
+      "P99Microseconds": 797.2,
+      "AllocatedBytesPerOp": 889.5
+    },
+    {
+      "Name": "scan",
+      "Operations": 200000,
+      "Seconds": 0.2629,
+      "OpsPerSecond": 760718.6,
+      "MegabytesPerSecond": 84.16,
+      "P50Microseconds": 0,
+      "P99Microseconds": 0,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "read-random-1",
+      "Operations": 200000,
+      "Seconds": 8.3222,
+      "OpsPerSecond": 24032.2,
+      "MegabytesPerSecond": 2.66,
+      "P50Microseconds": 44.8,
+      "P99Microseconds": 148.2,
+      "AllocatedBytesPerOp": 893.3
+    },
+    {
+      "Name": "read-memtable-8",
+      "Operations": 400000,
+      "Seconds": 0.2137,
+      "OpsPerSecond": 1871852.1,
+      "MegabytesPerSecond": 207.08,
+      "P50Microseconds": 2.8,
+      "P99Microseconds": 11.6,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "read-random-16",
+      "Operations": 200000,
+      "Seconds": 2.6127,
+      "OpsPerSecond": 76548.8,
+      "MegabytesPerSecond": 8.47,
+      "P50Microseconds": 54.8,
+      "P99Microseconds": 1512.2,
+      "AllocatedBytesPerOp": 909.5
+    }
+  ]
+}

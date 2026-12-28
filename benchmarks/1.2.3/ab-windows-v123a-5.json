@@ -1,0 +1,61 @@
+{
+  "Label": "ab123-windows-v123a",
+  "EngineVersion": "1.2.3",
+  "RecordedUtc": "2026-12-15T19:15:29.6954909Z",
+  "Machine": {
+    "OperatingSystem": "Microsoft Windows 10.0.26300",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "MemoryBytes": 34154205184,
+    "WorkDirectoryDrive": "C:\\"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null,
+    "BlockCacheCapacity": null,
+    "BlockSizeBytes": null,
+    "Pages": 65536,
+    "PageQueueDepth": 32,
+    "SustainedPuts": 1000000,
+    "EngineOptionOverrides": null
+  },
+  "Workloads": [
+    {
+      "Name": "put-64k",
+      "Operations": 2000,
+      "Seconds": 1.079,
+      "OpsPerSecond": 1853.5,
+      "MegabytesPerSecond": 115.85,
+      "P50Microseconds": 523.7,
+      "P99Microseconds": 3447.4,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": null
+    },
+    {
+      "Name": "put-1m",
+      "Operations": 200,
+      "Seconds": 1.7966,
+      "OpsPerSecond": 111.3,
+      "MegabytesPerSecond": 111.32,
+      "P50Microseconds": 2589.5,
+      "P99Microseconds": 738230.7,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": null
+    }
+  ]
+}

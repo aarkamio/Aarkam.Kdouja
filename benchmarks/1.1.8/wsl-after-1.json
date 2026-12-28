@@ -1,0 +1,95 @@
+{
+  "Label": "linux-after-118",
+  "EngineVersion": "1.1.7",
+  "RecordedUtc": "2026-12-14T02:47:20.7114088Z",
+  "Machine": {
+    "OperatingSystem": "Ubuntu 26.04.1 LTS",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "MemoryBytes": 16667791360,
+    "WorkDirectoryDrive": "/"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null,
+    "BlockCacheCapacity": null,
+    "BlockSizeBytes": null
+  },
+  "Workloads": [
+    {
+      "Name": "fill-seq",
+      "Operations": 200000,
+      "Seconds": 4.1377,
+      "OpsPerSecond": 48336.5,
+      "MegabytesPerSecond": 5.35,
+      "P50Microseconds": 88.2,
+      "P99Microseconds": 1349.6,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "fill-random",
+      "Operations": 200000,
+      "Seconds": 4.7289,
+      "OpsPerSecond": 42293.3,
+      "MegabytesPerSecond": 4.68,
+      "P50Microseconds": 114.9,
+      "P99Microseconds": 841.1,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "read-random",
+      "Operations": 200000,
+      "Seconds": 0.3002,
+      "OpsPerSecond": 666270.2,
+      "MegabytesPerSecond": 73.71,
+      "P50Microseconds": 7.3,
+      "P99Microseconds": 32,
+      "AllocatedBytesPerOp": 684.6
+    },
+    {
+      "Name": "put-64k",
+      "Operations": 2000,
+      "Seconds": 1.9147,
+      "OpsPerSecond": 1044.5,
+      "MegabytesPerSecond": 65.28,
+      "P50Microseconds": 418.4,
+      "P99Microseconds": 4169.7,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "put-1m",
+      "Operations": 200,
+      "Seconds": 2.8696,
+      "OpsPerSecond": 69.7,
+      "MegabytesPerSecond": 69.7,
+      "P50Microseconds": 4952.3,
+      "P99Microseconds": 1297189.6,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "flush-1m",
+      "Operations": 200,
+      "Seconds": 1.7522,
+      "OpsPerSecond": 114.1,
+      "MegabytesPerSecond": 114.14,
+      "P50Microseconds": 0,
+      "P99Microseconds": 0,
+      "AllocatedBytesPerOp": null
+    }
+  ]
+}

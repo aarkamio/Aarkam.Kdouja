@@ -1,0 +1,46 @@
+{
+  "EngineVersion": "1.2.2",
+  "Phase": "get",
+  "ValueBytes": 536870848,
+  "Result": "read 536,870,848 bytes",
+  "Sha256": "1033529B6EFC49AA47A080D7D3B5176A96792A2F36B98AEB7DE8BF7BFAB9A508",
+  "LogicalCores": 8,
+  "ProcessPeakWorkingSet": 1660051456,
+  "Baseline": {
+    "WorkingSet": 47411200,
+    "Private": 18792448,
+    "Managed": 5412456
+  },
+  "Steps": [
+    {
+      "Name": "open",
+      "Seconds": 0.559,
+      "PeakWorkingSetAboveBaseline": 15704064,
+      "PeakPrivateAboveBaseline": 8298496,
+      "PeakManagedAboveBaseline": 6102768,
+      "EndWorkingSetAboveBaseline": 15704064,
+      "EndPrivateAboveBaseline": 8298496,
+      "EndManagedAboveBaseline": 6102768
+    },
+    {
+      "Name": "get",
+      "Seconds": 0.73,
+      "PeakWorkingSetAboveBaseline": 1612017664,
+      "PeakPrivateAboveBaseline": 1631375360,
+      "PeakManagedAboveBaseline": 1610689216,
+      "EndWorkingSetAboveBaseline": 1611272192,
+      "EndPrivateAboveBaseline": 1630597120,
+      "EndManagedAboveBaseline": 1610689216
+    },
+    {
+      "Name": "close",
+      "Seconds": 0,
+      "PeakWorkingSetAboveBaseline": 1612533760,
+      "PeakPrivateAboveBaseline": 1631887360,
+      "PeakManagedAboveBaseline": 1611295704,
+      "EndWorkingSetAboveBaseline": 1612533760,
+      "EndPrivateAboveBaseline": 1631072256,
+      "EndManagedAboveBaseline": 1611295704
+    }
+  ]
+}

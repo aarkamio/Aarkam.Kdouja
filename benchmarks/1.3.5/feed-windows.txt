@@ -1,0 +1,24 @@
+== round 1 2026-12-20T05:05:02.2629103+03:00, on AC
+latency  memory subscribers=1  delivery p50   11.7 µs  p90   51.9  p99   692.1  max    8,571   write-to-delivery p50   85.2 µs  p99 1,046.8
+latency  memory subscribers=4  delivery p50   11.5 µs  p90   48.3  p99   371.4  max    7,270   write-to-delivery p50   73.9 µs  p99   551.4
+latency  log    subscribers=1  delivery p50   14.7 µs  p90   72.2  p99 1,292.2  max   23,090   write-to-delivery p50   81.9 µs  p99 1,603.3
+latency  log    subscribers=4  delivery p50   14.7 µs  p90   52.3  p99   410.0  max    5,398   write-to-delivery p50   76.9 µs  p99   603.5
+puts     off    writers=4      20,887 puts/s  p50  100.4 µs  p99 1,311.1 µs
+puts     memory writers=4      24,578 puts/s  p50   91.2 µs  p99   766.5 µs  subscriber behind by 4 at the end, caught up in 2 ms
+puts     log    writers=4      25,106 puts/s  p50   93.6 µs  p99   875.4 µs  subscriber behind by 0 at the end, caught up in 0 ms
+== round 2 2026-12-20T05:05:52.9352199+03:00, on AC
+latency  memory subscribers=1  delivery p50   12.3 µs  p90   59.1  p99 1,875.7  max   20,844   write-to-delivery p50   87.6 µs  p99 2,255.3
+latency  memory subscribers=4  delivery p50   14.0 µs  p90   53.0  p99   323.0  max   10,710   write-to-delivery p50   86.7 µs  p99   464.6
+latency  log    subscribers=1  delivery p50   13.3 µs  p90   52.1  p99   210.9  max   15,962   write-to-delivery p50   75.4 µs  p99   401.9
+latency  log    subscribers=4  delivery p50   15.5 µs  p90   54.5  p99   380.2  max   15,816   write-to-delivery p50   81.3 µs  p99   532.5
+puts     off    writers=4      29,276 puts/s  p50   92.0 µs  p99   710.3 µs
+puts     memory writers=4      28,015 puts/s  p50   91.3 µs  p99   631.0 µs  subscriber behind by 16 at the end, caught up in 2 ms
+puts     log    writers=4      26,210 puts/s  p50   95.6 µs  p99   680.5 µs  subscriber behind by 11 at the end, caught up in 4 ms
+== round 3 2026-12-20T05:06:41.1116734+03:00, on AC
+latency  memory subscribers=1  delivery p50   18.0 µs  p90   62.2  p99   300.2  max   14,039   write-to-delivery p50  118.4 µs  p99   535.7
+latency  memory subscribers=4  delivery p50   14.4 µs  p90   48.3  p99 1,011.3  max   63,443   write-to-delivery p50   82.8 µs  p99 1,307.3
+latency  log    subscribers=1  delivery p50   14.9 µs  p90   61.8  p99   575.3  max   12,294   write-to-delivery p50   82.7 µs  p99   829.2
+latency  log    subscribers=4  delivery p50   23.0 µs  p90   83.1  p99   733.3  max   10,420   write-to-delivery p50   93.5 µs  p99 1,059.3
+puts     off    writers=4      24,761 puts/s  p50   97.3 µs  p99 1,060.2 µs
+puts     memory writers=4      27,688 puts/s  p50   92.0 µs  p99   605.2 µs  subscriber behind by 1 at the end, caught up in 2 ms
+puts     log    writers=4      26,630 puts/s  p50   95.3 µs  p99   596.3 µs  subscriber behind by 1 at the end, caught up in 0 ms

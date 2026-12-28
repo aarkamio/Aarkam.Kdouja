@@ -1,0 +1,8 @@
+garbage collector: server (as the daemon runs), 8 logical processors
+input: 5,000,000 records, 16-byte keys, 100-byte values, 695,000,000 bytes of NDJSON
+reading and parsing the file alone, 8 parts: 0.84 s (5,000,000 records)
+puts, 256 writers: 81.5 s until acknowledged and flushed (61,381 records/s), 86.8 s until compaction settled, tables 567,687,024 bytes
+batches of 1,000, 4 writers: 30.3 s until acknowledged and flushed (165,019 records/s), 39.6 s until compaction settled, tables 559,839,377 bytes
+ingest from the file, 8 builders: 3.80 s (1,316,833 records/s; build 3.69 s, install 0.110 s), 16 tables (L6: 16), 557,416,170 bytes
+ingest 21.5x faster than puts (22.9x with compaction settled), 8.0x faster than batches (10.4x settled); the three stores hold the same records
+Wrote benchmarks/results/1.4.2/ingest-r3.json

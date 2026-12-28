@@ -1,0 +1,117 @@
+{
+  "Label": "windows-before",
+  "EngineVersion": "1.1.8",
+  "RecordedUtc": "2026-12-14T20:27:44.1911231Z",
+  "Machine": {
+    "OperatingSystem": "Microsoft Windows 10.0.26300",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "MemoryBytes": 34154205184,
+    "WorkDirectoryDrive": "C:\\"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null,
+    "BlockCacheCapacity": null,
+    "BlockSizeBytes": null,
+    "Pages": 65536,
+    "PageQueueDepth": 32
+  },
+  "Workloads": [
+    {
+      "Name": "fill-random",
+      "Operations": 200000,
+      "Seconds": 3.2352,
+      "OpsPerSecond": 61819.2,
+      "MegabytesPerSecond": 6.84,
+      "P50Microseconds": 87.2,
+      "P99Microseconds": 332.3,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "read-random",
+      "Operations": 200000,
+      "Seconds": 1.4449,
+      "OpsPerSecond": 138422.1,
+      "MegabytesPerSecond": 15.31,
+      "P50Microseconds": 29.4,
+      "P99Microseconds": 255.2,
+      "AllocatedBytesPerOp": 691
+    },
+    {
+      "Name": "put-1m",
+      "Operations": 200,
+      "Seconds": 1.5581,
+      "OpsPerSecond": 128.4,
+      "MegabytesPerSecond": 128.36,
+      "P50Microseconds": 3209.4,
+      "P99Microseconds": 679387.6,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "page-write-4k",
+      "Operations": 65536,
+      "Seconds": 3.8132,
+      "OpsPerSecond": 17186.8,
+      "MegabytesPerSecond": 67.14,
+      "P50Microseconds": 325.4,
+      "P99Microseconds": 2934.7,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "page-overwrite-4k",
+      "Operations": 65536,
+      "Seconds": 2.9282,
+      "OpsPerSecond": 22380.7,
+      "MegabytesPerSecond": 87.42,
+      "P50Microseconds": 359.6,
+      "P99Microseconds": 25562.3,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "page-read-4k",
+      "Operations": 65536,
+      "Seconds": 0.7285,
+      "OpsPerSecond": 89962,
+      "MegabytesPerSecond": 351.41,
+      "P50Microseconds": 291.1,
+      "P99Microseconds": 1204.2,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "page-write-seq",
+      "Operations": 65536,
+      "Seconds": 14.1437,
+      "OpsPerSecond": 4633.6,
+      "MegabytesPerSecond": 18.1,
+      "P50Microseconds": 4207.3,
+      "P99Microseconds": 69503.3,
+      "AllocatedBytesPerOp": null
+    },
+    {
+      "Name": "page-write-batch",
+      "Operations": 1024,
+      "Seconds": 2.755,
+      "OpsPerSecond": 371.7,
+      "MegabytesPerSecond": 92.92,
+      "P50Microseconds": 12421.9,
+      "P99Microseconds": 83797.7,
+      "AllocatedBytesPerOp": null
+    }
+  ]
+}

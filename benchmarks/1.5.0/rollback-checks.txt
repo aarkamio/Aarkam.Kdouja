@@ -1,0 +1,64 @@
+# Rollback checks for 1.5.0 against the real 1.4.9 build (commit d055b61), WSL 2.
+== A: 1.5.0 writes 20,000 keys (one in ten as JSON, one in ten large, so in blob files), 3,000 vectors and their graph, and compacts, in format 3; 1.4.9 reads them all, writes the keys again and compacts; 1.5.0 reads them back
+engine 1.5.0: wrote 20000 keys, one in ten as JSON, one in ten of 100 KB, to a; 667 blob files
+engine 1.5.0: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.5.0: built the collection's graph, 3000 nodes
+engine 1.5.0: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+engine 1.5.0: graph built here, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+engine 1.4.9: opened a, 20000 of 20000 keys read back, with their types; 667 blob files
+engine 1.4.9: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.4.9: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+engine 1.4.9: wrote 20000 keys, one in ten as JSON, one in ten of 100 KB, to a; 13 blob files
+  -> exit 0
+engine 1.5.0: opened a, 20000 of 20000 keys read back, with their types; 13 blob files
+engine 1.5.0: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.5.0: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+== B: 1.5.0 writes the same in format 6, its SSTables and blob files encrypted at rest and the keys in its manifest sealed; no SSTable, blob or manifest file holds a key in the clear; 1.4.9 refuses the store and changes no data file; 1.5.0 reads it all back
+engine 1.5.0: wrote 20000 keys, one in ten as JSON, one in ten of 100 KB, to b; 667 blob files
+engine 1.5.0: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.5.0: built the collection's graph, 3000 nodes
+engine 1.5.0: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+engine 1.5.0: graph built here, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+engine 1.5.0: opened b, 20000 of 20000 keys read back, with their types; 667 blob files
+engine 1.5.0: SSTables and blob files encrypted at rest; 0 of 1339 SSTable, blob and manifest files hold a key in the clear
+engine 1.5.0: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.5.0: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+engine 1.4.9: refused to open b: RecoveryFailedException: Manifest is corrupt and no intact copy reaches version 1003: MANIFEST.log: invalid record at offset 0: table count 2147483647 exceeds the record; MANIFEST.bak: invalid record at offset 0: table count 2147483647 exceeds the record. Refusing to open; no files were changed.
+  -> exit 3
+engine 1.4.9: refused to open b: RecoveryFailedException: Manifest is corrupt and no intact copy reaches version 1003: MANIFEST.log: invalid record at offset 0: table count 2147483647 exceeds the record; MANIFEST.bak: invalid record at offset 0: table count 2147483647 exceeds the record. Refusing to open; no files were changed.
+  -> exit 3
+data files of b unchanged by 1.4.9 (sha256 of the listing of every non-empty file but KDOUJA_META.json: f2eba84bb6388417)
+as on every open, 1.4.9 created 2 empty WAL segment(s) and rewrote KDOUJA_META.json; its fields that changed:
+<   "engineVersion": "1.5.0"
+>   "engineVersion": "1.4.9"
+<   "updatedAtUtc": "2026-12-26T19:04:53.0943104Z"
+>   "updatedAtUtc": "2026-12-26T19:04:58.8818273Z"
+engine 1.5.0: opened b, 20000 of 20000 keys read back, with their types; 667 blob files
+engine 1.5.0: SSTables and blob files encrypted at rest; 0 of 1339 SSTable, blob and manifest files hold a key in the clear
+engine 1.5.0: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.5.0: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+== C: 1.5.0 moves a (written in the clear, format 3) to format 6: it reads every key as it was, then writes the keys again and compacts, after which no file holds a key in the clear; 1.4.9 then refuses a
+engine 1.5.0: opened a, 20000 of 20000 keys read back, with their types; 13 blob files
+engine 1.5.0: SSTables and blob files encrypted at rest; 14 of 17 SSTable, blob and manifest files hold a key in the clear
+engine 1.5.0: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.5.0: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+engine 1.5.0: wrote 20000 keys, one in ten as JSON, one in ten of 100 KB, to a; 13 blob files
+  -> exit 0
+engine 1.5.0: opened a, 20000 of 20000 keys read back, with their types; 13 blob files
+engine 1.5.0: SSTables and blob files encrypted at rest; 0 of 17 SSTable, blob and manifest files hold a key in the clear
+engine 1.5.0: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.5.0: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+engine 1.4.9: refused to open a: RecoveryFailedException: Manifest is corrupt and no intact copy reaches version 2985: MANIFEST.log: invalid record at offset 0: table count 2147483647 exceeds the record; MANIFEST.bak: invalid record at offset 0: table count 2147483647 exceeds the record. Refusing to open; no files were changed.
+  -> exit 3
+== D: 1.5.0 opens b without encryption: refused
+engine 1.5.0: refused to open b: InvalidOperationException: The SSTables and blob files of this store are encrypted at rest (store format 6); open it with EngineOptions.EncryptFilesAtRest and ManifestFormatVersion = 6.
+  -> exit 3
+DONE

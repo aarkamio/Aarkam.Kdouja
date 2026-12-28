@@ -1,0 +1,95 @@
+[
+  {
+    "Layout": "1.2.0 defaults: 64 MB files, fixed targets",
+    "ManifestFormat": 0,
+    "SimulatedTerabytes": 10,
+    "Files": 163843,
+    "FilesPerLevel": [
+      0,
+      1,
+      2,
+      16,
+      157,
+      1563,
+      162104
+    ],
+    "ManifestBytes": 22846131,
+    "FirstSaveSeconds": 1.652,
+    "Edits": 200,
+    "EditMillisecondsAverage": 14.466,
+    "Rewrites": 0,
+    "LoadSeconds": 10.434,
+    "LoadManagedMegabytes": 103,
+    "LevelFanOut": [
+      0,
+      10,
+      10,
+      10,
+      10,
+      103.75
+    ],
+    "ModeledWriteAmplification": 150.7
+  },
+  {
+    "Layout": "1.2.1 defaults: 64-512 MB files, targets from data size",
+    "ManifestFormat": 0,
+    "SimulatedTerabytes": 10,
+    "Files": 20510,
+    "FilesPerLevel": [
+      0,
+      2,
+      9,
+      41,
+      205,
+      2048,
+      18205
+    ],
+    "ManifestBytes": 3209510,
+    "FirstSaveSeconds": 0.137,
+    "Edits": 200,
+    "EditMillisecondsAverage": 14.008,
+    "Rewrites": 0,
+    "LoadSeconds": 1.471,
+    "LoadManagedMegabytes": 13.2,
+    "LevelFanOut": [
+      0,
+      10,
+      10,
+      10,
+      10,
+      8.89
+    ],
+    "ModeledWriteAmplification": 55.9
+  },
+  {
+    "Layout": "1.2.1 defaults, manifest format 1",
+    "ManifestFormat": 1,
+    "SimulatedTerabytes": 10,
+    "Files": 20510,
+    "FilesPerLevel": [
+      0,
+      2,
+      9,
+      41,
+      205,
+      2048,
+      18205
+    ],
+    "ManifestBytes": 1644425,
+    "FirstSaveSeconds": 0.236,
+    "Edits": 200,
+    "EditMillisecondsAverage": 13.944,
+    "Rewrites": 0,
+    "LoadSeconds": 1.459,
+    "LoadManagedMegabytes": 11.7,
+    "LevelFanOut": [
+      0,
+      10,
+      10,
+      10,
+      10,
+      8.89
+    ],
+    "ModeledWriteAmplification": 55.9
+  }
+]

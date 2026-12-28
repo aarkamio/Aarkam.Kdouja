@@ -1,0 +1,115 @@
+{
+  "Documents": 1000000,
+  "Dimension": 128,
+  "AllowedShare": 0.5,
+  "LoadSeconds": 30.157526,
+  "LoadDocumentsPerSecond": 33159.21869718358,
+  "GraphSeconds": 99.9514858,
+  "Quiet": [
+    {
+      "Mode": "pq",
+      "Restriction": "none",
+      "Queries": 200,
+      "RecallAtK": null,
+      "MeanMs": 7.907836499999999,
+      "P50Ms": 6.0945,
+      "P99Ms": 21.5353
+    },
+    {
+      "Mode": "pq",
+      "Restriction": "filter",
+      "Queries": 200,
+      "RecallAtK": 1,
+      "MeanMs": 6.039540499999999,
+      "P50Ms": 5.6952,
+      "P99Ms": 12.5493
+    },
+    {
+      "Mode": "pq",
+      "Restriction": "acl",
+      "Queries": 200,
+      "RecallAtK": 0.9945,
+      "MeanMs": 6.1805769999999995,
+      "P50Ms": 5.809,
+      "P99Ms": 13.1621
+    },
+    {
+      "Mode": "graph",
+      "Restriction": "none",
+      "Queries": 200,
+      "RecallAtK": null,
+      "MeanMs": 11.184711500000006,
+      "P50Ms": 10.0823,
+      "P99Ms": 56.6686
+    },
+    {
+      "Mode": "graph",
+      "Restriction": "filter",
+      "Queries": 200,
+      "RecallAtK": 0.9985,
+      "MeanMs": 16.2993815,
+      "P50Ms": 15.3264,
+      "P99Ms": 48.4879
+    },
+    {
+      "Mode": "graph",
+      "Restriction": "acl",
+      "Queries": 200,
+      "RecallAtK": 0.9985,
+      "MeanMs": 25.832785499999996,
+      "P50Ms": 24.5734,
+      "P99Ms": 55.301
+    }
+  ],
+  "Writers": 4,
+  "Searchers": 8,
+  "Phases": [
+    {
+      "Name": "writers alone",
+      "Seconds": 30.0114234,
+      "Writers": 4,
+      "Searchers": 0,
+      "AclChanges": 59567,
+      "ChangesPerSecond": 1984.8108903758293,
+      "Searches": 0,
+      "SearchesPerSecond": 0,
+      "Results": 0,
+      "MeanMs": 0,
+      "P99Ms": 0,
+      "ScanMeanMs": 0,
+      "GraphMeanMs": 0
+    },
+    {
+      "Name": "searchers alone",
+      "Seconds": 30.0735077,
+      "Writers": 0,
+      "Searchers": 8,
+      "AclChanges": 0,
+      "ChangesPerSecond": 0,
+      "Searches": 5728,
+      "SearchesPerSecond": 190.4666411760142,
+      "Results": 57280,
+      "MeanMs": 41.93489078212294,
+      "P99Ms": 131.3136,
+      "ScanMeanMs": 26.110032811140098,
+      "GraphMeanMs": 106.1849325088339
+    },
+    {
+      "Name": "together",
+      "Seconds": 300.0859356,
+      "Writers": 4,
+      "Searchers": 8,
+      "AclChanges": 16644,
+      "ChangesPerSecond": 55.46411219413376,
+      "Searches": 49237,
+      "SearchesPerSecond": 164.07633333949556,
+      "Results": 492370,
+      "MeanMs": 48.74419062493633,
+      "P99Ms": 142.063,
+      "ScanMeanMs": 32.28884994617591,
+      "GraphMeanMs": 99.36490003311519
+    }
+  ],
+  "StaleResults": 0,
+  "ScanWidened": 0
+}

@@ -1,0 +1,233 @@
+{
+ "about": "WSL 2, ext4 on the laptop C: drive, 2026-12-19, on AC, nothing else running. Three interleaved rounds, each: fio randread 4k at queue depth 32 (libaio, direct, 8 s, on a 256 MB file written just before with 4 KB writes at queue depth 32), then the page-read-4k workload of 1.3.3 (95f95c2) and of 1.3.4, then page-read-4k-batch of 1.3.4 (the same reads, 8 pages per ReadPagesAsync call, 4 calls in flight). Each Kdouja run writes 65,536 pages (256 MB) and reads them in random order with direct I/O. The virtual disk was sampled every 5 ms from /proc/diskstats; only intervals where reads completed and no write did are counted: device_qd_mean = read time / wall time, in_flight = requests at the disk, device_ms_per_read = read time / reads. CPU per read: process CPU time (Kdouja) or fio usr+sys, over reads.",
+ "results": [
+  {
+   "name": "fio qd32 after 4k fill r1",
+   "reads": 216819,
+   "seconds": 7.98,
+   "iops": 27170,
+   "device_ms_per_read": 1.049,
+   "device_qd_mean": 28.5,
+   "in_flight_p10_p50_p90": [
+    21,
+    31,
+    32
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 27162,
+   "fio_lat_us_mean": 1175.6,
+   "fio_cpu_us_per_read": 18.9
+  },
+  {
+   "name": "133-page-read-4k r1",
+   "reads": 196528,
+   "seconds": 7.47,
+   "iops": 26313,
+   "device_ms_per_read": 0.767,
+   "device_qd_mean": 20.2,
+   "in_flight_p10_p50_p90": [
+    2,
+    22,
+    31
+   ],
+   "process_cpu_us_per_read": 105.4,
+   "context_switches_per_read": 1.87,
+   "threads_max": 23,
+   "tool_output": [
+    "page-read-4k         27,274 ops/s      106.5 MB/s   p50   1,094.3 us   p99   2,950.3 us"
+   ]
+  },
+  {
+   "name": "134-page-read-4k r1",
+   "reads": 196309,
+   "seconds": 7.74,
+   "iops": 25357,
+   "device_ms_per_read": 0.784,
+   "device_qd_mean": 19.9,
+   "in_flight_p10_p50_p90": [
+    2,
+    22,
+    31
+   ],
+   "process_cpu_us_per_read": 111.6,
+   "context_switches_per_read": 1.46,
+   "threads_max": 24,
+   "tool_output": [
+    "page-read-4k         24,326 ops/s       95.0 MB/s   p50   1,164.7 us   p99   4,015.2 us"
+   ]
+  },
+  {
+   "name": "134-page-read-4k-batch r1",
+   "reads": 196279,
+   "seconds": 7.31,
+   "iops": 26845,
+   "device_ms_per_read": 0.876,
+   "device_qd_mean": 23.5,
+   "in_flight_p10_p50_p90": [
+    8,
+    22,
+    32
+   ],
+   "process_cpu_us_per_read": 55.7,
+   "context_switches_per_read": 1.72,
+   "threads_max": 29,
+   "tool_output": [
+    "page-read-4k-batch         30,543 ops/s      119.3 MB/s   p50     965.8 us   p99   2,329.9 us"
+   ]
+  },
+  {
+   "name": "fio qd32 after 4k fill r2",
+   "reads": 214325,
+   "seconds": 7.79,
+   "iops": 27515,
+   "device_ms_per_read": 1.035,
+   "device_qd_mean": 28.5,
+   "in_flight_p10_p50_p90": [
+    17,
+    31,
+    32
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 26828,
+   "fio_lat_us_mean": 1190.4,
+   "fio_cpu_us_per_read": 18.4
+  },
+  {
+   "name": "133-page-read-4k r2",
+   "reads": 196494,
+   "seconds": 5.85,
+   "iops": 33585,
+   "device_ms_per_read": 0.634,
+   "device_qd_mean": 21.3,
+   "in_flight_p10_p50_p90": [
+    4,
+    23,
+    31
+   ],
+   "process_cpu_us_per_read": 86.7,
+   "context_switches_per_read": 1.49,
+   "threads_max": 23,
+   "tool_output": [
+    "page-read-4k         33,102 ops/s      129.3 MB/s   p50     889.0 us   p99   2,410.2 us"
+   ]
+  },
+  {
+   "name": "134-page-read-4k r2",
+   "reads": 196540,
+   "seconds": 5.93,
+   "iops": 33145,
+   "device_ms_per_read": 0.613,
+   "device_qd_mean": 20.3,
+   "in_flight_p10_p50_p90": [
+    2,
+    22,
+    31
+   ],
+   "process_cpu_us_per_read": 91.0,
+   "context_switches_per_read": 1.93,
+   "threads_max": 25,
+   "tool_output": [
+    "page-read-4k         39,154 ops/s      152.9 MB/s   p50     724.9 us   p99   2,356.0 us"
+   ]
+  },
+  {
+   "name": "134-page-read-4k-batch r2",
+   "reads": 196450,
+   "seconds": 5.24,
+   "iops": 37509,
+   "device_ms_per_read": 0.573,
+   "device_qd_mean": 21.5,
+   "in_flight_p10_p50_p90": [
+    9,
+    23,
+    32
+   ],
+   "process_cpu_us_per_read": 40.3,
+   "context_switches_per_read": 1.7,
+   "threads_max": 27,
+   "tool_output": [
+    "page-read-4k-batch         34,272 ops/s      133.9 MB/s   p50     760.7 us   p99   3,649.6 us"
+   ]
+  },
+  {
+   "name": "fio qd32 after 4k fill r3",
+   "reads": 182186,
+   "seconds": 7.93,
+   "iops": 22972,
+   "device_ms_per_read": 1.307,
+   "device_qd_mean": 30.0,
+   "in_flight_p10_p50_p90": [
+    26,
+    32,
+    32
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 22865,
+   "fio_lat_us_mean": 1397.2,
+   "fio_cpu_us_per_read": 16.8
+  },
+  {
+   "name": "133-page-read-4k r3",
+   "reads": 196570,
+   "seconds": 5.1,
+   "iops": 38540,
+   "device_ms_per_read": 0.536,
+   "device_qd_mean": 20.7,
+   "in_flight_p10_p50_p90": [
+    3,
+    21,
+    31
+   ],
+   "process_cpu_us_per_read": 83.9,
+   "context_switches_per_read": 1.59,
+   "threads_max": 22,
+   "tool_output": [
+    "page-read-4k         37,343 ops/s      145.9 MB/s   p50     761.3 us   p99   2,482.0 us"
+   ]
+  },
+  {
+   "name": "134-page-read-4k r3",
+   "reads": 196402,
+   "seconds": 5.37,
+   "iops": 36575,
+   "device_ms_per_read": 0.58,
+   "device_qd_mean": 21.2,
+   "in_flight_p10_p50_p90": [
+    6,
+    23,
+    31
+   ],
+   "process_cpu_us_per_read": 85.8,
+   "context_switches_per_read": 1.64,
+   "threads_max": 25,
+   "tool_output": [
+    "page-read-4k         40,047 ops/s      156.4 MB/s   p50     738.8 us   p99   2,078.2 us"
+   ]
+  },
+  {
+   "name": "134-page-read-4k-batch r3",
+   "reads": 196395,
+   "seconds": 4.86,
+   "iops": 40383,
+   "device_ms_per_read": 0.508,
+   "device_qd_mean": 20.5,
+   "in_flight_p10_p50_p90": [
+    8,
+    21,
+    31
+   ],
+   "process_cpu_us_per_read": 41.7,
+   "context_switches_per_read": 1.35,
+   "threads_max": 22,
+   "tool_output": [
+    "page-read-4k-batch         40,266 ops/s      157.3 MB/s   p50     756.6 us   p99   1,689.5 us"
+   ]
+  }
+ ]
+}

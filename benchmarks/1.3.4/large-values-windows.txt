@@ -1,0 +1,10 @@
+Windows 11, NTFS on the laptop C: drive (QLC NVMe), on AC, nothing else running, 2026-12-19. large --mb 1024 --versions 4 --writers 4: 1,024 values of 1 MB (incompressible) to 256 keys, each key 4 times, WAL fsync off, default options (32 MB MemTable); write amplification = bytes written to SSTables and blob files per user byte, without the WAL.
+== round 1 (formats 2,3)
+format 2: 1024 values of 1 MB to 256 keys; ingest   131.1 MB/s; write amplification 3.16 (4.16 with the WAL); SSTables 1,024 MB flushed + 2,216 MB compacted, blobs 0 MB (0 MB relocated); on disk 323 MB (0 blob files, 0 MB); settled in 3.3 s
+format 3: 1024 values of 1 MB to 256 keys; ingest   214.1 MB/s; write amplification 1.00 (2.00 with the WAL); SSTables 0 MB flushed + 0 MB compacted, blobs 1,024 MB (0 MB relocated); on disk 276 MB (10 blob files, 276 MB); settled in 0.1 s
+== round 2 (formats 3,2)
+format 3: 1024 values of 1 MB to 256 keys; ingest   205.4 MB/s; write amplification 1.18 (2.18 with the WAL); SSTables 0 MB flushed + 0 MB compacted, blobs 1,209 MB (185 MB relocated); on disk 318 MB (11 blob files, 318 MB); settled in 0.0 s
+format 2: 1024 values of 1 MB to 256 keys; ingest   108.1 MB/s; write amplification 3.16 (4.16 with the WAL); SSTables 1,024 MB flushed + 2,216 MB compacted, blobs 0 MB (0 MB relocated); on disk 362 MB (0 blob files, 0 MB); settled in 2.5 s
+== round 3 (formats 2,3)
+format 2: 1024 values of 1 MB to 256 keys; ingest   151.6 MB/s; write amplification 3.23 (4.23 with the WAL); SSTables 1,024 MB flushed + 2,281 MB compacted, blobs 0 MB (0 MB relocated); on disk 339 MB (0 blob files, 0 MB); settled in 1.9 s
+format 3: 1024 values of 1 MB to 256 keys; ingest   207.5 MB/s; write amplification 1.00 (2.00 with the WAL); SSTables 0 MB flushed + 0 MB compacted, blobs 1,026 MB (2 MB relocated); on disk 305 MB (12 blob files, 305 MB); settled in 0.0 s

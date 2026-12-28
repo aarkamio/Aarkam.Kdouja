@@ -1,0 +1,60 @@
+== A: 1.3.9 writes 20,000 keys in format 2, a hash, a list and a sorted set, and a time series of 3,000 points, and reopens it
+engine 1.3.9: wrote 20000 keys to a
+collections: run 1 written (a hash, a list and a sorted set)
+time series: run 1 written (3,000 points)
+collections: after 1 run(s), hash of 501 fields, list of 400 values, sorted set of 500 members, all as written
+time series: after 1 run(s), 3,000 points (2,048 sealed in 2 blocks of 6,619 bytes), all as written
+  -> exit 0
+engine 1.3.9: opened a, 20000 of 20000 keys read back
+collections: after 1 run(s), hash of 501 fields, list of 400 values, sorted set of 500 members, all as written
+time series: after 1 run(s), 3,000 points (2,048 sealed in 2 blocks of 6,619 bytes), all as written
+  -> exit 0
+== A: 1.3.8 opens it (it sees the series head and blocks as values of types it does not know), reads its keys and collections, writes and compacts
+engine 1.3.8: opened a, 20000 of 20000 keys read back
+collections: after 1 run(s), hash of 501 fields, list of 400 values, sorted set of 500 members, all as written
+  -> exit 0
+engine 1.3.8: wrote 20000 keys to a
+collections: run 2 written (a hash, a list and a sorted set)
+collections: after 2 run(s), hash of 501 fields, list of 800 values, sorted set of 500 members, all as written
+  -> exit 0
+engine 1.3.8: opened a, 20000 of 20000 keys read back
+collections: after 2 run(s), hash of 501 fields, list of 800 values, sorted set of 500 members, all as written
+  -> exit 0
+== A: 1.3.9 opens it again: the series is as written; it appends a second run
+engine 1.3.9: opened a, 20000 of 20000 keys read back
+collections: after 2 run(s), hash of 501 fields, list of 800 values, sorted set of 500 members, all as written
+time series: after 1 run(s), 3,000 points (2,048 sealed in 2 blocks of 6,619 bytes), all as written
+  -> exit 0
+engine 1.3.9: wrote 20000 keys to a
+collections: run 3 written (a hash, a list and a sorted set)
+time series: run 2 written (3,000 points)
+collections: after 3 run(s), hash of 501 fields, list of 1200 values, sorted set of 500 members, all as written
+time series: after 2 run(s), 6,000 points (5,120 sealed in 5 blocks of 15,480 bytes), all as written
+  -> exit 0
+engine 1.3.9: opened a, 20000 of 20000 keys read back
+collections: after 3 run(s), hash of 501 fields, list of 1200 values, sorted set of 500 members, all as written
+time series: after 2 run(s), 6,000 points (5,120 sealed in 5 blocks of 15,480 bytes), all as written
+  -> exit 0
+== A: 1.3.8 opens it once more, writes and compacts; 1.3.9 reads everything after that
+engine 1.3.8: opened a, 20000 of 20000 keys read back
+collections: after 3 run(s), hash of 501 fields, list of 1200 values, sorted set of 500 members, all as written
+  -> exit 0
+engine 1.3.8: wrote 20000 keys to a
+collections: run 4 written (a hash, a list and a sorted set)
+collections: after 4 run(s), hash of 501 fields, list of 1600 values, sorted set of 500 members, all as written
+  -> exit 0
+engine 1.3.9: opened a, 20000 of 20000 keys read back
+collections: after 4 run(s), hash of 501 fields, list of 1600 values, sorted set of 500 members, all as written
+time series: after 2 run(s), 6,000 points (5,120 sealed in 5 blocks of 15,480 bytes), all as written
+  -> exit 0
+== B: a 1.3.8 store in format 0; 1.3.9 opens it and reads it, refuses a time series in it, and 1.3.8 opens it again
+engine 1.3.8: wrote 20000 keys to b
+  -> exit 0
+engine 1.3.9: opened b, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.3.9: wrote 20000 keys to b
+time series refused: Collections need the store in format 2 (ManifestFormatVersion = 2; server: Kdouja:ManifestFormatVersion). Releases before 1.3.2 refuse a store in format 2.
+  -> exit 5
+engine 1.3.8: opened b, 20000 of 20000 keys read back
+  -> exit 0
+DONE

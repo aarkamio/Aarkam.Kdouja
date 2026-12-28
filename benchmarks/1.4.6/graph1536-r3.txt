@@ -1,0 +1,37 @@
+garbage collector: server, 8 logical processors
+kernels: 256-bit vectors for exact distances, hardware population count, AVX2 gathers for product-quantization codes
+reused the store of an earlier run: 1,000,000 vectors of 1536 components; store 14.48 GB
+exact answers for 100 queries, apart from the engine: 54.9 s
+index read from its file by the first search: 2.2 s; 417 MB in memory (192 bytes of PQ code and 192 of binary code a vector, trained on 65,536)
+pq          100 candidates, 1 thread: recall@10 1.000, mean 51.3 ms, p50 46.5, p95 78.0, p99 109.8
+graph read from its file: 0.1 s (773.7 s in the build); 1,000,000 nodes, degree 26.3 of 32, 6284 bytes a node, 8.19 GB of pages, 304 MB in memory (10,000 nodes cached)
+graph        20 list, 1 thread: recall@10 0.692, mean 7.2 ms, p50 6.0, p95 13.5, p99 20.7, 55 pages a query
+graph        50 list, 1 thread: recall@10 0.861, mean 8.6 ms, p50 7.8, p95 12.4, p99 13.9, 127 pages a query
+graph       100 list, 1 thread: recall@10 0.930, mean 15.5 ms, p50 14.4, p95 22.0, p99 28.9, 237 pages a query
+graph       200 list, 1 thread: recall@10 0.980, mean 25.7 ms, p50 23.9, p95 36.0, p99 44.3, 449 pages a query
+graph       100 list, 8 threads: recall@10 0.930, 311 queries/s, p50 23.0 ms, p99 50.7; garbage collector paused 0 % of the time, 0 full collections
+graph       100 list, 2 threads: recall@10 0.930, 111 queries/s, p50 16.0 ms, p99 42.9; garbage collector paused 0 % of the time, 1 full collections
+graph       100 list, 4 threads: recall@10 0.930, 196 queries/s, p50 18.5 ms, p99 40.6; garbage collector paused 1 % of the time, 0 full collections
+graph       100 list, 16 threads: recall@10 0.930, 398 queries/s, p50 36.7 ms, p99 73.0; garbage collector paused 2 % of the time, 1 full collections
+beam width 1:
+graph       100 list, 1 thread: recall@10 0.950, mean 32.4 ms, p50 27.5, p95 67.5, p99 77.4, 244 pages a query
+graph       100 list, 8 threads: recall@10 0.950, 189 queries/s, p50 38.1 ms, p99 77.7; garbage collector paused 1 % of the time, 0 full collections
+beam width 8:
+graph       100 list, 1 thread: recall@10 0.950, mean 8.5 ms, p50 8.0, p95 11.3, p99 13.9, 238 pages a query
+graph       100 list, 8 threads: recall@10 0.950, 364 queries/s, p50 20.3 ms, p99 45.8; garbage collector paused 1 % of the time, 0 full collections
+beam width 16:
+graph       100 list, 1 thread: recall@10 0.969, mean 8.4 ms, p50 7.3, p95 14.5, p99 19.1, 254 pages a query
+graph       100 list, 8 threads: recall@10 0.969, 370 queries/s, p50 20.4 ms, p99 37.4; garbage collector paused 2 % of the time, 0 full collections
+filter    50% graph   100: recall@10 0.947, mean 23.5 ms, p50 21.6, p99 47.0, 375 pages a query, 0 of 100 by the codes
+filter    50% pq      100: recall@10 1.000, mean 41.0 ms, p50 40.8, p99 45.9
+filter    10% graph   100: recall@10 0.929, mean 21.4 ms, p50 19.3, p99 37.7, 446 pages a query, 0 of 100 by the codes
+filter    10% pq      100: recall@10 1.000, mean 41.9 ms, p50 41.1, p99 55.2
+filter     1% graph   100: recall@10 0.965, mean 44.7 ms, p50 44.0, p99 54.7, 0 pages a query, 100 of 100 by the codes
+filter     1% pq      100: recall@10 0.965, mean 46.5 ms, p50 45.8, p99 59.4
+filter   0.1% graph   100: recall@10 0.902, mean 53.4 ms, p50 52.7, p99 65.0, 0 pages a query, 100 of 100 by the codes
+filter   0.1% pq      100: recall@10 0.902, mean 54.5 ms, p50 51.9, p99 81.8
+graph after the searches: 0 nodes changed, 0 vectors not in it
+exact search (every vector read from the store): 7.0 s a query, recall@10 1.000
+first graph search after reopening: 1.1 s (graph read from its file)
+close (index saved): 13.5 s; first search after reopening: 1.1 s (index read from its file)
+Wrote benchmarks/results/1.4.6/graph1536-r3.json

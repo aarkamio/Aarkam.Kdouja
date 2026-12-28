@@ -1,0 +1,33 @@
+# Rollback checks for 1.4.2 against the real 1.4.1 build (commit 1ef99af), WSL 2: store write|check, with --ingest for keys ingested instead of put.
+== A: 1.4.2 puts 20,000 keys (tables written by its compressor), then ingests the same keys over them; 1.4.1 reads them, writes and compacts; 1.4.2 reads everything
+engine 1.4.2: wrote 20000 keys to a
+  -> exit 0
+engine 1.4.2: ingested 20000 keys into 2 table(s), at L0
+engine 1.4.2: flushed and compacted 20000 keys to a
+  -> exit 0
+engine 1.4.1: opened a, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.4.1: wrote 20000 keys to a
+  -> exit 0
+engine 1.4.2: opened a, 20000 of 20000 keys read back
+  -> exit 0
+== B: 1.4.2 ingests 20,000 keys into an empty store (to the bottom level); 1.4.1 reads them, writes and compacts over them; 1.4.2 reads everything
+engine 1.4.2: ingested 20000 keys into 2 table(s), at L6
+engine 1.4.2: flushed and compacted 20000 keys to b
+  -> exit 0
+engine 1.4.1: opened b, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.4.1: wrote 20000 keys to b
+  -> exit 0
+engine 1.4.2: opened b, 20000 of 20000 keys read back
+  -> exit 0
+== C: 1.4.2 ingests 2,000 keys, one in ten of 100 KB, stored inline; 1.4.1 reads them, writes and compacts; 1.4.2 reads everything
+engine 1.4.2: ingested 2000 keys into 2 table(s), at L6
+engine 1.4.2: flushed and compacted 2000 keys, one in ten of 100 KB, to c
+  -> exit 0
+engine 1.4.1: opened c, 2000 of 2000 keys read back
+  -> exit 0
+engine 1.4.1: wrote 2000 keys, one in ten of 100 KB, to c
+  -> exit 0
+engine 1.4.2: opened c, 2000 of 2000 keys read back
+  -> exit 0

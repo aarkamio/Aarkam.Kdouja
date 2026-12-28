@@ -1,0 +1,93 @@
+{
+  "Latency": [
+    {
+      "Mode": "memory",
+      "Subscribers": 1,
+      "Writes": 20000,
+      "DeliveryP50Microseconds": 18,
+      "DeliveryP90Microseconds": 62.2,
+      "DeliveryP99Microseconds": 300.2,
+      "DeliveryMaxMicroseconds": 14038.6,
+      "WriteToDeliveryP50Microseconds": 118.4,
+      "WriteToDeliveryP99Microseconds": 535.7,
+      "Correct": true
+    },
+    {
+      "Mode": "memory",
+      "Subscribers": 4,
+      "Writes": 20000,
+      "DeliveryP50Microseconds": 14.4,
+      "DeliveryP90Microseconds": 48.3,
+      "DeliveryP99Microseconds": 1011.3,
+      "DeliveryMaxMicroseconds": 63443.3,
+      "WriteToDeliveryP50Microseconds": 82.8,
+      "WriteToDeliveryP99Microseconds": 1307.3,
+      "Correct": true
+    },
+    {
+      "Mode": "log",
+      "Subscribers": 1,
+      "Writes": 20000,
+      "DeliveryP50Microseconds": 14.9,
+      "DeliveryP90Microseconds": 61.8,
+      "DeliveryP99Microseconds": 575.3,
+      "DeliveryMaxMicroseconds": 12294.1,
+      "WriteToDeliveryP50Microseconds": 82.7,
+      "WriteToDeliveryP99Microseconds": 829.2,
+      "Correct": true
+    },
+    {
+      "Mode": "log",
+      "Subscribers": 4,
+      "Writes": 20000,
+      "DeliveryP50Microseconds": 23,
+      "DeliveryP90Microseconds": 83.1,
+      "DeliveryP99Microseconds": 733.3,
+      "DeliveryMaxMicroseconds": 10420,
+      "WriteToDeliveryP50Microseconds": 93.5,
+      "WriteToDeliveryP99Microseconds": 1059.3,
+      "Correct": true
+    }
+  ],
+  "Throughput": [
+    {
+      "Mode": "off",
+      "Writers": 4,
+      "Subscribers": 0,
+      "Puts": 247664,
+      "Seconds": 10.0020733,
+      "PutsPerSecond": 24761.266246669078,
+      "PutP50Microseconds": 97.3,
+      "PutP99Microseconds": 1060.2,
+      "SubscriberLagAtEnd": 0,
+      "CatchUpMilliseconds": 0,
+      "Correct": true
+    },
+    {
+      "Mode": "memory",
+      "Writers": 4,
+      "Subscribers": 1,
+      "Puts": 276885,
+      "Seconds": 10.000065,
+      "PutsPerSecond": 27688.320025919835,
+      "PutP50Microseconds": 92,
+      "PutP99Microseconds": 605.2,
+      "SubscriberLagAtEnd": 1,
+      "CatchUpMilliseconds": 1.6486,
+      "Correct": true
+    },
+    {
+      "Mode": "log",
+      "Writers": 4,
+      "Subscribers": 1,
+      "Puts": 266434,
+      "Seconds": 10.0051468,
+      "PutsPerSecond": 26629.69422897423,
+      "PutP50Microseconds": 95.3,
+      "PutP99Microseconds": 596.3,
+      "SubscriberLagAtEnd": 1,
+      "CatchUpMilliseconds": 0.0278,
+      "Correct": true
+    }
+  ]
+}

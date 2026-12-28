@@ -1,0 +1,120 @@
+{
+  "Label": "wsl-after",
+  "EngineVersion": "1.2.1",
+  "RecordedUtc": "2026-12-15T06:01:39.7372772Z",
+  "Machine": {
+    "OperatingSystem": "Ubuntu 26.04.1 LTS",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "MemoryBytes": 16667795456,
+    "WorkDirectoryDrive": "/"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null,
+    "BlockCacheCapacity": null,
+    "BlockSizeBytes": null,
+    "Pages": 65536,
+    "PageQueueDepth": 32,
+    "SustainedPuts": 1000000,
+    "EngineOptionOverrides": null
+  },
+  "Workloads": [
+    {
+      "Name": "fill-seq",
+      "Operations": 200000,
+      "Seconds": 4.4997,
+      "OpsPerSecond": 44447.7,
+      "MegabytesPerSecond": 4.92,
+      "P50Microseconds": 96.1,
+      "P99Microseconds": 1244.5,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": null
+    },
+    {
+      "Name": "fill-random",
+      "Operations": 200000,
+      "Seconds": 6.7511,
+      "OpsPerSecond": 29624.9,
+      "MegabytesPerSecond": 3.28,
+      "P50Microseconds": 142.7,
+      "P99Microseconds": 2044.4,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": null
+    },
+    {
+      "Name": "read-random",
+      "Operations": 200000,
+      "Seconds": 0.5164,
+      "OpsPerSecond": 387316.2,
+      "MegabytesPerSecond": 42.85,
+      "P50Microseconds": 10.8,
+      "P99Microseconds": 52.8,
+      "AllocatedBytesPerOp": 678.8,
+      "SustainedLoad": null
+    },
+    {
+      "Name": "put-64k",
+      "Operations": 2000,
+      "Seconds": 1.901,
+      "OpsPerSecond": 1052.1,
+      "MegabytesPerSecond": 65.75,
+      "P50Microseconds": 723.8,
+      "P99Microseconds": 4260.6,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": null
+    },
+    {
+      "Name": "put-1m",
+      "Operations": 200,
+      "Seconds": 3.6476,
+      "OpsPerSecond": 54.8,
+      "MegabytesPerSecond": 54.83,
+      "P50Microseconds": 7787.6,
+      "P99Microseconds": 1447506.9,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": null
+    },
+    {
+      "Name": "sustained-write",
+      "Operations": 1000000,
+      "Seconds": 60.0751,
+      "OpsPerSecond": 16645.8,
+      "MegabytesPerSecond": 16.51,
+      "P50Microseconds": 144.3,
+      "P99Microseconds": 7362.7,
+      "AllocatedBytesPerOp": null,
+      "SustainedLoad": {
+        "SlowedWrites": 8625,
+        "StoppedWrites": 46,
+        "WriteStallSeconds": 93.336,
+        "Samples": 288,
+        "SamplesStalled": 104,
+        "MaxCompactionDebtMB": 226.6,
+        "EndCompactionDebtMB": 238.4,
+        "MaxLevel0Files": 14,
+        "MaxRunningCompactions": 2,
+        "MaxRunningSubcompactions": 4,
+        "CompletedCompactions": 15,
+        "CompactionMBWritten": 1161.5,
+        "WriteAmplification": 3.96,
+        "SSTableFiles": 19
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+collections benchmark, 1.3.8, Windows 11, i7-10510U, 32 GB; store on C: (NVMe SSD, QLC)
+dotnet Aarkam.Kdouja.Benchmarks.dll collections --dir C:\kdouja-bench\c138 --seconds 10
+store format 2, direct I/O off, a new store per case; 1 and 8 callers; on AC (battery status 2 before and after each round), nothing else running
+
+== round 1
+put        fsync=off writers=1         32,447 ops/s  p50       23 µs  p99       73 µs
+put        fsync=off writers=8         87,813 ops/s  p50       60 µs  p99      309 µs
+get        fsync=off writers=1        652,702 ops/s  p50        1 µs  p99        4 µs
+get        fsync=off writers=8      1,484,250 ops/s  p50        3 µs  p99       17 µs
+hset       fsync=off writers=1         33,148 ops/s  p50       22 µs  p99       89 µs
+hset       fsync=off writers=8         54,917 ops/s  p50       88 µs  p99      679 µs
+hget       fsync=off writers=1        353,900 ops/s  p50        2 µs  p99        7 µs
+hget       fsync=off writers=8        891,531 ops/s  p50        6 µs  p99       14 µs
+hincr-hot  fsync=off writers=1         54,205 ops/s  p50       15 µs  p99       40 µs
+hincr-hot  fsync=off writers=8         24,529 ops/s  p50      316 µs  p99      579 µs
+hgetall    fsync=off writers=1         29,077 ops/s  p50       29 µs  p99      260 µs
+hgetall    fsync=off writers=8         45,452 ops/s  p50       76 µs  p99    1,611 µs
+zadd       fsync=off writers=1         24,390 ops/s  p50       36 µs  p99      100 µs
+zadd       fsync=off writers=8         11,880 ops/s  p50      710 µs  p99    1,225 µs
+zscore     fsync=off writers=1        602,918 ops/s  p50        2 µs  p99        3 µs
+zscore     fsync=off writers=8      1,326,032 ops/s  p50        4 µs  p99       16 µs
+zrange10   fsync=off writers=1        186,601 ops/s  p50        5 µs  p99       10 µs
+zrange10   fsync=off writers=8        380,397 ops/s  p50       13 µs  p99       53 µs
+lpush      fsync=off writers=1         50,072 ops/s  p50       14 µs  p99       52 µs
+lpush      fsync=off writers=8         28,105 ops/s  p50      268 µs  p99      533 µs
+push-pop   fsync=off writers=1         51,153 ops/s  p50       15 µs  p99       50 µs
+push-pop   fsync=off writers=8         23,942 ops/s  p50      315 µs  p99      684 µs
+lrange10   fsync=off writers=1        182,403 ops/s  p50        5 µs  p99       11 µs
+lrange10   fsync=off writers=8        315,516 ops/s  p50       13 µs  p99      774 µs
+put        fsync=on  writers=1          5,546 ops/s  p50      132 µs  p99      379 µs
+put        fsync=on  writers=8         15,967 ops/s  p50      325 µs  p99    1,342 µs
+hset       fsync=on  writers=1          4,154 ops/s  p50      130 µs  p99      564 µs
+hset       fsync=on  writers=8         14,248 ops/s  p50      370 µs  p99    1,487 µs
+zadd       fsync=on  writers=1          4,770 ops/s  p50      117 µs  p99      534 µs
+zadd       fsync=on  writers=8          4,695 ops/s  p50    1,394 µs  p99    5,250 µs
+push-pop   fsync=on  writers=1          6,115 ops/s  p50      138 µs  p99      366 µs
+push-pop   fsync=on  writers=8          4,423 ops/s  p50    1,230 µs  p99    4,983 µs
+exit 0
+
+== round 2
+put        fsync=off writers=1         64,891 ops/s  p50       12 µs  p99       53 µs
+put        fsync=off writers=8         82,832 ops/s  p50       58 µs  p99      447 µs
+get        fsync=off writers=1        398,538 ops/s  p50        2 µs  p99        5 µs
+get        fsync=off writers=8      1,927,469 ops/s  p50        3 µs  p99       17 µs
+hset       fsync=off writers=1         35,910 ops/s  p50       21 µs  p99       70 µs
+hset       fsync=off writers=8         57,535 ops/s  p50       86 µs  p99      633 µs
+hget       fsync=off writers=1        382,362 ops/s  p50        2 µs  p99        5 µs
+hget       fsync=off writers=8        928,670 ops/s  p50        6 µs  p99       15 µs
+hincr-hot  fsync=off writers=1         55,433 ops/s  p50       15 µs  p99       35 µs
+hincr-hot  fsync=off writers=8         22,369 ops/s  p50      340 µs  p99      671 µs
+hgetall    fsync=off writers=1         27,089 ops/s  p50       31 µs  p99      234 µs
+hgetall    fsync=off writers=8         48,802 ops/s  p50       75 µs  p99    1,270 µs
+zadd       fsync=off writers=1         35,552 ops/s  p50       21 µs  p99       72 µs
+zadd       fsync=off writers=8         16,503 ops/s  p50      454 µs  p99      912 µs
+zscore     fsync=off writers=1        617,521 ops/s  p50        1 µs  p99        3 µs
+zscore     fsync=off writers=8      1,297,499 ops/s  p50        4 µs  p99       16 µs
+zrange10   fsync=off writers=1        163,506 ops/s  p50        5 µs  p99       14 µs
+zrange10   fsync=off writers=8        369,451 ops/s  p50       13 µs  p99       49 µs
+lpush      fsync=off writers=1         55,729 ops/s  p50       14 µs  p99       48 µs
+lpush      fsync=off writers=8         24,648 ops/s  p50      303 µs  p99      697 µs
+push-pop   fsync=off writers=1         51,711 ops/s  p50       15 µs  p99       49 µs
+push-pop   fsync=off writers=8         23,597 ops/s  p50      321 µs  p99      650 µs
+lrange10   fsync=off writers=1        160,026 ops/s  p50        5 µs  p99       12 µs
+lrange10   fsync=off writers=8        318,104 ops/s  p50       13 µs  p99      769 µs
+put        fsync=on  writers=1          7,117 ops/s  p50      122 µs  p99      297 µs
+put        fsync=on  writers=8         17,774 ops/s  p50      355 µs  p99    1,001 µs
+hset       fsync=on  writers=1          5,153 ops/s  p50      128 µs  p99      496 µs
+hset       fsync=on  writers=8         14,077 ops/s  p50      373 µs  p99    1,410 µs
+zadd       fsync=on  writers=1          4,339 ops/s  p50      128 µs  p99      541 µs
+zadd       fsync=on  writers=8          3,879 ops/s  p50    1,422 µs  p99    5,835 µs
+push-pop   fsync=on  writers=1          4,698 ops/s  p50      126 µs  p99      522 µs
+push-pop   fsync=on  writers=8          4,715 ops/s  p50    1,347 µs  p99    5,708 µs
+exit 0
+
+== round 3
+put        fsync=off writers=1         62,885 ops/s  p50       12 µs  p99       45 µs
+put        fsync=off writers=8        102,280 ops/s  p50       52 µs  p99      268 µs
+get        fsync=off writers=1        720,686 ops/s  p50        1 µs  p99        3 µs
+get        fsync=off writers=8      1,839,934 ops/s  p50        3 µs  p99       17 µs
+hset       fsync=off writers=1         39,703 ops/s  p50       20 µs  p99       64 µs
+hset       fsync=off writers=8         59,167 ops/s  p50       85 µs  p99      513 µs
+hget       fsync=off writers=1        373,272 ops/s  p50        2 µs  p99        5 µs
+hget       fsync=off writers=8        965,076 ops/s  p50        6 µs  p99       14 µs
+hincr-hot  fsync=off writers=1         51,360 ops/s  p50       15 µs  p99       45 µs
+hincr-hot  fsync=off writers=8         23,634 ops/s  p50      321 µs  p99      639 µs
+hgetall    fsync=off writers=1         31,201 ops/s  p50       28 µs  p99      227 µs
+hgetall    fsync=off writers=8         35,759 ops/s  p50       99 µs  p99    1,885 µs
+zadd       fsync=off writers=1         27,933 ops/s  p50       32 µs  p99       83 µs
+zadd       fsync=off writers=8         18,970 ops/s  p50      400 µs  p99      774 µs
+zscore     fsync=off writers=1        543,345 ops/s  p50        2 µs  p99        4 µs
+zscore     fsync=off writers=8      1,222,433 ops/s  p50        4 µs  p99       15 µs
+zrange10   fsync=off writers=1        180,977 ops/s  p50        5 µs  p99       12 µs
+zrange10   fsync=off writers=8        385,820 ops/s  p50       13 µs  p99       62 µs
+lpush      fsync=off writers=1         50,618 ops/s  p50       14 µs  p99       49 µs
+lpush      fsync=off writers=8         26,114 ops/s  p50      290 µs  p99      569 µs
+push-pop   fsync=off writers=1         52,219 ops/s  p50       15 µs  p99       48 µs
+push-pop   fsync=off writers=8         23,742 ops/s  p50      318 µs  p99      638 µs
+lrange10   fsync=off writers=1        176,402 ops/s  p50        5 µs  p99       11 µs
+lrange10   fsync=off writers=8        356,851 ops/s  p50       12 µs  p99      693 µs
+put        fsync=on  writers=1          4,938 ops/s  p50      116 µs  p99      461 µs
+put        fsync=on  writers=8         15,109 ops/s  p50      345 µs  p99    1,374 µs
+hset       fsync=on  writers=1          5,907 ops/s  p50      120 µs  p99      464 µs
+hset       fsync=on  writers=8         15,866 ops/s  p50      408 µs  p99    1,284 µs
+zadd       fsync=on  writers=1          4,807 ops/s  p50      127 µs  p99      536 µs
+zadd       fsync=on  writers=8          4,027 ops/s  p50    1,318 µs  p99    6,122 µs
+push-pop   fsync=on  writers=1          4,644 ops/s  p50      117 µs  p99      503 µs
+push-pop   fsync=on  writers=8          4,211 ops/s  p50    1,310 µs  p99    5,802 µs
+exit 0

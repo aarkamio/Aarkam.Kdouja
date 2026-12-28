@@ -1,0 +1,9 @@
+# WAL written by 1.5.2 (records' nonces a per-segment prefix and a count), replayed by 1.5.1 (fe646a0), and the reverse; WSL 2
+== 1.5.2 writes 20,000 keys and exits without a flush; 1.5.1 replays the WAL
+wrote 20000; wal files: 1; sst files: 0
+read back 20000 of 20000 from the WAL
+== 1.5.1 writes 20,000 keys and exits without a flush; 1.5.2 replays the WAL
+wrote 20000; wal files: 1; sst files: 0
+read back 20000 of 20000 from the WAL
+
+Each side is a fresh process (KeyValueEngine with a fixed WAL key, WAL fsync on, a 256 MB MemTable so nothing is flushed); the writer exits without disposing the engine, so the keys are only in the WAL, and the reader replays it at open and reads every key.

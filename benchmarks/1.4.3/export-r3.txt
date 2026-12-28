@@ -1,0 +1,9 @@
+garbage collector: server (as the daemon runs), 8 logical processors
+store: 5,000,000 records, 16-byte keys, 100-byte values (580,000,000 bytes of keys and values)
+scan alone, one reader: 3.53 s (1,414,660 records/s)
+ndjson, 1 writer(s), 1 part(s): 6.01 s (832,074 records/s, 92 MB/s of keys and values), 690,000,000 bytes written
+ndjson, 8 writer(s), 8 part(s): 6.94 s (720,566 records/s, 80 MB/s of keys and values), 690,000,000 bytes written
+parquet, 1 writer(s), 1 part(s): 10.55 s (473,952 records/s, 52 MB/s of keys and values), 543,669,823 bytes written
+parquet, 8 writer(s), 8 part(s): 4.14 s (1,207,119 records/s, 134 MB/s of keys and values), 543,664,306 bytes written
+the parallel exports ingested into new stores: NDJSON the same records, Parquet the same records
+Wrote benchmarks/results/1.4.3/export-r3.json

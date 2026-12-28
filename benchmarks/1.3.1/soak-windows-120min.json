@@ -1,0 +1,1219 @@
+{
+  "Minutes": 120.05,
+  "LogicalCores": 8,
+  "Operations": 23932221,
+  "Puts": 7721038,
+  "Gets": 14977463,
+  "Deletes": 857733,
+  "Scans": 116515,
+  "Streams": 15170,
+  "HttpCalls": 244302,
+  "Connections": 120,
+  "Errors": 0,
+  "FirstErrors": [],
+  "MaxOperationMilliseconds": 7246.9,
+  "Samples": [
+    {
+      "Minutes": 1.05,
+      "WorkingSetBytes": 477634560,
+      "PrivateBytes": 469385216,
+      "GcHeapBytes": 378408400,
+      "Handles": 877,
+      "Threads": 43,
+      "Operations": 303715,
+      "Errors": 0
+    },
+    {
+      "Minutes": 2.05,
+      "WorkingSetBytes": 493826048,
+      "PrivateBytes": 466604032,
+      "GcHeapBytes": 387880032,
+      "Handles": 887,
+      "Threads": 41,
+      "Operations": 657803,
+      "Errors": 0
+    },
+    {
+      "Minutes": 3.05,
+      "WorkingSetBytes": 514883584,
+      "PrivateBytes": 499056640,
+      "GcHeapBytes": 421771424,
+      "Handles": 928,
+      "Threads": 39,
+      "Operations": 1014517,
+      "Errors": 0
+    },
+    {
+      "Minutes": 4.05,
+      "WorkingSetBytes": 558379008,
+      "PrivateBytes": 526319616,
+      "GcHeapBytes": 405789616,
+      "Handles": 912,
+      "Threads": 40,
+      "Operations": 1261049,
+      "Errors": 0
+    },
+    {
+      "Minutes": 5.05,
+      "WorkingSetBytes": 557862912,
+      "PrivateBytes": 525307904,
+      "GcHeapBytes": 409232984,
+      "Handles": 940,
+      "Threads": 41,
+      "Operations": 1507514,
+      "Errors": 0
+    },
+    {
+      "Minutes": 6.05,
+      "WorkingSetBytes": 537288704,
+      "PrivateBytes": 482893824,
+      "GcHeapBytes": 343222296,
+      "Handles": 943,
+      "Threads": 41,
+      "Operations": 1750832,
+      "Errors": 0
+    },
+    {
+      "Minutes": 7.05,
+      "WorkingSetBytes": 528089088,
+      "PrivateBytes": 469549056,
+      "GcHeapBytes": 334162192,
+      "Handles": 952,
+      "Threads": 39,
+      "Operations": 2003162,
+      "Errors": 0
+    },
+    {
+      "Minutes": 8.05,
+      "WorkingSetBytes": 465936384,
+      "PrivateBytes": 409747456,
+      "GcHeapBytes": 283329456,
+      "Handles": 967,
+      "Threads": 39,
+      "Operations": 2300897,
+      "Errors": 0
+    },
+    {
+      "Minutes": 9.05,
+      "WorkingSetBytes": 432246784,
+      "PrivateBytes": 382083072,
+      "GcHeapBytes": 282094856,
+      "Handles": 956,
+      "Threads": 38,
+      "Operations": 2601965,
+      "Errors": 0
+    },
+    {
+      "Minutes": 10.05,
+      "WorkingSetBytes": 478392320,
+      "PrivateBytes": 413990912,
+      "GcHeapBytes": 293315720,
+      "Handles": 961,
+      "Threads": 41,
+      "Operations": 2890504,
+      "Errors": 0
+    },
+    {
+      "Minutes": 11.06,
+      "WorkingSetBytes": 492306432,
+      "PrivateBytes": 443154432,
+      "GcHeapBytes": 293180808,
+      "Handles": 956,
+      "Threads": 40,
+      "Operations": 3142698,
+      "Errors": 0
+    },
+    {
+      "Minutes": 12.06,
+      "WorkingSetBytes": 518656000,
+      "PrivateBytes": 484134912,
+      "GcHeapBytes": 364077984,
+      "Handles": 959,
+      "Threads": 40,
+      "Operations": 3313525,
+      "Errors": 0
+    },
+    {
+      "Minutes": 13.06,
+      "WorkingSetBytes": 568995840,
+      "PrivateBytes": 552419328,
+      "GcHeapBytes": 397864864,
+      "Handles": 956,
+      "Threads": 41,
+      "Operations": 3467319,
+      "Errors": 0
+    },
+    {
+      "Minutes": 14.06,
+      "WorkingSetBytes": 470851584,
+      "PrivateBytes": 446255104,
+      "GcHeapBytes": 329266160,
+      "Handles": 975,
+      "Threads": 39,
+      "Operations": 3631140,
+      "Errors": 0
+    },
+    {
+      "Minutes": 15.06,
+      "WorkingSetBytes": 476041216,
+      "PrivateBytes": 441249792,
+      "GcHeapBytes": 340666744,
+      "Handles": 964,
+      "Threads": 41,
+      "Operations": 3739563,
+      "Errors": 0
+    },
+    {
+      "Minutes": 16.06,
+      "WorkingSetBytes": 504975360,
+      "PrivateBytes": 461963264,
+      "GcHeapBytes": 350030296,
+      "Handles": 958,
+      "Threads": 41,
+      "Operations": 3883035,
+      "Errors": 0
+    },
+    {
+      "Minutes": 17.06,
+      "WorkingSetBytes": 485179392,
+      "PrivateBytes": 457891840,
+      "GcHeapBytes": 349441784,
+      "Handles": 948,
+      "Threads": 41,
+      "Operations": 4052892,
+      "Errors": 0
+    },
+    {
+      "Minutes": 18.06,
+      "WorkingSetBytes": 462475264,
+      "PrivateBytes": 419864576,
+      "GcHeapBytes": 292408040,
+      "Handles": 947,
+      "Threads": 40,
+      "Operations": 4297058,
+      "Errors": 0
+    },
+    {
+      "Minutes": 19.06,
+      "WorkingSetBytes": 485658624,
+      "PrivateBytes": 444145664,
+      "GcHeapBytes": 360758144,
+      "Handles": 974,
+      "Threads": 39,
+      "Operations": 4472124,
+      "Errors": 0
+    },
+    {
+      "Minutes": 20.06,
+      "WorkingSetBytes": 475869184,
+      "PrivateBytes": 417558528,
+      "GcHeapBytes": 341554912,
+      "Handles": 953,
+      "Threads": 39,
+      "Operations": 4700325,
+      "Errors": 0
+    },
+    {
+      "Minutes": 21.06,
+      "WorkingSetBytes": 438530048,
+      "PrivateBytes": 397479936,
+      "GcHeapBytes": 320775048,
+      "Handles": 972,
+      "Threads": 39,
+      "Operations": 4922812,
+      "Errors": 0
+    },
+    {
+      "Minutes": 22.07,
+      "WorkingSetBytes": 488284160,
+      "PrivateBytes": 445943808,
+      "GcHeapBytes": 359175416,
+      "Handles": 964,
+      "Threads": 40,
+      "Operations": 5111861,
+      "Errors": 0
+    },
+    {
+      "Minutes": 23.07,
+      "WorkingSetBytes": 448241664,
+      "PrivateBytes": 391155712,
+      "GcHeapBytes": 309340440,
+      "Handles": 963,
+      "Threads": 39,
+      "Operations": 5335476,
+      "Errors": 0
+    },
+    {
+      "Minutes": 24.07,
+      "WorkingSetBytes": 499998720,
+      "PrivateBytes": 501211136,
+      "GcHeapBytes": 408069552,
+      "Handles": 946,
+      "Threads": 39,
+      "Operations": 5551021,
+      "Errors": 0
+    },
+    {
+      "Minutes": 25.07,
+      "WorkingSetBytes": 450232320,
+      "PrivateBytes": 420540416,
+      "GcHeapBytes": 340541552,
+      "Handles": 963,
+      "Threads": 39,
+      "Operations": 5753893,
+      "Errors": 0
+    },
+    {
+      "Minutes": 26.07,
+      "WorkingSetBytes": 482910208,
+      "PrivateBytes": 458436608,
+      "GcHeapBytes": 348838936,
+      "Handles": 972,
+      "Threads": 41,
+      "Operations": 5984492,
+      "Errors": 0
+    },
+    {
+      "Minutes": 27.07,
+      "WorkingSetBytes": 459751424,
+      "PrivateBytes": 402788352,
+      "GcHeapBytes": 324839960,
+      "Handles": 951,
+      "Threads": 40,
+      "Operations": 6207652,
+      "Errors": 0
+    },
+    {
+      "Minutes": 28.07,
+      "WorkingSetBytes": 461737984,
+      "PrivateBytes": 422940672,
+      "GcHeapBytes": 336761528,
+      "Handles": 952,
+      "Threads": 39,
+      "Operations": 6380157,
+      "Errors": 0
+    },
+    {
+      "Minutes": 29.07,
+      "WorkingSetBytes": 484110336,
+      "PrivateBytes": 427020288,
+      "GcHeapBytes": 316263352,
+      "Handles": 954,
+      "Threads": 39,
+      "Operations": 6551884,
+      "Errors": 0
+    },
+    {
+      "Minutes": 30.07,
+      "WorkingSetBytes": 488771584,
+      "PrivateBytes": 432525312,
+      "GcHeapBytes": 351127272,
+      "Handles": 973,
+      "Threads": 39,
+      "Operations": 6760864,
+      "Errors": 0
+    },
+    {
+      "Minutes": 31.07,
+      "WorkingSetBytes": 459206656,
+      "PrivateBytes": 415281152,
+      "GcHeapBytes": 339561512,
+      "Handles": 968,
+      "Threads": 39,
+      "Operations": 6992860,
+      "Errors": 0
+    },
+    {
+      "Minutes": 32.07,
+      "WorkingSetBytes": 466546688,
+      "PrivateBytes": 428359680,
+      "GcHeapBytes": 333311048,
+      "Handles": 953,
+      "Threads": 39,
+      "Operations": 7219301,
+      "Errors": 0
+    },
+    {
+      "Minutes": 33.07,
+      "WorkingSetBytes": 446427136,
+      "PrivateBytes": 404119552,
+      "GcHeapBytes": 324623560,
+      "Handles": 971,
+      "Threads": 39,
+      "Operations": 7452020,
+      "Errors": 0
+    },
+    {
+      "Minutes": 34.07,
+      "WorkingSetBytes": 492412928,
+      "PrivateBytes": 436621312,
+      "GcHeapBytes": 357314032,
+      "Handles": 965,
+      "Threads": 39,
+      "Operations": 7681970,
+      "Errors": 0
+    },
+    {
+      "Minutes": 35.07,
+      "WorkingSetBytes": 500428800,
+      "PrivateBytes": 461070336,
+      "GcHeapBytes": 349545456,
+      "Handles": 868,
+      "Threads": 40,
+      "Operations": 7893117,
+      "Errors": 0
+    },
+    {
+      "Minutes": 36.07,
+      "WorkingSetBytes": 496386048,
+      "PrivateBytes": 473460736,
+      "GcHeapBytes": 389709776,
+      "Handles": 879,
+      "Threads": 40,
+      "Operations": 8079263,
+      "Errors": 0
+    },
+    {
+      "Minutes": 37.07,
+      "WorkingSetBytes": 517332992,
+      "PrivateBytes": 472551424,
+      "GcHeapBytes": 377046912,
+      "Handles": 874,
+      "Threads": 40,
+      "Operations": 8213280,
+      "Errors": 0
+    },
+    {
+      "Minutes": 38.07,
+      "WorkingSetBytes": 522833920,
+      "PrivateBytes": 513937408,
+      "GcHeapBytes": 404367592,
+      "Handles": 878,
+      "Threads": 40,
+      "Operations": 8351896,
+      "Errors": 0
+    },
+    {
+      "Minutes": 39.08,
+      "WorkingSetBytes": 527220736,
+      "PrivateBytes": 474923008,
+      "GcHeapBytes": 351427568,
+      "Handles": 861,
+      "Threads": 39,
+      "Operations": 8473798,
+      "Errors": 0
+    },
+    {
+      "Minutes": 40.08,
+      "WorkingSetBytes": 519626752,
+      "PrivateBytes": 479305728,
+      "GcHeapBytes": 381920376,
+      "Handles": 900,
+      "Threads": 41,
+      "Operations": 8553009,
+      "Errors": 0
+    },
+    {
+      "Minutes": 41.08,
+      "WorkingSetBytes": 484626432,
+      "PrivateBytes": 434790400,
+      "GcHeapBytes": 352291920,
+      "Handles": 870,
+      "Threads": 40,
+      "Operations": 8746346,
+      "Errors": 0
+    },
+    {
+      "Minutes": 42.08,
+      "WorkingSetBytes": 491401216,
+      "PrivateBytes": 444321792,
+      "GcHeapBytes": 360022560,
+      "Handles": 885,
+      "Threads": 40,
+      "Operations": 9016332,
+      "Errors": 0
+    },
+    {
+      "Minutes": 43.08,
+      "WorkingSetBytes": 524181504,
+      "PrivateBytes": 491642880,
+      "GcHeapBytes": 370335456,
+      "Handles": 875,
+      "Threads": 40,
+      "Operations": 9199933,
+      "Errors": 0
+    },
+    {
+      "Minutes": 44.08,
+      "WorkingSetBytes": 515051520,
+      "PrivateBytes": 495939584,
+      "GcHeapBytes": 414614968,
+      "Handles": 879,
+      "Threads": 39,
+      "Operations": 9349351,
+      "Errors": 0
+    },
+    {
+      "Minutes": 45.08,
+      "WorkingSetBytes": 506376192,
+      "PrivateBytes": 499908608,
+      "GcHeapBytes": 408154248,
+      "Handles": 890,
+      "Threads": 39,
+      "Operations": 9555005,
+      "Errors": 0
+    },
+    {
+      "Minutes": 46.08,
+      "WorkingSetBytes": 529141760,
+      "PrivateBytes": 502341632,
+      "GcHeapBytes": 414644208,
+      "Handles": 873,
+      "Threads": 39,
+      "Operations": 9803028,
+      "Errors": 0
+    },
+    {
+      "Minutes": 47.08,
+      "WorkingSetBytes": 497659904,
+      "PrivateBytes": 456626176,
+      "GcHeapBytes": 381063432,
+      "Handles": 868,
+      "Threads": 38,
+      "Operations": 10074370,
+      "Errors": 0
+    },
+    {
+      "Minutes": 48.08,
+      "WorkingSetBytes": 489615360,
+      "PrivateBytes": 467333120,
+      "GcHeapBytes": 379224936,
+      "Handles": 859,
+      "Threads": 38,
+      "Operations": 10330633,
+      "Errors": 0
+    },
+    {
+      "Minutes": 49.08,
+      "WorkingSetBytes": 524681216,
+      "PrivateBytes": 518045696,
+      "GcHeapBytes": 423194808,
+      "Handles": 874,
+      "Threads": 38,
+      "Operations": 10608029,
+      "Errors": 0
+    },
+    {
+      "Minutes": 50.08,
+      "WorkingSetBytes": 483819520,
+      "PrivateBytes": 447811584,
+      "GcHeapBytes": 369545104,
+      "Handles": 876,
+      "Threads": 38,
+      "Operations": 10870794,
+      "Errors": 0
+    },
+    {
+      "Minutes": 51.08,
+      "WorkingSetBytes": 488542208,
+      "PrivateBytes": 452349952,
+      "GcHeapBytes": 370914976,
+      "Handles": 861,
+      "Threads": 38,
+      "Operations": 11145590,
+      "Errors": 0
+    },
+    {
+      "Minutes": 52.08,
+      "WorkingSetBytes": 542535680,
+      "PrivateBytes": 501805056,
+      "GcHeapBytes": 359035384,
+      "Handles": 867,
+      "Threads": 40,
+      "Operations": 11267626,
+      "Errors": 0
+    },
+    {
+      "Minutes": 53.08,
+      "WorkingSetBytes": 511827968,
+      "PrivateBytes": 467996672,
+      "GcHeapBytes": 367802384,
+      "Handles": 856,
+      "Threads": 40,
+      "Operations": 11378781,
+      "Errors": 0
+    },
+    {
+      "Minutes": 54.09,
+      "WorkingSetBytes": 528384000,
+      "PrivateBytes": 483475456,
+      "GcHeapBytes": 364278344,
+      "Handles": 865,
+      "Threads": 40,
+      "Operations": 11473321,
+      "Errors": 0
+    },
+    {
+      "Minutes": 55.09,
+      "WorkingSetBytes": 533229568,
+      "PrivateBytes": 504516608,
+      "GcHeapBytes": 380428728,
+      "Handles": 871,
+      "Threads": 39,
+      "Operations": 11573296,
+      "Errors": 0
+    },
+    {
+      "Minutes": 56.09,
+      "WorkingSetBytes": 514162688,
+      "PrivateBytes": 513871872,
+      "GcHeapBytes": 396537272,
+      "Handles": 887,
+      "Threads": 39,
+      "Operations": 11670147,
+      "Errors": 0
+    },
+    {
+      "Minutes": 57.09,
+      "WorkingSetBytes": 472788992,
+      "PrivateBytes": 420577280,
+      "GcHeapBytes": 334220264,
+      "Handles": 879,
+      "Threads": 40,
+      "Operations": 11720608,
+      "Errors": 0
+    },
+    {
+      "Minutes": 58.09,
+      "WorkingSetBytes": 500105216,
+      "PrivateBytes": 462405632,
+      "GcHeapBytes": 347394296,
+      "Handles": 867,
+      "Threads": 39,
+      "Operations": 11829946,
+      "Errors": 0
+    },
+    {
+      "Minutes": 59.09,
+      "WorkingSetBytes": 495886336,
+      "PrivateBytes": 460263424,
+      "GcHeapBytes": 373118448,
+      "Handles": 891,
+      "Threads": 39,
+      "Operations": 11981588,
+      "Errors": 0
+    },
+    {
+      "Minutes": 60.09,
+      "WorkingSetBytes": 485085184,
+      "PrivateBytes": 449581056,
+      "GcHeapBytes": 369067832,
+      "Handles": 877,
+      "Threads": 39,
+      "Operations": 12161979,
+      "Errors": 0
+    },
+    {
+      "Minutes": 61.09,
+      "WorkingSetBytes": 452747264,
+      "PrivateBytes": 402223104,
+      "GcHeapBytes": 322407664,
+      "Handles": 871,
+      "Threads": 40,
+      "Operations": 12250740,
+      "Errors": 0
+    },
+    {
+      "Minutes": 62.09,
+      "WorkingSetBytes": 475963392,
+      "PrivateBytes": 438366208,
+      "GcHeapBytes": 345100768,
+      "Handles": 893,
+      "Threads": 40,
+      "Operations": 12436738,
+      "Errors": 0
+    },
+    {
+      "Minutes": 63.09,
+      "WorkingSetBytes": 499441664,
+      "PrivateBytes": 498229248,
+      "GcHeapBytes": 393792672,
+      "Handles": 889,
+      "Threads": 39,
+      "Operations": 12647532,
+      "Errors": 0
+    },
+    {
+      "Minutes": 64.09,
+      "WorkingSetBytes": 616968192,
+      "PrivateBytes": 626479104,
+      "GcHeapBytes": 460693968,
+      "Handles": 881,
+      "Threads": 39,
+      "Operations": 12808496,
+      "Errors": 0
+    },
+    {
+      "Minutes": 65.1,
+      "WorkingSetBytes": 535547904,
+      "PrivateBytes": 498991104,
+      "GcHeapBytes": 356754368,
+      "Handles": 882,
+      "Threads": 42,
+      "Operations": 12857855,
+      "Errors": 0
+    },
+    {
+      "Minutes": 66.1,
+      "WorkingSetBytes": 511827968,
+      "PrivateBytes": 479035392,
+      "GcHeapBytes": 359641600,
+      "Handles": 898,
+      "Threads": 42,
+      "Operations": 12929914,
+      "Errors": 0
+    },
+    {
+      "Minutes": 67.1,
+      "WorkingSetBytes": 499265536,
+      "PrivateBytes": 466735104,
+      "GcHeapBytes": 344098176,
+      "Handles": 880,
+      "Threads": 42,
+      "Operations": 13001494,
+      "Errors": 0
+    },
+    {
+      "Minutes": 68.1,
+      "WorkingSetBytes": 448057344,
+      "PrivateBytes": 393916416,
+      "GcHeapBytes": 315253056,
+      "Handles": 878,
+      "Threads": 43,
+      "Operations": 13058379,
+      "Errors": 0
+    },
+    {
+      "Minutes": 69.1,
+      "WorkingSetBytes": 456331264,
+      "PrivateBytes": 404377600,
+      "GcHeapBytes": 333345376,
+      "Handles": 893,
+      "Threads": 42,
+      "Operations": 13142377,
+      "Errors": 0
+    },
+    {
+      "Minutes": 70.1,
+      "WorkingSetBytes": 529113088,
+      "PrivateBytes": 513355776,
+      "GcHeapBytes": 390236816,
+      "Handles": 867,
+      "Threads": 40,
+      "Operations": 13382661,
+      "Errors": 0
+    },
+    {
+      "Minutes": 71.1,
+      "WorkingSetBytes": 448155648,
+      "PrivateBytes": 399941632,
+      "GcHeapBytes": 322714512,
+      "Handles": 874,
+      "Threads": 39,
+      "Operations": 13518523,
+      "Errors": 0
+    },
+    {
+      "Minutes": 72.1,
+      "WorkingSetBytes": 489508864,
+      "PrivateBytes": 439078912,
+      "GcHeapBytes": 320490208,
+      "Handles": 871,
+      "Threads": 40,
+      "Operations": 13612982,
+      "Errors": 0
+    },
+    {
+      "Minutes": 73.1,
+      "WorkingSetBytes": 498012160,
+      "PrivateBytes": 471040000,
+      "GcHeapBytes": 340720864,
+      "Handles": 862,
+      "Threads": 40,
+      "Operations": 13719796,
+      "Errors": 0
+    },
+    {
+      "Minutes": 74.1,
+      "WorkingSetBytes": 490156032,
+      "PrivateBytes": 442052608,
+      "GcHeapBytes": 324472992,
+      "Handles": 878,
+      "Threads": 40,
+      "Operations": 13922699,
+      "Errors": 0
+    },
+    {
+      "Minutes": 75.1,
+      "WorkingSetBytes": 496328704,
+      "PrivateBytes": 472330240,
+      "GcHeapBytes": 340661440,
+      "Handles": 864,
+      "Threads": 39,
+      "Operations": 14179457,
+      "Errors": 0
+    },
+    {
+      "Minutes": 76.1,
+      "WorkingSetBytes": 533753856,
+      "PrivateBytes": 510156800,
+      "GcHeapBytes": 386040832,
+      "Handles": 895,
+      "Threads": 39,
+      "Operations": 14436343,
+      "Errors": 0
+    },
+    {
+      "Minutes": 77.1,
+      "WorkingSetBytes": 476286976,
+      "PrivateBytes": 438767616,
+      "GcHeapBytes": 316121272,
+      "Handles": 917,
+      "Threads": 39,
+      "Operations": 14665037,
+      "Errors": 0
+    },
+    {
+      "Minutes": 78.1,
+      "WorkingSetBytes": 464347136,
+      "PrivateBytes": 443105280,
+      "GcHeapBytes": 347106128,
+      "Handles": 879,
+      "Threads": 39,
+      "Operations": 14862429,
+      "Errors": 0
+    },
+    {
+      "Minutes": 79.1,
+      "WorkingSetBytes": 440344576,
+      "PrivateBytes": 403546112,
+      "GcHeapBytes": 320126624,
+      "Handles": 886,
+      "Threads": 39,
+      "Operations": 15093692,
+      "Errors": 0
+    },
+    {
+      "Minutes": 80.11,
+      "WorkingSetBytes": 505200640,
+      "PrivateBytes": 516919296,
+      "GcHeapBytes": 401734496,
+      "Handles": 892,
+      "Threads": 39,
+      "Operations": 15343244,
+      "Errors": 0
+    },
+    {
+      "Minutes": 81.11,
+      "WorkingSetBytes": 474054656,
+      "PrivateBytes": 459784192,
+      "GcHeapBytes": 371669920,
+      "Handles": 892,
+      "Threads": 39,
+      "Operations": 15558486,
+      "Errors": 0
+    },
+    {
+      "Minutes": 82.11,
+      "WorkingSetBytes": 436662272,
+      "PrivateBytes": 429146112,
+      "GcHeapBytes": 365866384,
+      "Handles": 900,
+      "Threads": 40,
+      "Operations": 15741584,
+      "Errors": 0
+    },
+    {
+      "Minutes": 83.11,
+      "WorkingSetBytes": 480014336,
+      "PrivateBytes": 455622656,
+      "GcHeapBytes": 345160024,
+      "Handles": 902,
+      "Threads": 40,
+      "Operations": 15908403,
+      "Errors": 0
+    },
+    {
+      "Minutes": 84.11,
+      "WorkingSetBytes": 443314176,
+      "PrivateBytes": 405442560,
+      "GcHeapBytes": 312642224,
+      "Handles": 881,
+      "Threads": 40,
+      "Operations": 16123107,
+      "Errors": 0
+    },
+    {
+      "Minutes": 85.11,
+      "WorkingSetBytes": 439398400,
+      "PrivateBytes": 396226560,
+      "GcHeapBytes": 300532064,
+      "Handles": 855,
+      "Threads": 39,
+      "Operations": 16303219,
+      "Errors": 0
+    },
+    {
+      "Minutes": 86.11,
+      "WorkingSetBytes": 501735424,
+      "PrivateBytes": 497418240,
+      "GcHeapBytes": 365269120,
+      "Handles": 866,
+      "Threads": 40,
+      "Operations": 16425054,
+      "Errors": 0
+    },
+    {
+      "Minutes": 87.12,
+      "WorkingSetBytes": 473681920,
+      "PrivateBytes": 453718016,
+      "GcHeapBytes": 361414640,
+      "Handles": 898,
+      "Threads": 40,
+      "Operations": 16652487,
+      "Errors": 0
+    },
+    {
+      "Minutes": 88.12,
+      "WorkingSetBytes": 438767616,
+      "PrivateBytes": 416505856,
+      "GcHeapBytes": 321307344,
+      "Handles": 890,
+      "Threads": 39,
+      "Operations": 16865228,
+      "Errors": 0
+    },
+    {
+      "Minutes": 89.12,
+      "WorkingSetBytes": 430510080,
+      "PrivateBytes": 415956992,
+      "GcHeapBytes": 325445344,
+      "Handles": 888,
+      "Threads": 39,
+      "Operations": 17116316,
+      "Errors": 0
+    },
+    {
+      "Minutes": 90.12,
+      "WorkingSetBytes": 473767936,
+      "PrivateBytes": 463220736,
+      "GcHeapBytes": 374637880,
+      "Handles": 883,
+      "Threads": 39,
+      "Operations": 17374199,
+      "Errors": 0
+    },
+    {
+      "Minutes": 91.12,
+      "WorkingSetBytes": 479477760,
+      "PrivateBytes": 492523520,
+      "GcHeapBytes": 380490584,
+      "Handles": 898,
+      "Threads": 39,
+      "Operations": 17632464,
+      "Errors": 0
+    },
+    {
+      "Minutes": 92.12,
+      "WorkingSetBytes": 461737984,
+      "PrivateBytes": 445079552,
+      "GcHeapBytes": 338028744,
+      "Handles": 884,
+      "Threads": 39,
+      "Operations": 17861645,
+      "Errors": 0
+    },
+    {
+      "Minutes": 93.12,
+      "WorkingSetBytes": 513953792,
+      "PrivateBytes": 504045568,
+      "GcHeapBytes": 352510680,
+      "Handles": 875,
+      "Threads": 39,
+      "Operations": 18118132,
+      "Errors": 0
+    },
+    {
+      "Minutes": 94.12,
+      "WorkingSetBytes": 469577728,
+      "PrivateBytes": 470228992,
+      "GcHeapBytes": 347486496,
+      "Handles": 886,
+      "Threads": 39,
+      "Operations": 18402663,
+      "Errors": 0
+    },
+    {
+      "Minutes": 95.12,
+      "WorkingSetBytes": 465641472,
+      "PrivateBytes": 452603904,
+      "GcHeapBytes": 347755280,
+      "Handles": 902,
+      "Threads": 39,
+      "Operations": 18671504,
+      "Errors": 0
+    },
+    {
+      "Minutes": 96.12,
+      "WorkingSetBytes": 455417856,
+      "PrivateBytes": 435609600,
+      "GcHeapBytes": 353485720,
+      "Handles": 885,
+      "Threads": 39,
+      "Operations": 18835183,
+      "Errors": 0
+    },
+    {
+      "Minutes": 97.12,
+      "WorkingSetBytes": 392769536,
+      "PrivateBytes": 354242560,
+      "GcHeapBytes": 266020544,
+      "Handles": 891,
+      "Threads": 39,
+      "Operations": 19012701,
+      "Errors": 0
+    },
+    {
+      "Minutes": 98.12,
+      "WorkingSetBytes": 438530048,
+      "PrivateBytes": 427880448,
+      "GcHeapBytes": 343696928,
+      "Handles": 889,
+      "Threads": 39,
+      "Operations": 19170345,
+      "Errors": 0
+    },
+    {
+      "Minutes": 99.12,
+      "WorkingSetBytes": 518815744,
+      "PrivateBytes": 522280960,
+      "GcHeapBytes": 368112464,
+      "Handles": 896,
+      "Threads": 39,
+      "Operations": 19369626,
+      "Errors": 0
+    },
+    {
+      "Minutes": 100.12,
+      "WorkingSetBytes": 497229824,
+      "PrivateBytes": 485937152,
+      "GcHeapBytes": 355322520,
+      "Handles": 909,
+      "Threads": 39,
+      "Operations": 19564614,
+      "Errors": 0
+    },
+    {
+      "Minutes": 101.12,
+      "WorkingSetBytes": 520671232,
+      "PrivateBytes": 536317952,
+      "GcHeapBytes": 413270344,
+      "Handles": 916,
+      "Threads": 39,
+      "Operations": 19749089,
+      "Errors": 0
+    },
+    {
+      "Minutes": 102.12,
+      "WorkingSetBytes": 521191424,
+      "PrivateBytes": 536612864,
+      "GcHeapBytes": 400697936,
+      "Handles": 873,
+      "Threads": 39,
+      "Operations": 19941706,
+      "Errors": 0
+    },
+    {
+      "Minutes": 103.12,
+      "WorkingSetBytes": 463167488,
+      "PrivateBytes": 457994240,
+      "GcHeapBytes": 381159816,
+      "Handles": 883,
+      "Threads": 39,
+      "Operations": 20075139,
+      "Errors": 0
+    },
+    {
+      "Minutes": 104.12,
+      "WorkingSetBytes": 484868096,
+      "PrivateBytes": 478253056,
+      "GcHeapBytes": 377742560,
+      "Handles": 884,
+      "Threads": 39,
+      "Operations": 20290358,
+      "Errors": 0
+    },
+    {
+      "Minutes": 105.12,
+      "WorkingSetBytes": 470044672,
+      "PrivateBytes": 450637824,
+      "GcHeapBytes": 346342064,
+      "Handles": 884,
+      "Threads": 39,
+      "Operations": 20482649,
+      "Errors": 0
+    },
+    {
+      "Minutes": 106.12,
+      "WorkingSetBytes": 505528320,
+      "PrivateBytes": 500027392,
+      "GcHeapBytes": 361914936,
+      "Handles": 859,
+      "Threads": 39,
+      "Operations": 20623985,
+      "Errors": 0
+    },
+    {
+      "Minutes": 107.12,
+      "WorkingSetBytes": 507899904,
+      "PrivateBytes": 504541184,
+      "GcHeapBytes": 349910696,
+      "Handles": 858,
+      "Threads": 39,
+      "Operations": 20823313,
+      "Errors": 0
+    },
+    {
+      "Minutes": 108.13,
+      "WorkingSetBytes": 460054528,
+      "PrivateBytes": 451203072,
+      "GcHeapBytes": 371294864,
+      "Handles": 891,
+      "Threads": 39,
+      "Operations": 21074871,
+      "Errors": 0
+    },
+    {
+      "Minutes": 109.13,
+      "WorkingSetBytes": 433635328,
+      "PrivateBytes": 434614272,
+      "GcHeapBytes": 331261608,
+      "Handles": 876,
+      "Threads": 39,
+      "Operations": 21320963,
+      "Errors": 0
+    },
+    {
+      "Minutes": 110.13,
+      "WorkingSetBytes": 443248640,
+      "PrivateBytes": 428797952,
+      "GcHeapBytes": 321994688,
+      "Handles": 880,
+      "Threads": 39,
+      "Operations": 21581176,
+      "Errors": 0
+    },
+    {
+      "Minutes": 111.13,
+      "WorkingSetBytes": 458838016,
+      "PrivateBytes": 434225152,
+      "GcHeapBytes": 326052664,
+      "Handles": 877,
+      "Threads": 39,
+      "Operations": 21806035,
+      "Errors": 0
+    },
+    {
+      "Minutes": 112.13,
+      "WorkingSetBytes": 471289856,
+      "PrivateBytes": 471044096,
+      "GcHeapBytes": 380834840,
+      "Handles": 883,
+      "Threads": 40,
+      "Operations": 21967182,
+      "Errors": 0
+    },
+    {
+      "Minutes": 113.13,
+      "WorkingSetBytes": 446930944,
+      "PrivateBytes": 435720192,
+      "GcHeapBytes": 338663592,
+      "Handles": 882,
+      "Threads": 40,
+      "Operations": 22224087,
+      "Errors": 0
+    },
+    {
+      "Minutes": 114.13,
+      "WorkingSetBytes": 414990336,
+      "PrivateBytes": 387862528,
+      "GcHeapBytes": 305435160,
+      "Handles": 863,
+      "Threads": 38,
+      "Operations": 22522589,
+      "Errors": 0
+    },
+    {
+      "Minutes": 115.13,
+      "WorkingSetBytes": 458792960,
+      "PrivateBytes": 431165440,
+      "GcHeapBytes": 333715064,
+      "Handles": 860,
+      "Threads": 38,
+      "Operations": 22801414,
+      "Errors": 0
+    },
+    {
+      "Minutes": 116.13,
+      "WorkingSetBytes": 471019520,
+      "PrivateBytes": 459104256,
+      "GcHeapBytes": 335063600,
+      "Handles": 851,
+      "Threads": 38,
+      "Operations": 23073916,
+      "Errors": 0
+    },
+    {
+      "Minutes": 117.13,
+      "WorkingSetBytes": 502509568,
+      "PrivateBytes": 478679040,
+      "GcHeapBytes": 327600464,
+      "Handles": 846,
+      "Threads": 39,
+      "Operations": 23253432,
+      "Errors": 0
+    },
+    {
+      "Minutes": 118.13,
+      "WorkingSetBytes": 511397888,
+      "PrivateBytes": 505528320,
+      "GcHeapBytes": 384381120,
+      "Handles": 869,
+      "Threads": 40,
+      "Operations": 23477377,
+      "Errors": 0
+    },
+    {
+      "Minutes": 119.13,
+      "WorkingSetBytes": 527802368,
+      "PrivateBytes": 504197120,
+      "GcHeapBytes": 369610672,
+      "Handles": 876,
+      "Threads": 39,
+      "Operations": 23682993,
+      "Errors": 0
+    },
+    {
+      "Minutes": 120.04,
+      "WorkingSetBytes": 496136192,
+      "PrivateBytes": 487960576,
+      "GcHeapBytes": 327302448,
+      "Handles": 875,
+      "Threads": 40,
+      "Operations": 23932221,
+      "Errors": 0
+    }
+  ],
+  "WorkingSetGrowthPercent": 5.9,
+  "HandleGrowth": -79
+}

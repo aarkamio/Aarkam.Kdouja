@@ -1,0 +1,123 @@
+{
+  "Striping": [
+    {
+      "Layout": "first drive",
+      "Volumes": 1,
+      "FillMegabytesPerSecond": 275.63116474906735,
+      "Reads": 1006339,
+      "ReadsPerSecond": 100629.76109792605,
+      "P50Microseconds": 253.2,
+      "P99Microseconds": 1158,
+      "ReadShare": {
+        "v1": 1
+      },
+      "Correct": true
+    },
+    {
+      "Layout": "first drive, 2 folders",
+      "Volumes": 2,
+      "FillMegabytesPerSecond": 636.2855439497307,
+      "Reads": 895765,
+      "ReadsPerSecond": 89572.92335317051,
+      "P50Microseconds": 291.5,
+      "P99Microseconds": 1186.2,
+      "ReadShare": {
+        "v1": 0.49992129632213805,
+        "v2": 0.5000787036778619
+      },
+      "Correct": true
+    },
+    {
+      "Layout": "both drives",
+      "Volumes": 2,
+      "FillMegabytesPerSecond": 103.58273092784864,
+      "Reads": 3473,
+      "ReadsPerSecond": 340.48111991995034,
+      "P50Microseconds": 1314.9,
+      "P99Microseconds": 642860.7,
+      "ReadShare": {
+        "v1": 0.4972646127267492,
+        "v2": 0.5027353872732508
+      },
+      "Correct": true
+    },
+    {
+      "Layout": "second drive",
+      "Volumes": 1,
+      "FillMegabytesPerSecond": 55.50343240624651,
+      "Reads": 1708,
+      "ReadsPerSecond": 167.14508849344048,
+      "P50Microseconds": 145208.5,
+      "P99Microseconds": 709807.3,
+      "ReadShare": {
+        "v2": 1
+      },
+      "Correct": true
+    }
+  ],
+  "Drains": [
+    {
+      "Case": "first drive to itself, no limit",
+      "Megabytes": 2048.00390625,
+      "Segments": 9,
+      "Seconds": 7.469882,
+      "MegabytesPerSecond": 274.16817377436485,
+      "LongestPauseMilliseconds": 67.6607,
+      "Before": {
+        "ReadsPerSecond": 8026.251383743862,
+        "P50Microseconds": 813,
+        "P99Microseconds": 5025.4,
+        "WritesPerSecond": 2005.6886789733724
+      },
+      "During": {
+        "ReadsPerSecond": 5275.646438944675,
+        "P50Microseconds": 892.6,
+        "P99Microseconds": 8365.7,
+        "WritesPerSecond": 922.0875242748706
+      },
+      "Correct": true
+    },
+    {
+      "Case": "first drive to itself, 64 MB/s",
+      "Megabytes": 2048.00390625,
+      "Segments": 9,
+      "Seconds": 36.6698012,
+      "MegabytesPerSecond": 55.84987753492375,
+      "LongestPauseMilliseconds": 84.9153,
+      "Before": {
+        "ReadsPerSecond": 11320.232404371262,
+        "P50Microseconds": 607.1,
+        "P99Microseconds": 1610.4,
+        "WritesPerSecond": 2820.9579142659795
+      },
+      "During": {
+        "ReadsPerSecond": 10364.680110569023,
+        "P50Microseconds": 610.4,
+        "P99Microseconds": 3599.8,
+        "WritesPerSecond": 2500.92600174223
+      },
+      "Correct": true
+    },
+    {
+      "Case": "first drive to second, no limit",
+      "Megabytes": 2048.00390625,
+      "Segments": 9,
+      "Seconds": 68.4497614,
+      "MegabytesPerSecond": 29.919810739471767,
+      "LongestPauseMilliseconds": 1754.2077,
+      "Before": {
+        "ReadsPerSecond": 10937.632989095116,
+        "P50Microseconds": 644.8,
+        "P99Microseconds": 1596.8,
+        "WritesPerSecond": 2729.434823749568
+      },
+      "During": {
+        "ReadsPerSecond": 1331.6471442008071,
+        "P50Microseconds": 297,
+        "P99Microseconds": 166219.6,
+        "WritesPerSecond": 272.111767373745
+      },
+      "Correct": true
+    }
+  ]
+}

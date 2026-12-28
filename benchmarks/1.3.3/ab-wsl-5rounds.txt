@@ -1,0 +1,50 @@
+== base132 round 1
+Kdouja vs RocksDB (wsl-base132-1); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       17,602  rocksdb       44,496 ops/s       ratio   0.40   p99     190.9 /     104.4 us
+  batch-synced       kdouja       81,455  rocksdb       85,458 entries/s   ratio   0.95   p99  65,142.0 /  29,957.3 us
+  batch-nosync       kdouja      211,045  rocksdb      249,534 entries/s   ratio   0.85   p99  10,707.7 /  10,331.4 us
+== cur133 round 1
+Kdouja vs RocksDB (wsl-cur133-1); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       21,249  rocksdb       53,320 ops/s       ratio   0.40   p99     133.7 /      66.5 us
+  batch-synced       kdouja       86,913  rocksdb       94,800 entries/s   ratio   0.92   p99  75,149.1 /  35,153.2 us
+  batch-nosync       kdouja      228,206  rocksdb      284,964 entries/s   ratio   0.80   p99   9,891.1 /   8,911.7 us
+== base132 round 2
+Kdouja vs RocksDB (wsl-base132-2); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       20,256  rocksdb       53,568 ops/s       ratio   0.38   p99     144.9 /      64.9 us
+  batch-synced       kdouja       97,871  rocksdb       89,188 entries/s   ratio   1.10   p99  30,812.0 /  30,607.1 us
+  batch-nosync       kdouja      175,491  rocksdb      265,050 entries/s   ratio   0.66   p99  17,060.5 /   9,364.0 us
+== cur133 round 2
+Kdouja vs RocksDB (wsl-cur133-2); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       21,854  rocksdb       51,896 ops/s       ratio   0.42   p99     130.2 /      67.4 us
+  batch-synced       kdouja       92,021  rocksdb       97,589 entries/s   ratio   0.94   p99  24,147.6 /  11,966.9 us
+  batch-nosync       kdouja      213,164  rocksdb      338,368 entries/s   ratio   0.63   p99  17,122.0 /   6,464.1 us
+== base132 round 3
+Kdouja vs RocksDB (wsl-base132-3); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       22,086  rocksdb       49,205 ops/s       ratio   0.45   p99     124.6 /      87.3 us
+  batch-synced       kdouja       98,290  rocksdb       92,460 entries/s   ratio   1.06   p99  31,565.5 /  33,931.6 us
+  batch-nosync       kdouja      226,857  rocksdb      359,215 entries/s   ratio   0.63   p99  15,191.0 /   6,376.9 us
+== cur133 round 3
+Kdouja vs RocksDB (wsl-cur133-3); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       21,592  rocksdb       53,735 ops/s       ratio   0.40   p99     130.9 /      65.0 us
+  batch-synced       kdouja       95,417  rocksdb       96,062 entries/s   ratio   0.99   p99  85,025.3 /  16,144.5 us
+  batch-nosync       kdouja      225,012  rocksdb      385,914 entries/s   ratio   0.58   p99   6,579.2 /   5,197.7 us
+== base132 round 4
+Kdouja vs RocksDB (wsl-base132-4); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       23,820  rocksdb       72,071 ops/s       ratio   0.33   p99     118.5 /      40.7 us
+  batch-synced       kdouja       80,686  rocksdb       86,180 entries/s   ratio   0.94   p99  52,899.3 /  78,864.2 us
+  batch-nosync       kdouja      223,930  rocksdb      391,230 entries/s   ratio   0.57   p99   7,794.9 /   4,829.6 us
+== cur133 round 4
+Kdouja vs RocksDB (wsl-cur133-4); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       21,978  rocksdb       55,580 ops/s       ratio   0.40   p99     140.2 /      61.8 us
+  batch-synced       kdouja       94,547  rocksdb       91,414 entries/s   ratio   1.03   p99  21,953.1 /  36,168.8 us
+  batch-nosync       kdouja      194,835  rocksdb      327,361 entries/s   ratio   0.59   p99  11,801.0 /   8,847.3 us
+== base132 round 5
+Kdouja vs RocksDB (wsl-base132-5); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       19,348  rocksdb       50,719 ops/s       ratio   0.38   p99     153.0 /      69.6 us
+  batch-synced       kdouja       87,943  rocksdb       88,187 entries/s   ratio   1.00   p99  66,882.8 /  75,614.6 us
+  batch-nosync       kdouja      212,621  rocksdb      351,964 entries/s   ratio   0.60   p99   7,314.2 /   8,343.4 us
+== cur133 round 5
+Kdouja vs RocksDB (wsl-cur133-5); ratio = Kdouja / RocksDB, above 1 Kdouja is faster
+  fill-random-1      kdouja       20,003  rocksdb       49,362 ops/s       ratio   0.41   p99     158.8 /      70.4 us
+  batch-synced       kdouja       88,864  rocksdb       87,518 entries/s   ratio   1.01   p99  26,769.5 /  69,542.8 us
+  batch-nosync       kdouja      216,031  rocksdb      350,809 entries/s   ratio   0.62   p99   9,534.8 /   5,486.2 us

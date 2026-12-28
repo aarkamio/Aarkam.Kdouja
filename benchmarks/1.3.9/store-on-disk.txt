@@ -1,0 +1,4 @@
+timeseries --telemetry (the same hour of telemetry), one more run of the 1.3.9 tool with the live-data line, Windows, on AC.
+in the engine: 1,880,907 block bytes; SSTables on disk after a flush and a compaction 5,462,782 bytes, 4.22 B/point, 3.8x of 16 bytes a point
+after sealing every series, a flush and a compaction: SSTables 6,113,809 bytes, 4.72 B/point, 3.4x of 16 bytes a point
+  live in the store: 1,588 block keys of 2,078,539 bytes (keys and values); 4 SSTable files

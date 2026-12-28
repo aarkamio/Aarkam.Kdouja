@@ -1,0 +1,134 @@
+start=2026-12-21T23:31:24.1555100+03:00
+round 1 battery=2 start=2026-12-21T23:31:24.3162689+03:00
+telemetry: 397 series, 1,295,014 points, 3,262 points in the longest, blocks of 1,024
+compression as recorded (ms)                all       397 series  1,295,014 points    2,010,767 bytes   1.55 B/point   10.3x
+compression as recorded (ms)                disk       44 series    143,528 points      211,692 bytes   1.47 B/point   10.8x
+compression as recorded (ms)                load        3 series      9,786 points       22,212 bytes   2.27 B/point    7.0x
+compression as recorded (ms)                meminfo    53 series    172,886 points      296,154 bytes   1.71 B/point    9.3x
+compression as recorded (ms)                net        32 series    104,384 points      149,877 bytes   1.44 B/point   11.1x
+compression as recorded (ms)                stat       90 series    293,580 points      449,763 bytes   1.53 B/point   10.4x
+compression as recorded (ms)                vmstat    175 series    570,850 points      881,069 bytes   1.54 B/point   10.4x
+compression rounded to 1 s                  all       397 series  1,228,318 points    1,275,475 bytes   1.04 B/point   15.4x
+compression rounded to 1 s                  disk       44 series    136,136 points      128,161 bytes   0.94 B/point   17.0x
+compression rounded to 1 s                  load        3 series      9,282 points       16,629 bytes   1.79 B/point    8.9x
+compression rounded to 1 s                  meminfo    53 series    163,982 points      193,802 bytes   1.18 B/point   13.5x
+compression rounded to 1 s                  net        32 series     99,008 points       89,366 bytes   0.90 B/point   17.7x
+compression rounded to 1 s                  stat       90 series    278,460 points      290,440 bytes   1.04 B/point   15.3x
+compression rounded to 1 s                  vmstat    175 series    541,450 points      557,077 bytes   1.03 B/point   15.6x
+compression as recorded (ms), Gorilla only  all       397 series  1,295,014 points    2,273,553 bytes   1.76 B/point    9.1x
+compression as recorded (ms), Gorilla only  disk       44 series    143,528 points      222,895 bytes   1.55 B/point   10.3x
+compression as recorded (ms), Gorilla only  load        3 series      9,786 points       22,961 bytes   2.35 B/point    6.8x
+compression as recorded (ms), Gorilla only  meminfo    53 series    172,886 points      323,178 bytes   1.87 B/point    8.6x
+compression as recorded (ms), Gorilla only  net        32 series    104,384 points      158,150 bytes   1.52 B/point   10.6x
+compression as recorded (ms), Gorilla only  stat       90 series    293,580 points      555,662 bytes   1.89 B/point    8.5x
+compression as recorded (ms), Gorilla only  vmstat    175 series    570,850 points      990,707 bytes   1.74 B/point    9.2x
+compression rounded to 1 s, Gorilla only    all       397 series  1,228,318 points    1,406,272 bytes   1.14 B/point   14.0x
+compression rounded to 1 s, Gorilla only    disk       44 series    136,136 points      128,263 bytes   0.94 B/point   17.0x
+compression rounded to 1 s, Gorilla only    load        3 series      9,282 points       16,629 bytes   1.79 B/point    8.9x
+compression rounded to 1 s, Gorilla only    meminfo    53 series    163,982 points      204,102 bytes   1.24 B/point   12.9x
+compression rounded to 1 s, Gorilla only    net        32 series     99,008 points       89,566 bytes   0.90 B/point   17.7x
+compression rounded to 1 s, Gorilla only    stat       90 series    278,460 points      358,854 bytes   1.29 B/point   12.4x
+compression rounded to 1 s, Gorilla only    vmstat    175 series    541,450 points      608,858 bytes   1.12 B/point   14.2x
+ingest of every point, 100 a call, one caller: 101,523 points/s
+in the engine: 1,880,907 block bytes; SSTables on disk after a flush and a compaction 5,462,782 bytes, 4.22 B/point, 3.8x of 16 bytes a point
+after sealing every series, a flush and a compaction: SSTables 6,113,809 bytes, 4.72 B/point, 3.4x of 16 bytes a point
+read every point back: 2,665,839 points/s, every one as written
+range, a tenth of a series          5,109/s  p50      154 µs  p99      768 µs
+aggregate, 1-minute buckets         1,409/s  p50      646 µs  p99    1,456 µs
+aggregate, whole series            15,990/s  p50       50 µs  p99      528 µs
+  whole-series aggregates answered 639,616 blocks from their headers
+append, one point a call fsync=off writers=1       26,901/s  p50       27 µs  p99       66 µs
+append, one point a call fsync=off writers=8       42,854/s  p50      103 µs  p99    1,503 µs
+append, one point a call fsync=on  writers=1        3,132/s  p50      244 µs  p99      694 µs
+append, one point a call fsync=on  writers=8       10,037/s  p50      553 µs  p99    1,724 µs
+Wrote results\round1.json
+round 1 exit=0 battery=2 end=2026-12-21T23:32:56.1234870+03:00
+round 2 battery=2 start=2026-12-21T23:32:56.1448917+03:00
+telemetry: 397 series, 1,295,014 points, 3,262 points in the longest, blocks of 1,024
+compression as recorded (ms)                all       397 series  1,295,014 points    2,010,767 bytes   1.55 B/point   10.3x
+compression as recorded (ms)                disk       44 series    143,528 points      211,692 bytes   1.47 B/point   10.8x
+compression as recorded (ms)                load        3 series      9,786 points       22,212 bytes   2.27 B/point    7.0x
+compression as recorded (ms)                meminfo    53 series    172,886 points      296,154 bytes   1.71 B/point    9.3x
+compression as recorded (ms)                net        32 series    104,384 points      149,877 bytes   1.44 B/point   11.1x
+compression as recorded (ms)                stat       90 series    293,580 points      449,763 bytes   1.53 B/point   10.4x
+compression as recorded (ms)                vmstat    175 series    570,850 points      881,069 bytes   1.54 B/point   10.4x
+compression rounded to 1 s                  all       397 series  1,228,318 points    1,275,475 bytes   1.04 B/point   15.4x
+compression rounded to 1 s                  disk       44 series    136,136 points      128,161 bytes   0.94 B/point   17.0x
+compression rounded to 1 s                  load        3 series      9,282 points       16,629 bytes   1.79 B/point    8.9x
+compression rounded to 1 s                  meminfo    53 series    163,982 points      193,802 bytes   1.18 B/point   13.5x
+compression rounded to 1 s                  net        32 series     99,008 points       89,366 bytes   0.90 B/point   17.7x
+compression rounded to 1 s                  stat       90 series    278,460 points      290,440 bytes   1.04 B/point   15.3x
+compression rounded to 1 s                  vmstat    175 series    541,450 points      557,077 bytes   1.03 B/point   15.6x
+compression as recorded (ms), Gorilla only  all       397 series  1,295,014 points    2,273,553 bytes   1.76 B/point    9.1x
+compression as recorded (ms), Gorilla only  disk       44 series    143,528 points      222,895 bytes   1.55 B/point   10.3x
+compression as recorded (ms), Gorilla only  load        3 series      9,786 points       22,961 bytes   2.35 B/point    6.8x
+compression as recorded (ms), Gorilla only  meminfo    53 series    172,886 points      323,178 bytes   1.87 B/point    8.6x
+compression as recorded (ms), Gorilla only  net        32 series    104,384 points      158,150 bytes   1.52 B/point   10.6x
+compression as recorded (ms), Gorilla only  stat       90 series    293,580 points      555,662 bytes   1.89 B/point    8.5x
+compression as recorded (ms), Gorilla only  vmstat    175 series    570,850 points      990,707 bytes   1.74 B/point    9.2x
+compression rounded to 1 s, Gorilla only    all       397 series  1,228,318 points    1,406,272 bytes   1.14 B/point   14.0x
+compression rounded to 1 s, Gorilla only    disk       44 series    136,136 points      128,263 bytes   0.94 B/point   17.0x
+compression rounded to 1 s, Gorilla only    load        3 series      9,282 points       16,629 bytes   1.79 B/point    8.9x
+compression rounded to 1 s, Gorilla only    meminfo    53 series    163,982 points      204,102 bytes   1.24 B/point   12.9x
+compression rounded to 1 s, Gorilla only    net        32 series     99,008 points       89,566 bytes   0.90 B/point   17.7x
+compression rounded to 1 s, Gorilla only    stat       90 series    278,460 points      358,854 bytes   1.29 B/point   12.4x
+compression rounded to 1 s, Gorilla only    vmstat    175 series    541,450 points      608,858 bytes   1.12 B/point   14.2x
+ingest of every point, 100 a call, one caller: 115,280 points/s
+in the engine: 1,880,907 block bytes; SSTables on disk after a flush and a compaction 5,462,782 bytes, 4.22 B/point, 3.8x of 16 bytes a point
+after sealing every series, a flush and a compaction: SSTables 6,113,809 bytes, 4.72 B/point, 3.4x of 16 bytes a point
+read every point back: 2,497,237 points/s, every one as written
+range, a tenth of a series          5,430/s  p50      151 µs  p99      746 µs
+aggregate, 1-minute buckets         1,414/s  p50      635 µs  p99    1,448 µs
+aggregate, whole series            16,636/s  p50       50 µs  p99      518 µs
+  whole-series aggregates answered 665,460 blocks from their headers
+append, one point a call fsync=off writers=1       24,555/s  p50       28 µs  p99       86 µs
+append, one point a call fsync=off writers=8       44,124/s  p50      101 µs  p99    1,506 µs
+append, one point a call fsync=on  writers=1        2,715/s  p50      237 µs  p99      680 µs
+append, one point a call fsync=on  writers=8        9,521/s  p50      568 µs  p99    1,780 µs
+Wrote results\round2.json
+round 2 exit=0 battery=2 end=2026-12-21T23:34:26.0380343+03:00
+round 3 battery=2 start=2026-12-21T23:34:26.0611728+03:00
+telemetry: 397 series, 1,295,014 points, 3,262 points in the longest, blocks of 1,024
+compression as recorded (ms)                all       397 series  1,295,014 points    2,010,767 bytes   1.55 B/point   10.3x
+compression as recorded (ms)                disk       44 series    143,528 points      211,692 bytes   1.47 B/point   10.8x
+compression as recorded (ms)                load        3 series      9,786 points       22,212 bytes   2.27 B/point    7.0x
+compression as recorded (ms)                meminfo    53 series    172,886 points      296,154 bytes   1.71 B/point    9.3x
+compression as recorded (ms)                net        32 series    104,384 points      149,877 bytes   1.44 B/point   11.1x
+compression as recorded (ms)                stat       90 series    293,580 points      449,763 bytes   1.53 B/point   10.4x
+compression as recorded (ms)                vmstat    175 series    570,850 points      881,069 bytes   1.54 B/point   10.4x
+compression rounded to 1 s                  all       397 series  1,228,318 points    1,275,475 bytes   1.04 B/point   15.4x
+compression rounded to 1 s                  disk       44 series    136,136 points      128,161 bytes   0.94 B/point   17.0x
+compression rounded to 1 s                  load        3 series      9,282 points       16,629 bytes   1.79 B/point    8.9x
+compression rounded to 1 s                  meminfo    53 series    163,982 points      193,802 bytes   1.18 B/point   13.5x
+compression rounded to 1 s                  net        32 series     99,008 points       89,366 bytes   0.90 B/point   17.7x
+compression rounded to 1 s                  stat       90 series    278,460 points      290,440 bytes   1.04 B/point   15.3x
+compression rounded to 1 s                  vmstat    175 series    541,450 points      557,077 bytes   1.03 B/point   15.6x
+compression as recorded (ms), Gorilla only  all       397 series  1,295,014 points    2,273,553 bytes   1.76 B/point    9.1x
+compression as recorded (ms), Gorilla only  disk       44 series    143,528 points      222,895 bytes   1.55 B/point   10.3x
+compression as recorded (ms), Gorilla only  load        3 series      9,786 points       22,961 bytes   2.35 B/point    6.8x
+compression as recorded (ms), Gorilla only  meminfo    53 series    172,886 points      323,178 bytes   1.87 B/point    8.6x
+compression as recorded (ms), Gorilla only  net        32 series    104,384 points      158,150 bytes   1.52 B/point   10.6x
+compression as recorded (ms), Gorilla only  stat       90 series    293,580 points      555,662 bytes   1.89 B/point    8.5x
+compression as recorded (ms), Gorilla only  vmstat    175 series    570,850 points      990,707 bytes   1.74 B/point    9.2x
+compression rounded to 1 s, Gorilla only    all       397 series  1,228,318 points    1,406,272 bytes   1.14 B/point   14.0x
+compression rounded to 1 s, Gorilla only    disk       44 series    136,136 points      128,263 bytes   0.94 B/point   17.0x
+compression rounded to 1 s, Gorilla only    load        3 series      9,282 points       16,629 bytes   1.79 B/point    8.9x
+compression rounded to 1 s, Gorilla only    meminfo    53 series    163,982 points      204,102 bytes   1.24 B/point   12.9x
+compression rounded to 1 s, Gorilla only    net        32 series     99,008 points       89,566 bytes   0.90 B/point   17.7x
+compression rounded to 1 s, Gorilla only    stat       90 series    278,460 points      358,854 bytes   1.29 B/point   12.4x
+compression rounded to 1 s, Gorilla only    vmstat    175 series    541,450 points      608,858 bytes   1.12 B/point   14.2x
+ingest of every point, 100 a call, one caller: 115,201 points/s
+in the engine: 1,880,907 block bytes; SSTables on disk after a flush and a compaction 5,462,782 bytes, 4.22 B/point, 3.8x of 16 bytes a point
+after sealing every series, a flush and a compaction: SSTables 6,113,809 bytes, 4.72 B/point, 3.4x of 16 bytes a point
+read every point back: 2,440,159 points/s, every one as written
+range, a tenth of a series          5,807/s  p50      145 µs  p99      710 µs
+aggregate, 1-minute buckets         1,345/s  p50      639 µs  p99    1,827 µs
+aggregate, whole series            16,380/s  p50       50 µs  p99      504 µs
+  whole-series aggregates answered 655,204 blocks from their headers
+append, one point a call fsync=off writers=1       26,575/s  p50       27 µs  p99       72 µs
+append, one point a call fsync=off writers=8       43,567/s  p50      101 µs  p99    1,553 µs
+append, one point a call fsync=on  writers=1        2,821/s  p50      233 µs  p99      666 µs
+append, one point a call fsync=on  writers=8       11,024/s  p50      550 µs  p99    1,581 µs
+Wrote results\round3.json
+round 3 exit=0 battery=2 end=2026-12-21T23:35:55.5816548+03:00
+DONE

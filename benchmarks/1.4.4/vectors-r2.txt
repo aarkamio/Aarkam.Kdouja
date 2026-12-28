@@ -1,0 +1,28 @@
+garbage collector: server, 8 logical processors
+kernels: 256-bit vectors for exact distances, hardware population count, AVX2 gathers for product-quantization codes
+  1,000,000 vectors written, 20 s
+  2,000,000 vectors written, 46 s
+  3,000,000 vectors written, 66 s
+  4,000,000 vectors written, 89 s
+  5,000,000 vectors written, 109 s
+  6,000,000 vectors written, 126 s
+  7,000,000 vectors written, 139 s
+  8,000,000 vectors written, 152 s
+  9,000,000 vectors written, 165 s
+  10,000,000 vectors written, 177 s
+loaded 10,000,000 vectors of 128 components in 177.7 s (56,290/s); store 5.56 GB
+exact answers for 100 queries, apart from the engine: 62.1 s
+index built by the first search: 82.2 s; 676 MB in memory (16 bytes of PQ code and 16 of binary code a vector, trained on 65,536)
+pq           10 candidates, 1 thread: recall@10 0.507, mean 35.7 ms, p50 33.1, p95 50.4, p99 66.8
+pq           50 candidates, 1 thread: recall@10 0.933, mean 35.8 ms, p50 34.0, p95 47.9, p99 54.9
+pq          100 candidates, 1 thread: recall@10 0.987, mean 36.8 ms, p50 33.3, p95 47.1, p99 80.4
+pq          100 candidates, 8 threads: 25 queries/s, p50 287.9 ms, p99 629.7
+pq          200 candidates, 1 thread: recall@10 0.999, mean 36.5 ms, p50 36.3, p95 41.4, p99 43.2
+pq          200 candidates, 8 threads: 25 queries/s, p50 289.6 ms, p99 562.3
+pq          500 candidates, 1 thread: recall@10 1.000, mean 58.1 ms, p50 46.9, p95 107.9, p99 192.7
+hybrid      200 candidates, 1 thread: recall@10 0.999, mean 48.0 ms, p50 43.7, p95 83.1, p99 99.0
+binary      500 candidates, 1 thread: recall@10 0.996, mean 33.5 ms, p50 31.9, p95 46.3, p99 54.2
+binary     2000 candidates, 1 thread: recall@10 1.000, mean 86.5 ms, p50 82.2, p95 135.2, p99 213.7
+exact search (every vector read from the store): 14.3 s a query, recall@10 1.000
+close (index saved): 3.1 s; first search after reopening: 4.0 s (index read from its file)
+Wrote benchmarks/results/1.4.4/vectors-r2.json

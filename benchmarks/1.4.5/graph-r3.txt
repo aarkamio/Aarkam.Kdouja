@@ -1,0 +1,27 @@
+garbage collector: server, 8 logical processors
+kernels: 256-bit vectors for exact distances, hardware population count, AVX2 gathers for product-quantization codes
+  1,000,000 vectors written, 19 s
+  2,000,000 vectors written, 40 s
+  3,000,000 vectors written, 59 s
+  4,000,000 vectors written, 79 s
+  5,000,000 vectors written, 99 s
+  6,000,000 vectors written, 119 s
+  7,000,000 vectors written, 139 s
+  8,000,000 vectors written, 159 s
+  9,000,000 vectors written, 182 s
+  10,000,000 vectors written, 198 s
+loaded 10,000,000 vectors of 128 components in 198.2 s (50,458/s); store 5.56 GB
+exact answers for 100 queries, apart from the engine: 70.8 s
+index built by the first search: 84.0 s; 677 MB in memory (16 bytes of PQ code and 16 of binary code a vector, trained on 65,536)
+pq          100 candidates, 1 thread: recall@10 0.987, mean 37.6 ms, p50 35.9, p95 46.5, p99 58.0
+graph built: 2480.7 s (2472.9 s in the build); 10,000,000 nodes, degree 29.0 of 32, 652 bytes a node, 6.83 GB of pages, 596 MB in memory (100,000 nodes cached)
+graph        20 list, 1 thread: recall@10 0.517, mean 9.5 ms, p50 7.4, p95 13.2, p99 68.4, 31 pages a query
+graph        50 list, 1 thread: recall@10 0.744, mean 13.3 ms, p50 12.5, p95 19.9, p99 22.7, 63 pages a query
+graph       100 list, 1 thread: recall@10 0.854, mean 19.1 ms, p50 18.1, p95 29.0, p99 34.5, 119 pages a query
+graph       200 list, 1 thread: recall@10 0.959, mean 37.2 ms, p50 33.6, p95 65.2, p99 74.9, 232 pages a query
+graph       100 list, 8 threads: recall@10 0.854, 240 queries/s, p50 28.6 ms, p99 101.8
+graph after the searches: 0 nodes changed, 0 vectors not in it
+exact search (every vector read from the store): 20.4 s a query, recall@10 1.000
+first graph search after reopening: 19.8 s (graph read from its file)
+close (index saved): 4.9 s; first search after reopening: 5.0 s (index read from its file)
+Wrote benchmarks/results/1.4.5/graph-r3.json

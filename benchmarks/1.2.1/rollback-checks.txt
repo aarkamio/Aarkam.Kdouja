@@ -1,0 +1,29 @@
+== A: 1.2.1 writes with default options (manifest format 0); 1.2.0 opens it
+engine 1.2.1: wrote 20000 keys to a
+  -> exit 0
+engine 1.2.0: opened a, 20000 of 20000 keys read back
+  -> exit 0
+== B: 1.2.1 writes in manifest format 1; 1.2.0 must refuse it and change nothing; 1.2.1 opens it
+engine 1.2.1: wrote 20000 keys to b
+  -> exit 0
+engine 1.2.0: refused to open b: RecoveryFailedException: Manifest is corrupt and no intact copy reaches version 21: MANIFEST.log: invalid record at offset 0: table count 2147483647 exceeds the record; MANIFEST.bak: invalid record at offset 0: table count 2147483647 exceeds the record. Refusing to open; no files were changed.
+  -> exit 3
+  files before/after the refused open: 13/14, differences: 3
+    => \KDOUJA_META.json|45DF9FBB13B146B6D8C2F4C0D60B2F8A13F030E240591EE561077A9074F1C746
+    => \wal\wal_20261215_040352_803_000001.log|E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+    <= \KDOUJA_META.json|3BD384A342580F426F301BE3B402F53BB505DC016F2CAD2780E3FBF31257AFB6
+engine 1.2.1: opened b, 20000 of 20000 keys read back
+  -> exit 0
+== C: 1.2.0 writes; 1.2.1 opens it unchanged; 1.2.1 migrates it on request; then 1.2.0 refuses it
+engine 1.2.0: wrote 20000 keys to c
+  -> exit 0
+engine 1.2.1: opened c, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.2.0: opened c, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.2.1: opened c, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.2.1: opened c, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.2.0: refused to open c: RecoveryFailedException: Manifest is corrupt and no intact copy reaches version 21: MANIFEST.log: invalid record at offset 0: table count 2147483647 exceeds the record; MANIFEST.bak: invalid record at offset 0: table count 2147483647 exceeds the record. Refusing to open; no files were changed.
+  -> exit 3

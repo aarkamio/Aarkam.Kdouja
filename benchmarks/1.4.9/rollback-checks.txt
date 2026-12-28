@@ -1,0 +1,58 @@
+# Rollback checks for 1.4.9 against the real 1.4.8 build (commit ac68c8d), WSL 2.
+== A: 1.4.9 writes 20,000 keys (one in ten as JSON), 3,000 vectors and their graph, and compacts, in the format 1.4.8 has; 1.4.8 reads them all and the graph, writes the keys again and compacts; 1.4.9 reads them back
+engine 1.4.9: wrote 20000 keys, one in ten as JSON, to a
+engine 1.4.9: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.4.9: built the collection's graph, 3000 nodes
+engine 1.4.9: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+engine 1.4.9: graph built here, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+engine 1.4.8: opened a, 20000 of 20000 keys read back, with their types
+engine 1.4.8: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+engine 1.4.8: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+engine 1.4.8: wrote 20000 keys, one in ten as JSON, to a
+  -> exit 0
+engine 1.4.9: opened a, 20000 of 20000 keys read back, with their types
+engine 1.4.9: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.4.9: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+== B: 1.4.9 writes the same in format 5 with the page store erasure coded 4+2 over six volumes (the graph's pages on them); 1.4.8 refuses the store and changes no data file; 1.4.9 reads it all back; then with two of the six volumes gone, and with one replaced by an empty folder
+engine 1.4.9: wrote 20000 keys, one in ten as JSON, to b; 0 blob files
+engine 1.4.9: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.4.9: built the collection's graph, 3000 nodes
+engine 1.4.9: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+engine 1.4.9: graph built here, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+engine 1.4.8: refused to open b: RecoveryFailedException: Manifest is corrupt and no intact copy reaches version 23: MANIFEST.log: invalid record at offset 0: table count 2147483647 exceeds the record; MANIFEST.bak: invalid record at offset 0: table count 2147483647 exceeds the record. Refusing to open; no files were changed.
+  -> exit 3
+engine 1.4.8: refused to open b: RecoveryFailedException: Manifest is corrupt and no intact copy reaches version 23: MANIFEST.log: invalid record at offset 0: table count 2147483647 exceeds the record; MANIFEST.bak: invalid record at offset 0: table count 2147483647 exceeds the record. Refusing to open; no files were changed.
+  -> exit 3
+data files of b unchanged by 1.4.8 (sha256 of the listing of every non-empty file but KDOUJA_META.json: a53cd24fe991f1c7)
+as on every open, 1.4.8 created 2 empty WAL segment(s) and rewrote KDOUJA_META.json; its fields that changed:
+<   "engineVersion": "1.4.9"
+>   "engineVersion": "1.4.8"
+<   "updatedAtUtc": "2026-12-26T16:18:53.3999783Z"
+>   "updatedAtUtc": "2026-12-26T16:19:50.3878084Z"
+engine 1.4.9: opened b, 20000 of 20000 keys read back, with their types; 0 blob files
+engine 1.4.9: page store erasure coded 4+2, 45 stripes; volumes e0 Available, e1 Available, e2 Available, e3 Available, e4 Available, e5 Available; 2 more may be lost
+engine 1.4.9: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.4.9: 0 page read(s) decoded from the other volumes
+engine 1.4.9: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+removed vol-e1 and vol-e4
+engine 1.4.9: opened b, 20000 of 20000 keys read back, with their types; 0 blob files
+engine 1.4.9: page store erasure coded 4+2, 45 stripes; volumes e0 Available, e1 Missing, e2 Available, e3 Available, e4 Missing, e5 Available; 0 more may be lost
+engine 1.4.9: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.4.9: 25623 page read(s) decoded from the other volumes
+engine 1.4.9: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+vol-e4 replaced by an empty folder
+engine 1.4.9: opened b, 20000 of 20000 keys read back, with their types; 0 blob files
+engine 1.4.9: page store erasure coded 4+2, 45 stripes; volumes e0 Available, e1 Missing, e2 Available, e3 Available, e4 Replaced, e5 Available; 0 more may be lost
+engine 1.4.9: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+engine 1.4.9: 25623 page read(s) decoded from the other volumes
+engine 1.4.9: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+  -> exit 0
+== C: 1.4.9 opens b without erasure coding: refused
+engine 1.4.9: refused to open b: InvalidOperationException: The page store of this store is erasure coded; open it with EngineOptions.PageStoreErasureCoding and its volumes.
+  -> exit 3

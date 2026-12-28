@@ -1,0 +1,7 @@
+Cluster soak (1.4.9): 3 shards x 3 kdoujad processes on loopback (1 acknowledgement per write) and 1 replacement; 6 writers per shard; 30 s a phase.
+1 shard(s), 3 daemons: 1113 calls/s (1113 a shard, 1.00x one shard), 6677 reads checked, p50 5.13 ms, p99 15.16 ms.
+2 shard(s), 6 daemons: 1774 calls/s (887 a shard, 1.59x one shard), 10638 reads checked, p50 6.62 ms, p99 20.48 ms.
+3 shard(s), 9 daemons: 2053 calls/s (684 a shard, 1.84x one shard), 12312 reads checked, p50 8.64 ms, p99 20.91 ms.
+Leader s2a killed under load: s2b promoted to term 2 in 2116 ms; s2 took writes again 2.67 s after the kill; 72678 calls (0 not acknowledged), 0 redirects, 342 retries, p50 7.70 ms, p99 16.36 ms.
+Replacement s2a (empty drive, seeded from a backup of s2b): following and caught up to sequence 85511 in 1.8 s.
+Acknowledged writes: 265040; checked on every replica of their shard (795120 copies); lost: 0. Daemons started: 10.

@@ -1,0 +1,47 @@
+Rollback checks, 1.3.8 against the real 1.3.7 (v1.3.7 commit 8925fa5 as it is), WSL 2 (Ubuntu), .NET 10
+store write|check <dir> [--option ManifestFormatVersion=2] [--collections]; exit 5: collections refused
+
+== A: 1.3.8 writes 20,000 keys in format 2 and a hash, a list and a sorted set, and reopens it
+engine 1.3.8: wrote 20000 keys to a
+collections: run 1 written (a hash, a list and a sorted set)
+collections: after 1 run(s), hash of 501 fields, list of 400 values, sorted set of 500 members, all as written
+  -> exit 0
+engine 1.3.8: opened a, 20000 of 20000 keys read back
+collections: after 1 run(s), hash of 501 fields, list of 400 values, sorted set of 500 members, all as written
+  -> exit 0
+== A: 1.3.7 opens it (it sees the collections as plain keys), reads its keys, writes and compacts
+engine 1.3.7: opened a, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.3.7: wrote 20000 keys to a
+  -> exit 0
+engine 1.3.7: opened a, 20000 of 20000 keys read back
+  -> exit 0
+== A: 1.3.8 opens it again: the collections are as written; it writes a second run of them
+engine 1.3.8: opened a, 20000 of 20000 keys read back
+collections: after 1 run(s), hash of 501 fields, list of 400 values, sorted set of 500 members, all as written
+  -> exit 0
+engine 1.3.8: wrote 20000 keys to a
+collections: run 2 written (a hash, a list and a sorted set)
+collections: after 2 run(s), hash of 501 fields, list of 800 values, sorted set of 500 members, all as written
+  -> exit 0
+engine 1.3.8: opened a, 20000 of 20000 keys read back
+collections: after 2 run(s), hash of 501 fields, list of 800 values, sorted set of 500 members, all as written
+  -> exit 0
+== A: 1.3.7 opens it once more, writes and compacts; 1.3.8 reads the collections after that
+engine 1.3.7: opened a, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.3.7: wrote 20000 keys to a
+  -> exit 0
+engine 1.3.8: opened a, 20000 of 20000 keys read back
+collections: after 2 run(s), hash of 501 fields, list of 800 values, sorted set of 500 members, all as written
+  -> exit 0
+== B: a 1.3.7 store in format 0; 1.3.8 opens it and reads it, refuses collections in it, and 1.3.7 opens it again
+engine 1.3.7: wrote 20000 keys to b
+  -> exit 0
+engine 1.3.8: opened b, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.3.8: wrote 20000 keys to b
+collections refused: Collections need the store in format 2 (ManifestFormatVersion = 2; server: Kdouja:ManifestFormatVersion). Releases before 1.3.2 refuse a store in format 2.
+  -> exit 5
+engine 1.3.7: opened b, 20000 of 20000 keys read back
+  -> exit 0

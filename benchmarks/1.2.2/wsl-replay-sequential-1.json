@@ -1,0 +1,62 @@
+[
+  {
+    "Shape": "single puts, 100 B values",
+    "ValueBytes": 100,
+    "EntriesPerRecord": 1,
+    "WalBytes": 268435466,
+    "Segments": 5,
+    "Entries": 1607398,
+    "ReplaySeconds": [
+      8.4908625,
+      6.9992768,
+      7.8514096
+    ],
+    "MegabytesPerSecond": 32.6,
+    "EntriesPerSecond": 204727
+  },
+  {
+    "Shape": "single puts, 1 KB values",
+    "ValueBytes": 1024,
+    "EntriesPerRecord": 1,
+    "WalBytes": 268436186,
+    "Segments": 5,
+    "Entries": 246046,
+    "ReplaySeconds": [
+      1.3573762,
+      1.243387,
+      1.2402619
+    ],
+    "MegabytesPerSecond": 205.9,
+    "EntriesPerSecond": 197884
+  },
+  {
+    "Shape": "single puts, 16 KB values",
+    "ValueBytes": 16384,
+    "EntriesPerRecord": 1,
+    "WalBytes": 268447418,
+    "Segments": 5,
+    "Entries": 16318,
+    "ReplaySeconds": [
+      0.3215086,
+      0.2609141,
+      0.2410152
+    ],
+    "MegabytesPerSecond": 981.2,
+    "EntriesPerSecond": 62542
+  },
+  {
+    "Shape": "batches of 100, 100 B values",
+    "ValueBytes": 100,
+    "EntriesPerRecord": 100,
+    "WalBytes": 271620972,
+    "Segments": 5,
+    "Entries": 2033700,
+    "ReplaySeconds": [
+      6.3855254,
+      6.8173762,
+      6.4327252
+    ],
+    "MegabytesPerSecond": 40.3,
+    "EntriesPerSecond": 316149
+  }
+]

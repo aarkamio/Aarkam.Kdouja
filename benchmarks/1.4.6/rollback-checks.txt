@@ -1,0 +1,39 @@
+# Rollback checks for 1.4.6 against the real 1.4.5 build (commit b593bfe), WSL 2.
+== A: 1.4.6 puts 20,000 keys and 3,000 vectors (a cosine collection), builds the collection's graph, searches it, with and without a filter, and closes; 1.4.5 reads the keys and vectors, searches the graph 1.4.6 built, writes the vectors again (the same values) and compacts, keeping the graph's saved state in step; 1.4.6 reads the graph back and finds every searched vector as its own nearest by the graph, with and without a filter
+engine 1.4.6: wrote 20000 keys to a
+engine 1.4.6: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.4.6: built the collection's graph, 3000 nodes
+engine 1.4.6: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+engine 1.4.6: graph built here, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+engine 1.4.5: opened a, 20000 of 20000 keys read back
+engine 1.4.5: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+engine 1.4.5: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 300 graph searches
+  -> exit 0
+engine 1.4.5: wrote 20000 keys to a
+engine 1.4.5: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.4.5: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+  -> exit 0
+engine 1.4.6: opened a, 20000 of 20000 keys read back
+engine 1.4.6: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+engine 1.4.6: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+== B: as A, with the keys typed (one in ten JSON) and ingested; 1.4.5 writes and compacts the keys only, so the collection is as the graph's saved state has it: 1.4.6 reads the graph back as saved, its pages untouched
+engine 1.4.6: ingested 20000 keys into 2 table(s), at L6
+engine 1.4.6: flushed and compacted 20000 keys, one in ten as JSON, to b
+engine 1.4.6: wrote 3000 vectors to a collection and searched it (index built)
+engine 1.4.6: built the collection's graph, 3000 nodes
+engine 1.4.6: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index built from the store
+engine 1.4.6: graph built here, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+engine 1.4.5: opened b, 20000 of 20000 keys read back, with their types
+engine 1.4.5: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+engine 1.4.5: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 300 graph searches
+  -> exit 0
+engine 1.4.5: wrote 20000 keys, one in ten as JSON, to b
+  -> exit 0
+engine 1.4.6: opened b, 20000 of 20000 keys read back, with their types
+engine 1.4.6: 3000 vectors, 3000 read back, 300 of 300 found as their own nearest, index read from its file
+engine 1.4.6: graph read from its file as saved, 3000 nodes (0 changed since its build); 300 of 300 found as their own nearest by 600 graph searches, 300 of 300 with a filter that takes half the ids
+  -> exit 0
+DONE

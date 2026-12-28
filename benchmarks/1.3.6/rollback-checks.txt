@@ -1,0 +1,40 @@
+Rollback checks for 1.3.6, WSL 2 (ext4), against the real 1.3.5 build (750117e; code as in 03a1460) with the StoreCheck tool of each release: 20,000 keys per write; with streams on, 1.3.6 also appends 2,000 records to the stream rb in 64 KB files and its group g takes them and acknowledges half. Exit code 0: opened, every key read back, and every stream record read back at its offset.
+
+== A: 1.3.6 writes with streams on (a stream of 2,000 records in 64 KB files, a group); reopened, the stream reads back
+engine 1.3.6: wrote 20000 keys to a
+  stream rb: offsets 1 to 2000, 2000 records read back, 0 wrong; group g delivered through 2000, 1000 pending, lag 0
+  -> exit 0
+engine 1.3.6: opened a, 20000 of 20000 keys read back
+  stream rb: offsets 1 to 2000, 2000 records read back, 0 wrong; group g delivered through 2000, 1000 pending, lag 0
+  -> exit 0
+== A: 1.3.5 opens it, reads it and writes every key again; the streams folder is left as it was
+engine 1.3.5: opened a, 20000 of 20000 keys read back
+  -> exit 0
+engine 1.3.5: wrote 20000 keys to a
+  -> exit 0
+  streams files unchanged by 1.3.5: yes
+== A: 1.3.6 opens it with streams on: the stream and its group are as they were, and it appends on
+engine 1.3.6: opened a, 20000 of 20000 keys read back
+  stream rb: offsets 1 to 2000, 2000 records read back, 0 wrong; group g delivered through 2000, 1000 pending, lag 0
+  -> exit 0
+engine 1.3.6: wrote 20000 keys to a
+  stream rb: offsets 1 to 4000, 4000 records read back, 0 wrong; group g delivered through 4000, 2000 pending, lag 0
+  -> exit 0
+== B: 1.3.6 with streams on, then off (writes), then on again: the stream is as it was
+engine 1.3.6: wrote 20000 keys to b
+  stream rb: offsets 1 to 2000, 2000 records read back, 0 wrong; group g delivered through 2000, 1000 pending, lag 0
+  -> exit 0
+engine 1.3.6: wrote 20000 keys to b
+  -> exit 0
+  streams files unchanged with streams off: yes
+engine 1.3.6: opened b, 20000 of 20000 keys read back
+  stream rb: offsets 1 to 2000, 2000 records read back, 0 wrong; group g delivered through 2000, 1000 pending, lag 0
+  -> exit 0
+== C: a 1.3.5 store; 1.3.6 turns streams on for it; 1.3.5 opens it again
+engine 1.3.5: wrote 20000 keys to c
+  -> exit 0
+engine 1.3.6: wrote 20000 keys to c
+  stream rb: offsets 1 to 2000, 2000 records read back, 0 wrong; group g delivered through 2000, 1000 pending, lag 0
+  -> exit 0
+engine 1.3.5: opened c, 20000 of 20000 keys read back
+  -> exit 0

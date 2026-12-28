@@ -1,0 +1,31 @@
+# Rollback checks for 1.4.3 against the real 1.4.2 build (commit cd0af26), WSL 2.
+== A: 1.4.3 ingests 20,000 keys with their types (one in ten JSON) into an empty store in format 2; 1.4.2 reads them with their types, writes typed values and compacts; 1.4.3 reads everything with its type
+engine 1.4.3: ingested 20000 keys into 2 table(s), at L6
+engine 1.4.3: flushed and compacted 20000 keys, one in ten as JSON, to a
+  -> exit 0
+engine 1.4.2: opened a, 20000 of 20000 keys read back, with their types
+  -> exit 0
+engine 1.4.2: wrote 20000 keys, one in ten as JSON, to a
+  -> exit 0
+engine 1.4.3: opened a, 20000 of 20000 keys read back, with their types
+  -> exit 0
+== B: 1.4.3 ingests 2,000 typed keys, one in ten of 100 KB, stored inline; 1.4.2 reads them, writes and compacts; 1.4.3 reads everything
+engine 1.4.3: ingested 2000 keys into 2 table(s), at L6
+engine 1.4.3: flushed and compacted 2000 keys, one in ten as JSON, one in ten of 100 KB, to b
+  -> exit 0
+engine 1.4.2: opened b, 2000 of 2000 keys read back, with their types
+  -> exit 0
+engine 1.4.2: wrote 2000 keys, one in ten as JSON, one in ten of 100 KB, to b
+  -> exit 0
+engine 1.4.3: opened b, 2000 of 2000 keys read back, with their types
+  -> exit 0
+== C: 1.4.2 puts 20,000 keys with types; 1.4.3 reads them, ingests the same keys over them (to L0) and compacts; 1.4.2 reads everything
+engine 1.4.2: wrote 20000 keys, one in ten as JSON, to c
+  -> exit 0
+engine 1.4.3: opened c, 20000 of 20000 keys read back, with their types
+  -> exit 0
+engine 1.4.3: ingested 20000 keys into 2 table(s), at L0
+engine 1.4.3: flushed and compacted 20000 keys, one in ten as JSON, to c
+  -> exit 0
+engine 1.4.2: opened c, 20000 of 20000 keys read back, with their types
+  -> exit 0

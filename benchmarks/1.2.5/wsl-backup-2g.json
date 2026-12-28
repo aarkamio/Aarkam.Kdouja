@@ -1,0 +1,127 @@
+{
+  "engineVersion": "1.2.5",
+  "runtime": ".NET 10.0.16",
+  "os": "Ubuntu 26.04.1 LTS",
+  "processors": 8,
+  "targetGb": 2,
+  "valueBytes": 16384,
+  "writers": 4,
+  "keysPerWriter": 32768,
+  "backupParallelism": 4,
+  "reusedStore": false,
+  "fillSeconds": 57.2783164,
+  "fillMbPerSecond": 37.5,
+  "settleSeconds": 80.6107745,
+  "compactionSettled": true,
+  "afterFill": {
+    "SlowedWrites": 975,
+    "StoppedWrites": 202,
+    "writeStallSeconds": 33.2820855,
+    "MemoryAdmissionWaits": 0,
+    "memoryAdmissionWaitSeconds": 0,
+    "PeakMemoryInUseBytes": 105693424,
+    "UnpacedCompactionBytes": 4551284888
+  },
+  "storeBytes": 2161709754,
+  "sstables": 60,
+  "fullBackup": {
+    "BackupId": "20261216T045806920Z",
+    "TableCount": 60,
+    "PageSegmentCount": 0,
+    "FileCount": 61,
+    "TotalBytes": 2491960087,
+    "CopiedBytes": 2491960087,
+    "ReusedBytes": 0,
+    "seconds": 10.654,
+    "pageWritePauseMs": 3,
+    "copiedMbPerSecond": 233.9
+  },
+  "incrementalBackup": {
+    "BackupId": "20261216T045819092Z",
+    "TableCount": 69,
+    "PageSegmentCount": 0,
+    "FileCount": 70,
+    "TotalBytes": 2890850343,
+    "CopiedBytes": 1109597909,
+    "ReusedBytes": 1781252434,
+    "seconds": 4.023,
+    "pageWritePauseMs": 1,
+    "copiedMbPerSecond": 275.8
+  },
+  "afterIncremental": {
+    "SlowedWrites": 975,
+    "StoppedWrites": 202,
+    "writeStallSeconds": 33.2820855,
+    "MemoryAdmissionWaits": 0,
+    "memoryAdmissionWaitSeconds": 0,
+    "PeakMemoryInUseBytes": 105693424,
+    "UnpacedCompactionBytes": 4551284888
+  },
+  "pacedWrites": {
+    "targetPerSecond": 2000,
+    "beforeBackup": {
+      "count": 19999,
+      "p50Ms": 0.24,
+      "p99Ms": 4.49,
+      "p999Ms": 170.27,
+      "maxMs": 472.91
+    },
+    "duringFullBackup": {
+      "count": 21372,
+      "p50Ms": 0.18,
+      "p99Ms": 13.52,
+      "p999Ms": 84.8,
+      "maxMs": 878.04
+    },
+    "betweenBackups": {
+      "count": 2816,
+      "p50Ms": 0.24,
+      "p99Ms": 4.95,
+      "p999Ms": 15.29,
+      "maxMs": 504.91
+    },
+    "duringIncrementalBackup": {
+      "count": 8214,
+      "p50Ms": 0.24,
+      "p99Ms": 13.3,
+      "p999Ms": 29.87,
+      "maxMs": 714.06
+    }
+  },
+  "verify": {
+    "FileCount": 70,
+    "TotalBytes": 2890850343,
+    "seconds": 6.9369704,
+    "mbPerSecond": 416.7
+  },
+  "restores": [
+    {
+      "parallelism": 1,
+      "FileCount": 70,
+      "TotalBytes": 2890850343,
+      "seconds": 24.3584521,
+      "mbPerSecond": 118.7
+    },
+    {
+      "parallelism": 4,
+      "FileCount": 70,
+      "TotalBytes": 2890850343,
+      "seconds": 11.7662896,
+      "mbPerSecond": 245.7
+    },
+    {
+      "parallelism": 8,
+      "FileCount": 70,
+      "TotalBytes": 2890850343,
+      "seconds": 7.4857453,
+      "mbPerSecond": 386.2
+    }
+  ],
+  "restoredOpenSeconds": 0.0737675,
+  "check": {
+    "sampledOriginalKeys": 2000,
+    "changeKeysAcknowledgedBeforeBackup": 44183,
+    "seconds": 5.5431455,
+    "result": "every key matched"
+  }
+}

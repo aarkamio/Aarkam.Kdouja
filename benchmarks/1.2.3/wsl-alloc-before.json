@@ -1,0 +1,26 @@
+[
+  {
+    "Step": "put",
+    "Seconds": 4.105,
+    "AllocatedBytes": 2684369560,
+    "AllocatedPerValueByte": 5
+  },
+  {
+    "Step": "flush",
+    "Seconds": 2.52,
+    "AllocatedBytes": 542914544,
+    "AllocatedPerValueByte": 1.01
+  },
+  {
+    "Step": "get after reopen",
+    "Seconds": 1.762,
+    "AllocatedBytes": 1073749976,
+    "AllocatedPerValueByte": 2
+  },
+  {
+    "Step": "open a crash copy (WAL replay)",
+    "Seconds": 7.068,
+    "AllocatedBytes": 3769825960,
+    "AllocatedPerValueByte": 7.02
+  }
+]

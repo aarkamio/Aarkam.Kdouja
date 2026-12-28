@@ -1,0 +1,105 @@
+{
+  "Label": "before-1.1.6",
+  "EngineVersion": "1.1.5",
+  "RecordedUtc": "2026-12-13T17:58:23.5665334Z",
+  "Machine": {
+    "OperatingSystem": "Microsoft Windows 10.0.26300",
+    "Architecture": "X64",
+    "LogicalCores": 8,
+    "Runtime": ".NET 10.0.16",
+    "Processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "MemoryBytes": 34154205184,
+    "WorkDirectoryDrive": "C:\\"
+  },
+  "Settings": {
+    "Keys": 200000,
+    "ValueBytes": 100,
+    "Writers": 8,
+    "Readers": 8,
+    "SyncedPuts": 4000,
+    "LargeValues64K": 2000,
+    "LargeValues1M": 200,
+    "Repetitions": 3,
+    "WorkDirectory": null,
+    "FsyncProbes": 1000,
+    "ManyWriters": 256,
+    "ManyWriterPuts": 100000,
+    "BatchEntries": 100,
+    "SyncedBatches": 3000,
+    "WalGroupCommitMaxDelayMicroseconds": null
+  },
+  "Workloads": [
+    {
+      "Name": "fill-random",
+      "Operations": 200000,
+      "Seconds": 5.4676,
+      "OpsPerSecond": 36579.3,
+      "MegabytesPerSecond": 4.05,
+      "P50Microseconds": 83.6,
+      "P99Microseconds": 361.7
+    },
+    {
+      "Name": "read-random",
+      "Operations": 200000,
+      "Seconds": 9.96,
+      "OpsPerSecond": 20080.4,
+      "MegabytesPerSecond": 2.22,
+      "P50Microseconds": 169.6,
+      "P99Microseconds": 2247
+    },
+    {
+      "Name": "put-256-nosync",
+      "Operations": 100000,
+      "Seconds": 0.7261,
+      "OpsPerSecond": 137717.8,
+      "MegabytesPerSecond": 15.24,
+      "P50Microseconds": 1417.5,
+      "P99Microseconds": 7462
+    },
+    {
+      "Name": "batch-nosync",
+      "Operations": 300000,
+      "Seconds": 2.7358,
+      "OpsPerSecond": 109656.1,
+      "MegabytesPerSecond": 12.13,
+      "P50Microseconds": 1771.2,
+      "P99Microseconds": 19794
+    },
+    {
+      "Name": "read-random-1",
+      "Operations": 200000,
+      "Seconds": 9.8027,
+      "OpsPerSecond": 20402.6,
+      "MegabytesPerSecond": 2.26,
+      "P50Microseconds": 53,
+      "P99Microseconds": 152.4
+    },
+    {
+      "Name": "read-memtable-1",
+      "Operations": 400000,
+      "Seconds": 1.5686,
+      "OpsPerSecond": 255008.4,
+      "MegabytesPerSecond": 28.21,
+      "P50Microseconds": 3.4,
+      "P99Microseconds": 8.9
+    },
+    {
+      "Name": "read-memtable-8",
+      "Operations": 400000,
+      "Seconds": 1.8426,
+      "OpsPerSecond": 217089,
+      "MegabytesPerSecond": 24.02,
+      "P50Microseconds": 7.7,
+      "P99Microseconds": 1035.1
+    },
+    {
+      "Name": "read-while-writing",
+      "Operations": 400000,
+      "Seconds": 3.0912,
+      "OpsPerSecond": 129398.7,
+      "MegabytesPerSecond": 14.31,
+      "P50Microseconds": 9.3,
+      "P99Microseconds": 704.1
+    }
+  ]
+}

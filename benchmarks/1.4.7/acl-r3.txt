@@ -1,0 +1,21 @@
+  200,000 documents written, 7 s
+  400,000 documents written, 12 s
+  600,000 documents written, 17 s
+  800,000 documents written, 23 s
+  1,000,000 documents written, 30 s
+loaded 1,000,000 documents (body, ACL, vector of 128 in one batch each) in 30.3 s (33,036/s)
+index and graph built: graph 1,000,000 nodes in 112.2 s
+  pq    none  : mean 8.30 ms, p50 6.77 ms, p99 21.56 ms
+  pq    filter: recall@10 1.000, mean 7.03 ms, p50 6.85 ms, p99 13.05 ms
+  pq    acl   : recall@10 0.995, mean 7.96 ms, p50 7.84 ms, p99 15.60 ms
+  graph none  : mean 12.85 ms, p50 11.22 ms, p99 75.13 ms
+  graph filter: recall@10 0.998, mean 16.50 ms, p50 15.74 ms, p99 50.90 ms
+  graph acl   : recall@10 0.998, mean 23.11 ms, p50 22.07 ms, p99 51.80 ms
+writers alone: 4 writers changing ACLs, 0 searchers as alice, 30 s
+  60,975 ACL changes (2,032/s, each with the body and the vector in one batch); 0 searches (0/s), 0 results; mean 0.00 ms (scan 0.00, graph 0.00), p99 0.00 ms
+searchers alone: 0 writers changing ACLs, 8 searchers as alice, 30 s
+  0 ACL changes (0/s, each with the body and the vector in one batch); 5,891 searches (196/s), 58,910 results; mean 40.77 ms (scan 25.51, graph 101.25), p99 143.05 ms
+together: 4 writers changing ACLs, 8 searchers as alice, 300 s
+  13,388 ACL changes (45/s, each with the body and the vector in one batch); 38,847 searches (129/s), 388,470 results; mean 61.78 ms (scan 40.44, graph 130.80), p99 189.67 ms
+  0 scans took more candidates
+  stale results: 0 (gate met)

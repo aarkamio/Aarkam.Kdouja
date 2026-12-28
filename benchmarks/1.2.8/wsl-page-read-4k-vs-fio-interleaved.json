@@ -1,0 +1,421 @@
+{
+ "about": "WSL 2, ext4 on the laptop C: drive, 2026-12-18, on AC, nothing else running. Interleaved rounds: fio randread 4k (libaio, direct, 8 s per job, 256 MB file written just before with 1 MB writes, or with 4 KB writes at queue depth 32 where noted) and the Kdouja page-read-4k workload (65,536 pages, 32 in flight, direct I/O, one repetition of three read passes). The virtual disk was sampled every 5 ms from /proc/diskstats; only intervals where reads completed and no write did are counted: device_qd_mean = read time / wall time, in_flight = requests at the disk, device_ms_per_read = read time / reads. CPU per read: process CPU time (Kdouja) or fio usr+sys, over reads. pass_pre_aio used an older build of the 1.2.8 work without the aio reader (each read a blocking call on a thread-pool thread), so it stands for 1.2.7.",
+ "pass_1_2_8": [
+  {
+   "name": "fio qd8 r1",
+   "reads": 141519,
+   "seconds": 7.99,
+   "iops": 17707,
+   "device_ms_per_read": 0.392,
+   "device_qd_mean": 6.9,
+   "in_flight_p10_p50_p90": [
+    4,
+    8,
+    8
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 17706,
+   "fio_lat_us_mean": 449.5,
+   "fio_cpu_us_per_read": 18.3
+  },
+  {
+   "name": "fio qd16 r1",
+   "reads": 191630,
+   "seconds": 7.98,
+   "iops": 24018,
+   "device_ms_per_read": 0.606,
+   "device_qd_mean": 14.6,
+   "in_flight_p10_p50_p90": [
+    11,
+    16,
+    16
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 24017,
+   "fio_lat_us_mean": 664.2,
+   "fio_cpu_us_per_read": 15.1
+  },
+  {
+   "name": "fio qd32 r1",
+   "reads": 233864,
+   "seconds": 7.98,
+   "iops": 29304,
+   "device_ms_per_read": 1.02,
+   "device_qd_mean": 29.9,
+   "in_flight_p10_p50_p90": [
+    26,
+    31,
+    32
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 29294,
+   "fio_lat_us_mean": 1090.3,
+   "fio_cpu_us_per_read": 14.8
+  },
+  {
+   "name": "fio qd32 after 4k fill r1",
+   "reads": 183768,
+   "seconds": 7.99,
+   "iops": 22994,
+   "device_ms_per_read": 1.326,
+   "device_qd_mean": 30.5,
+   "in_flight_p10_p50_p90": [
+    28,
+    32,
+    32
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 23004,
+   "fio_lat_us_mean": 1388.9,
+   "fio_cpu_us_per_read": 15.4
+  },
+  {
+   "name": "kdouja r1",
+   "reads": 196608,
+   "seconds": 5.29,
+   "iops": 37171,
+   "device_ms_per_read": 0.598,
+   "device_qd_mean": 22.2,
+   "in_flight_p10_p50_p90": [
+    8,
+    22,
+    31
+   ],
+   "process_cpu_us_per_read": 82.7,
+   "context_switches_per_read": 1.32,
+   "threads_max": 22,
+   "tool_output": [
+    "  page-read-4k         36,955 ops/s      144.4 MB/s   p50     811.1 us   p99   2,083.4 us"
+   ]
+  },
+  {
+   "name": "fio qd8 r2",
+   "reads": 146558,
+   "seconds": 7.96,
+   "iops": 18422,
+   "device_ms_per_read": 0.379,
+   "device_qd_mean": 7.0,
+   "in_flight_p10_p50_p90": [
+    4,
+    8,
+    8
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 18351,
+   "fio_lat_us_mean": 433.8,
+   "fio_cpu_us_per_read": 17.1
+  },
+  {
+   "name": "fio qd16 r2",
+   "reads": 177156,
+   "seconds": 7.99,
+   "iops": 22178,
+   "device_ms_per_read": 0.669,
+   "device_qd_mean": 14.8,
+   "in_flight_p10_p50_p90": [
+    12,
+    16,
+    16
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 22170,
+   "fio_lat_us_mean": 719.8,
+   "fio_cpu_us_per_read": 15.1
+  },
+  {
+   "name": "fio qd32 r2",
+   "reads": 238782,
+   "seconds": 7.99,
+   "iops": 29879,
+   "device_ms_per_read": 1.012,
+   "device_qd_mean": 30.2,
+   "in_flight_p10_p50_p90": [
+    26,
+    32,
+    32
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 29876,
+   "fio_lat_us_mean": 1069.3,
+   "fio_cpu_us_per_read": 13.6
+  },
+  {
+   "name": "fio qd32 after 4k fill r2",
+   "reads": 190489,
+   "seconds": 7.98,
+   "iops": 23880,
+   "device_ms_per_read": 1.289,
+   "device_qd_mean": 30.8,
+   "in_flight_p10_p50_p90": [
+    28,
+    32,
+    32
+   ],
+   "process_cpu_us_per_read": null,
+   "context_switches_per_read": 0.0,
+   "threads_max": 1,
+   "fio_iops": 23881,
+   "fio_lat_us_mean": 1338.0,
+   "fio_cpu_us_per_read": 14.4
+  },
+  {
+   "name": "kdouja r2",
+   "reads": 196353,
+   "seconds": 5.73,
+   "iops": 34287,
+   "device_ms_per_read": 0.63,
+   "device_qd_mean": 21.6,
+   "in_flight_p10_p50_p90": [
+    6,
+    22,
+    31
+   ],
+   "process_cpu_us_per_read": 90.2,
+   "context_switches_per_read": 1.44,
+   "threads_max": 26,
+   "tool_output": [
+    "  page-read-4k         34,393 ops/s      134.3 MB/s   p50     862.6 us   p99   2,363.4 us"
+   ]
+  }
+ ],
+ "pass_pre_aio": [
+  {
+   "name": "fio qd1 r1",
+   "reads": 25271,
+   "seconds": 7.97,
+   "iops": 3170,
+   "device_ms_per_read": 0.276,
+   "device_qd_mean": 0.9,
+   "in_flight_p10_p50_p90": [
+    0,
+    1,
+    1
+   ],
+   "fio_iops": 3166,
+   "fio_lat_us_mean": 311.6,
+   "fio_cpu_us_per_read": 50.7
+  },
+  {
+   "name": "fio qd8 r1",
+   "reads": 133952,
+   "seconds": 7.99,
+   "iops": 16756,
+   "device_ms_per_read": 0.416,
+   "device_qd_mean": 7.0,
+   "in_flight_p10_p50_p90": [
+    5,
+    8,
+    8
+   ],
+   "fio_iops": 16761,
+   "fio_lat_us_mean": 474.9,
+   "fio_cpu_us_per_read": 19.2
+  },
+  {
+   "name": "fio qd16 r1",
+   "reads": 184763,
+   "seconds": 7.96,
+   "iops": 23210,
+   "device_ms_per_read": 0.634,
+   "device_qd_mean": 14.7,
+   "in_flight_p10_p50_p90": [
+    12,
+    16,
+    16
+   ],
+   "fio_iops": 23157,
+   "fio_lat_us_mean": 689.0,
+   "fio_cpu_us_per_read": 15.2
+  },
+  {
+   "name": "fio qd32 r1",
+   "reads": 185604,
+   "seconds": 7.97,
+   "iops": 23280,
+   "device_ms_per_read": 1.318,
+   "device_qd_mean": 30.7,
+   "in_flight_p10_p50_p90": [
+    27,
+    32,
+    32
+   ],
+   "fio_iops": 23241,
+   "fio_lat_us_mean": 1374.9,
+   "fio_cpu_us_per_read": 14.9
+  },
+  {
+   "name": "fio qd64 r1",
+   "reads": 314041,
+   "seconds": 7.98,
+   "iops": 39346,
+   "device_ms_per_read": 1.561,
+   "device_qd_mean": 61.4,
+   "in_flight_p10_p50_p90": [
+    57,
+    62,
+    64
+   ],
+   "fio_iops": 39302,
+   "fio_lat_us_mean": 1626.7,
+   "fio_cpu_us_per_read": 12.4
+  },
+  {
+   "name": "fio qd32 after 4k fill r1",
+   "reads": 198650,
+   "seconds": 7.99,
+   "iops": 24864,
+   "device_ms_per_read": 1.237,
+   "device_qd_mean": 30.8,
+   "in_flight_p10_p50_p90": [
+    28,
+    32,
+    32
+   ],
+   "fio_iops": 24880,
+   "fio_lat_us_mean": 1284.3,
+   "fio_cpu_us_per_read": 13.5
+  },
+  {
+   "name": "kdouja r1",
+   "reads": 196333,
+   "seconds": 10.24,
+   "iops": 19177,
+   "device_ms_per_read": 0.343,
+   "device_qd_mean": 6.6,
+   "in_flight_p10_p50_p90": [
+    4,
+    7,
+    9
+   ],
+   "tool_output": [
+    "  page-read-4k         19,750 ops/s       77.2 MB/s   p50     402.3 us   p99   1,493.5 us"
+   ]
+  },
+  {
+   "name": "fio qd1 r2",
+   "reads": 26993,
+   "seconds": 7.99,
+   "iops": 3379,
+   "device_ms_per_read": 0.258,
+   "device_qd_mean": 0.9,
+   "in_flight_p10_p50_p90": [
+    0,
+    1,
+    1
+   ],
+   "fio_iops": 3377,
+   "fio_lat_us_mean": 292.1,
+   "fio_cpu_us_per_read": 42.6
+  },
+  {
+   "name": "fio qd8 r2",
+   "reads": 163496,
+   "seconds": 8.0,
+   "iops": 20432,
+   "device_ms_per_read": 0.333,
+   "device_qd_mean": 6.8,
+   "in_flight_p10_p50_p90": [
+    4,
+    8,
+    8
+   ],
+   "fio_iops": 20444,
+   "fio_lat_us_mean": 389.6,
+   "fio_cpu_us_per_read": 14.6
+  },
+  {
+   "name": "fio qd16 r2",
+   "reads": 274967,
+   "seconds": 8.0,
+   "iops": 34370,
+   "device_ms_per_read": 0.399,
+   "device_qd_mean": 13.7,
+   "in_flight_p10_p50_p90": [
+    9,
+    15,
+    16
+   ],
+   "fio_iops": 34384,
+   "fio_lat_us_mean": 463.5,
+   "fio_cpu_us_per_read": 13.9
+  },
+  {
+   "name": "fio qd32 r2",
+   "reads": 295666,
+   "seconds": 7.98,
+   "iops": 37044,
+   "device_ms_per_read": 0.797,
+   "device_qd_mean": 29.5,
+   "in_flight_p10_p50_p90": [
+    25,
+    31,
+    32
+   ],
+   "fio_iops": 37057,
+   "fio_lat_us_mean": 861.9,
+   "fio_cpu_us_per_read": 12.9
+  },
+  {
+   "name": "fio qd64 r2",
+   "reads": 290852,
+   "seconds": 7.99,
+   "iops": 36408,
+   "device_ms_per_read": 1.675,
+   "device_qd_mean": 61.0,
+   "in_flight_p10_p50_p90": [
+    56,
+    63,
+    64
+   ],
+   "fio_iops": 36377,
+   "fio_lat_us_mean": 1757.3,
+   "fio_cpu_us_per_read": 13.2
+  },
+  {
+   "name": "fio qd32 after 4k fill r2",
+   "reads": 181203,
+   "seconds": 7.99,
+   "iops": 22688,
+   "device_ms_per_read": 1.356,
+   "device_qd_mean": 30.8,
+   "in_flight_p10_p50_p90": [
+    28,
+    32,
+    32
+   ],
+   "fio_iops": 22690,
+   "fio_lat_us_mean": 1408.3,
+   "fio_cpu_us_per_read": 15.4
+  },
+  {
+   "name": "kdouja r2",
+   "reads": 196467,
+   "seconds": 9.69,
+   "iops": 20266,
+   "device_ms_per_read": 0.392,
+   "device_qd_mean": 8.0,
+   "in_flight_p10_p50_p90": [
+    5,
+    8,
+    12
+   ],
+   "tool_output": [
+    "  page-read-4k         19,564 ops/s       76.4 MB/s   p50     448.6 us   p99   2,200.5 us"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+  "Appends": [
+    {
+      "Fsync": "off",
+      "Writers": 1,
+      "Appends": 363791,
+      "Seconds": 10.0010973,
+      "AppendsPerSecond": 36375.10855933779,
+      "P50Microseconds": 19.2,
+      "P99Microseconds": 81.3,
+      "Correct": true
+    },
+    {
+      "Fsync": "off",
+      "Writers": 4,
+      "Appends": 239977,
+      "Seconds": 10.0002634,
+      "AppendsPerSecond": 23997.06791723106,
+      "P50Microseconds": 168.1,
+      "P99Microseconds": 553.4,
+      "Correct": true
+    },
+    {
+      "Fsync": "on",
+      "Writers": 1,
+      "Appends": 9290,
+      "Seconds": 10.000957,
+      "AppendsPerSecond": 928.911103207423,
+      "P50Microseconds": 992.1,
+      "P99Microseconds": 1749.4,
+      "Correct": true
+    },
+    {
+      "Fsync": "on",
+      "Writers": 4,
+      "Appends": 20084,
+      "Seconds": 10.0013194,
+      "AppendsPerSecond": 2008.1350466619435,
+      "P50Microseconds": 1967.5,
+      "P99Microseconds": 4144.8,
+      "Correct": true
+    }
+  ],
+  "Replay": {
+    "Records": 2000000,
+    "Files": 5,
+    "OpenMilliseconds": 698.2907,
+    "FirstRecordP50Microseconds": 980.6,
+    "FirstRecordP99Microseconds": 25940.6,
+    "FirstRecordMaxMicroseconds": 160363.8,
+    "Read1000P50Microseconds": 2905,
+    "Read1000P99Microseconds": 37100.5,
+    "FullReadRecordsPerSecond": 573128.5690148814,
+    "Correct": true
+  },
+  "SlowConsumer": [
+    {
+      "Case": "alone",
+      "Writers": 4,
+      "Appends": 239586,
+      "Seconds": 10.0001889,
+      "AppendsPerSecond": 23958.147430595036,
+      "P50Microseconds": 189.4,
+      "P99Microseconds": 457.5,
+      "GroupLagAtEnd": 0,
+      "GroupPendingAtEnd": 0,
+      "Correct": true
+    },
+    {
+      "Case": "slow-group",
+      "Writers": 4,
+      "Appends": 231022,
+      "Seconds": 10.0002169,
+      "AppendsPerSecond": 23101.698924150336,
+      "P50Microseconds": 195.9,
+      "P99Microseconds": 483.4,
+      "GroupLagAtEnd": 230355,
+      "GroupPendingAtEnd": 1,
+      "Correct": true
+    }
+  ]
+}

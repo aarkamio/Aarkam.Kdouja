@@ -1,0 +1,15 @@
+Encryption at rest: 1,000,000 keys of 100-byte values (random, so they do not compress), 4 writers in batches of 100, 4 readers, 400,000 random gets with a 4 MB block cache, a full scan; best of 3 rounds; drive /; AES-NI True.
+  round 1, encryption off: 131,353 puts/s, compaction 0.91 s, 178,031 gets/s, scan 242 MB/s, 124.4 MiB on disk
+  round 1, encryption on : 112,131 puts/s, compaction 1.92 s, 129,494 gets/s, scan 157 MB/s, 124.8 MiB on disk
+  round 2, encryption on : 113,631 puts/s, compaction 1.10 s, 192,196 gets/s, scan 296 MB/s, 124.8 MiB on disk
+  round 2, encryption off: 173,083 puts/s, compaction 0.55 s, 301,522 gets/s, scan 401 MB/s, 124.4 MiB on disk
+  round 3, encryption off: 166,463 puts/s, compaction 0.60 s, 298,670 gets/s, scan 379 MB/s, 124.4 MiB on disk
+  round 3, encryption on : 181,761 puts/s, compaction 1.07 s, 214,814 gets/s, scan 316 MB/s, 124.8 MiB on disk
+| | off | on | on / off |
+|---|---|---|---|
+| Puts/s (with flushes) | 173,083 | 181,761 | 1.05 |
+| Full compaction, s | 0.55 | 1.07 | 1.96 |
+| Random gets/s | 301,522 | 214,814 | 0.71 |
+| Full scan, MB/s | 401 | 316 | 0.79 |
+| On disk, MiB | 124.4 | 124.8 | 1.004 |
+Every value read back as written, in both stores.
